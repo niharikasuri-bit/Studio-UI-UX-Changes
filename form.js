@@ -824,8 +824,8 @@
     // If and Then belong together: ONE grey box — "If", every condition (And / Or between them), then "Then"
     $('lg-body').innerHTML = `<div class="lg-cond"><div class="lg-cond-head"><span class="lg-if">If</span></div>`
       + lg.conds.map((c, i) => (i ? joinHTML(i) : '') + condHTML(c, i, lg.conds.length)).join('')
-      + actionHTML() + `</div>`
-      + `<button type="button" class="btn btn-secondary lg-add" id="lg-add">${ICON.plus} Add Condition</button>` + summaryHTML();
+      + `<button type="button" class="btn btn-secondary lg-add" id="lg-add">${ICON.plus} Add Condition</button>`   // right after the conditions, inside the If box
+      + `</div><div class="lg-cond">` + actionHTML() + `</div>` + summaryHTML();   // Then in its own grey box
     if (focusSel) $('logic-dialog').querySelector(focusSel)?.focus();
   }
   function openLogicDialog(f, index, opener) {
