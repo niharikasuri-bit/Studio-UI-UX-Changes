@@ -469,3 +469,5 @@ circle.db-mark.is-hot { opacity: 1; }
 .db-grid { row-gap: 32px; }
 .db-previewing .db-grid { row-gap: 16px; }
 .db-kb-dlg .dc-vd-title .dc-vd-ico svg { width: 28px; height: 28px; }   /* icon in scale with the 32px popup title */
+
+.db-kpi-of { margin: 2px 0 0; font-size: 14px; line-height: 1.37; color: #505A5F; }   /* Percentage card: the two counts behind the % */

@@ -179,6 +179,7 @@
     { name: 'Complaints Management', desc: 'Let citizens raise complaints and track them until they are resolved, with each complaint routed to the right team.' },
     { name: 'Trade License', desc: 'Let businesses apply for, renew and amend trade licences, with document checks, inspection and fee payment.' },
     { name: 'Public Facility Management', desc: 'Enable citizens and organizations to discover, reserve, and manage bookings for public facilities such as community halls, sports grounds, auditoriums, and meeting spaces.' },
+    { name: 'Property Tax', desc: 'Register your property, get and pay property tax bills, request tax certificates, ask for an assessment review and apply for tax exemptions online.' },
   ];
   function landingAll(focus) {
     const view = $('view-services');
@@ -435,14 +436,16 @@
   const TPL_META = [
     { modules: ['Application'], states: 6, roles: 4, notifications: 5, features: 'Checklist, Documents' },
     { modules: ['Application', 'Renewal'], states: 9, roles: 7, notifications: 2, features: 'Payments, Checklist' },
-    { modules: ['Application', 'Amendment'], states: 7, roles: 5, notifications: 3, features: 'Payments, Documents' },
+    { modules: ['Application', 'Renewal', 'Amendment'], states: 7, roles: 5, notifications: 3, features: 'Payments, Documents' },
+    { modules: ['Property Registration', 'Property Tax Payment', 'Tax Certificate Request', 'Assessment Review Request', 'Tax Exemption Application'], states: 27, roles: 15, notifications: 25, features: 'Payments, Checklist, Documents' },
   ];
   let tovMod = 0, tovOpen = true;
   function templateView(n, focus) {
     const view = $('view-services'), t = TEMPLATES[n], meta = TPL_META[n];
     if (!t) { location.hash = '#/services/all'; return; }
     const all = (window.Studio && window.Studio.modules()) || [];
-    const mods = meta.modules.map(nm => all.find(m => m.name === nm)).filter(Boolean);
+    // Template modules that this service doesn't have yet are shown with the same layout under their own name
+    const mods = meta.modules.map((nm, i) => all.find(m => m.name === nm) || { id: 'tpl-' + nm.toLowerCase().replace(/\W+/g, '-'), name: nm, primary: i === 0, primaryStates: [], secondaryStates: [] });
     if (tovMod >= mods.length) tovMod = 0;
     const m = mods[tovMod];
     const P = window.StudioPublished;
@@ -457,7 +460,7 @@
           <p class="tov-desc">${esc(t.desc)}</p>
           <div class="tov-facts">
             ${[['Modules', meta.modules.join(', ')], ['Workflow states', meta.states], ['Configured roles', meta.roles], ['Notifications', meta.notifications], ['Additional features', meta.features]]
-              .map(([k, v]) => `<div class="pb-url tov-fact"><div class="pb-url-txt"><p class="pb-url-k">${k}</p><p class="tov-fact-v">${esc(v)}</p></div></div>`).join('')}
+              .map(([k, v]) => `<div class="pb-url tov-fact"><div class="pb-url-txt"><p class="pb-url-k">${k}</p><p class="tov-fact-v">${k === 'Modules' ? meta.modules.map(x => `<span class="nw">${esc(x)}</span>`).join(', ') : esc(v)}</p></div></div>`).join('')}
           </div>
         </section>
 

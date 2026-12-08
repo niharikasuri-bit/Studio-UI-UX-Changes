@@ -72,9 +72,10 @@
       xLabel: '', yLabel: '', compare: true,
     }, extra);
   }
+  const APPROVED = () => [{ name: 'Filter 1', conds: [{ field: 'status', op: 'eq', value: 'Approved' }] }];   // Approval Rate counts approved applications
   const PRESETS = [
     ['number', { title: 'Total Applications' }],
-    ['percent', { title: 'Approval Rate' }],
+    ['percent', { title: 'Approval Rate', filters: APPROVED() }],
     ['number', { title: 'Fees Collected', measure: 'fees' }],
     ['vbar', { title: 'Applications by Status' }],
     ['line', { title: 'Applications per Month' }],
@@ -82,7 +83,7 @@
   ];
   const DEFAULT = () => ({ name: 'Business License Dashboard', widgets: [
     make('number', { title: 'Total Applications' }),
-    make('percent', { title: 'Approval Rate' }),
+    make('percent', { title: 'Approval Rate', filters: APPROVED() }),
     make('number', { title: 'Fees Collected', measure: 'fees' }),
     make('number', { title: 'Average Days to Approve', measure: 'days', upGood: false }),
     make('vbar', { title: 'Applications by Status' }),
@@ -95,6 +96,8 @@
   // data source is chosen per visualisation (older saves that used a dashboard-wide source are converted)
   data.widgets.forEach(w => { if (!w.module) w.module = data.module || 'all'; }); delete data.module;
   const modOf = w => w.module || 'all';
+  // older Percentage cards had no filter (they counted approved applications), so they get the Approved filter once
+  data.widgets.forEach(w => { if (w.type === 'percent' && !w.pctV) { if (!(w.filters || []).length) w.filters = APPROVED(); w.pctV = 1; } });
   data.widgets.forEach(w => { if (TYPES[w.type] && TYPES[w.type].kind === 'pie' && !ADDS_UP.includes(w.measure)) w.measure = 'count'; });
   /* Grid placement (Grafana / Metabase style): each card keeps its own column and row. Deleting a card never moves the
      others; dropping or widening a card onto others pushes them DOWN (never sideways); a row left completely empty closes up.
@@ -157,6 +160,17 @@
     const val = w.measure === 'days' ? Math.round(v * 10) / 10 : w.measure === 'rate' ? Math.min(99, Math.round(v)) : Math.round(v * ff);
     const change = Math.round((r() * 30 - 10) * 10) / 10;
     return { val, change };
+  }
+  // Percentage card: applications that meet this card's filters ÷ Out of (all applications, or a custom number they enter) × 100
+  function pctOf(w) {
+    const all = kpi({ module: w.module, measure: 'count', filters: [] }).val;   // same total as the Total Applications card
+    // count per Workflow Status (same numbers as the status chart), keeping the statuses this card's filters allow
+    const fs = normFilters(w), conds = fs.flatMap(f => f.conds).filter(c => c.value);
+    const st = conds.filter(c => c.field === 'status'), other = fs.map(f => ({ ...f, conds: f.conds.filter(c => c.field !== 'status') }));
+    const ok = lbl => st.every(c => (c.op === 'ne') !== (c.value === lbl));
+    const num = Math.min(series({ module: w.module, measure: 'count', by: 'status', filters: other }).filter(p => ok(p.label)).reduce((a, p) => a + p.value, 0), all);
+    const den = w.pctOf === 'custom' && +w.pctDen > 0 ? +w.pctDen : all;
+    return { num, den, val: den ? num / den * 100 : null };
   }
   const fmt = (m, v, short) => {
     if (m === 'fees') return '₹' + (short && v >= 100000 ? (v / 100000).toFixed(1) + 'L' : Math.round(v).toLocaleString('en-IN'));
@@ -432,11 +446,13 @@
     const t = TYPES[w.type], sel = w.id === selId, h = HEIGHTS[w.h] ? HEIGHTS[w.h][1] : 280;
     let body;
     if (t.kind === 'kpi') {
-      const k = kpi(w), up = k.change >= 0, val = w.type === 'percent' && w.measure !== 'rate' ? fmt('rate', Math.min(99, Math.round(k.val % 100))) : fmtW(w, w.measure, k.val);
+      const pc = w.type === 'percent' ? pctOf(w) : null;
+      const k = kpi(w), up = k.change >= 0, val = pc ? (pc.val == null ? '–' : fmtW(w, 'rate', pc.val)) : fmtW(w, w.measure, k.val);
       body = `<div class="db-kpi"><p class="db-kpi-v">${val}</p>
+        ${pc ? `<p class="db-kpi-of">${fmt('count', pc.num)} out of ${fmt('count', pc.den)}</p>` : ''}
         ${w.compare ? (() => {
           const good = up === (w.upGood !== false), than = { month: 'the previous month', quarter: 'the previous 3 months', year: 'the same month last year' }[w.cmpWith || 'month'];
-          const amt = (w.cmpAs || 'pct') === 'num' ? fmtW(w, w.measure, Math.round(Math.abs(k.change) / 100 * k.val * 10) / 10) : `${Math.abs(k.change)}%`;
+          const amt = (w.cmpAs || 'pct') === 'num' ? (pc ? fmtW(w, 'rate', Math.abs(k.change) / 10) : fmtW(w, w.measure, Math.round(Math.abs(k.change) / 100 * k.val * 10) / 10)) : `${Math.abs(k.change)}%`;
           return `<p class="db-kpi-c ${good ? 'is-up' : 'is-down'}"><span aria-hidden="true">${up ? '▲' : '▼'}</span> ${amt} <span class="db-kpi-cl">${up ? 'more' : 'less'} than ${than}</span></p>`;
         })() : ''}</div>`;
     } else {
@@ -554,6 +570,11 @@
   function axesBoxes(w, k) {
     const groups = (title, label) => box(title, field('db-by', label, sel('db-by', 'by', Object.entries(BY).map(([v, [t]]) => [v, t]), w.by)));
     const values = (title, label) => box(title, field('db-measure', label, sel('db-measure', 'measure', Object.entries(MEASURES), w.measure)))
+    if (w.type === 'percent') {
+      const custom = w.pctOf === 'custom';
+      return box('Card Value', field('db-pof', 'Out of', sel('db-pof', 'pctOf', [['all', 'All applications'], ['custom', 'Custom number']], custom ? 'custom' : 'all'))
+        + (custom ? field('db-pden', 'Custom number', `<input class="fp-input" id="db-pden" type="number" min="1" step="1" inputmode="numeric" data-k="pctDen" value="${esc(String(w.pctDen || ''))}" autocomplete="off">`) : ''));
+    }
     if (k === 'kpi') return values('Card Value', 'Value to show');
     // a pie has no axes: one "Slices" box holds both choices
     if (k === 'pie') return box('Slices', field('db-by', 'Data to show', sel('db-by', 'by', Object.entries(BY).map(([v, [t]]) => [v, t]), w.by))

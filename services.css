@@ -113,9 +113,10 @@
 .tov-titlerow .page-title { margin: 0; }
 .tov-tag { align-self: center; }
 .tov .pb-urls .section-title { margin: 0; }
-.tov-desc { margin: 0; font-size: 16px; line-height: 1.5; color: #505A5F; max-width: 1000px; }
+.tov-desc { margin: 0; font-size: 16px; line-height: 1.5; color: #505A5F; }   /* full width, no early wrap */
 .tov-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
-.tov-fact { align-items: flex-start; }
+.pb-url.tov-fact { align-items: flex-start; }   /* label + value start at the top of every tile */
+.tov-fact-v .nw { white-space: nowrap; }   /* module names wrap only between names */
 .tov-fact-v { margin: 0; font-size: 16px; line-height: 1.37; font-weight: 700; color: #0B4B66; }
 /* cards behave as on Published Service */
 .tov .config-grid .card, .tov .grid-config > .card { min-height: 0; }

@@ -231,19 +231,22 @@
     $('#delCancel').focus(); // the safe choice is focused first
   }
   /* Turning off a switch that already has something added (notifications, documents,
-     a payment, a checklist) asks first. Nothing is deleted, so there is no undo note. */
-  function confirmDisable(noun, where, consequence, onConfirm) {
-    confirmDelete('', onConfirm, consequence, {
-      title: `Proceed to disable ${noun} for this ${where}?`,
-      question: `Are you sure you want to disable ${noun} for this ${where}?`,
+     a payment, a checklist) asks first. Turning it off deletes what was set up, so the undo note shows. */
+  // e.g. "Turning this off deletes your notifications" /
+  //      "The 3 notifications added to this state will be permanently deleted, and no notifications will be sent out for this state."
+  function confirmDisable(one, many, n, where, consequence, onConfirm) {
+    const what = n === 1 ? `The ${one} added` : `The ${n} ${many} added`;
+    confirmDelete('', onConfirm, [el('br'), 'Disabling cannot be undone. Are you sure you want to proceed?'], {
+      title: `Disabling this deletes your ${n === 1 ? one : many}`,
+      question: `${what} to this ${where} will be permanently deleted, and ${consequence}.`,
       cta: 'Proceed',
       undoNote: false,
     });
   }
   const DISABLE_NOTES = {
-    notify: 'This means no notifications will be sent out for this state.',
-    docs: 'This means no documents will be generated for this state.',
-    payment: 'This means no payment will be collected at this state.',
+    notify: ['notification', 'notifications', 'no notifications will be sent out for this state'],
+    docs: ['document', 'documents', 'no documents will be generated for this state'],
+    payment: ['payment', 'payments', 'no payment will be collected at this state'],
   };
   $('#delConfirm').addEventListener('click', () => {
     const run = pendingDelete;
@@ -2226,7 +2229,8 @@
             });
           }
           if (data.enabled && data.items.length) {
-            return confirmDisable(cfg.noun.toLowerCase(), 'state', DISABLE_NOTES[key], () => { data.enabled = false; apply(); });
+            const [one, many, after] = DISABLE_NOTES[key];
+            return confirmDisable(one, many, data.items.length, 'state', after, () => { data.enabled = false; data.items.length = 0; apply(); });   // turning off deletes what was set up
           }
           data.enabled = !data.enabled;
           apply();
@@ -2661,7 +2665,7 @@
             renderInspector();
             $('[aria-labelledby="checklistTitle"]', inspector)?.focus();
           };
-          if (data.enabled && data.item) return confirmDisable('checklist', 'action', 'This means no checklist will be shown for this action.', flip);
+          if (data.enabled && data.item) return confirmDisable('checklist', 'checklists', 1, 'action', 'no checklist will be shown for this action', () => { data.item = null; flip(); });   // turning off deletes the checklist
           flip();
         },
       },
