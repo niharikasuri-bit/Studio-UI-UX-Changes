@@ -471,3 +471,6 @@ circle.db-mark.is-hot { opacity: 1; }
 .db-kb-dlg .dc-vd-title .dc-vd-ico svg { width: 28px; height: 28px; }   /* icon in scale with the 32px popup title */
 
 .db-kpi-of { margin: 2px 0 0; font-size: 14px; line-height: 1.37; color: #505A5F; }   /* Percentage card: the two counts behind the % */
+.sec-flow-info { margin-top: 0; }   /* Add secondary activation state(s) popup: Info box when the module's process flow isn't set up */
+.sec-flow-cta { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }   /* popup footer, next to Cancel: orange primary CTA */
+.sec-flow-info .db-sample-d { line-height: 1.37; }

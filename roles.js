@@ -95,6 +95,16 @@
           <button type="submit" class="btn btn-primary" id="role-submit">Create Role</button>
         </div>
       </form>
+    </dialog>
+
+    <dialog class="modal pfc" id="role-confirm" aria-labelledby="rlc-title" aria-describedby="rlc-desc">
+      <div class="pfc-icon" aria-hidden="true"><svg viewBox="0 0 48 44" width="48" height="48"><path d="M24 2L46 42H2z" fill="#B91900"/><rect x="21.5" y="15" width="5" height="15" rx="1.5" fill="#fff"/><circle cx="24" cy="35.5" r="2.8" fill="#fff"/></svg></div>
+      <h2 class="pfc-title" id="rlc-title"></h2>
+      <p class="pfc-desc" id="rlc-desc"></p>
+      <div class="pfc-actions">
+        <button type="button" class="btn btn-secondary" data-close id="rlc-cancel">Cancel</button>
+        <button type="button" class="btn btn-primary" id="rlc-ok">Continue</button>
+      </div>
     </dialog>`;
 
   let query = '';
@@ -156,7 +166,20 @@
     openRole(-1, e.currentTarget);
     const q = query.trim(); if (q) { nameEl.value = q[0].toLocaleUpperCase() + q.slice(1); nameEl.select(); }
   });
-  $('role-cards').addEventListener('click', e => { const b = e.target.closest('[data-edit]'); if (b) openRole(+b.dataset.edit, b); });
+  /* Edit Role: the role is linked to process flow actions, so confirm first (same popup as checklists, documents, notifications and payments) */
+  const conf = $('role-confirm'); let confOk = null, confBack = null;
+  const LINKED = 'This role is linked to a process flow action. Any change you make here will also be changed in the process flow.';
+  $('rlc-ok').addEventListener('click', () => { const f = confOk; confOk = null; conf.close(); f && f(); });
+  conf.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => conf.close()));
+  conf.addEventListener('click', e => { if (e.target === conf) conf.close(); });
+  conf.addEventListener('close', () => { if (confOk === null) return; confOk = null; confBack && document.contains(confBack) && confBack.focus(); });
+  $('role-cards').addEventListener('click', e => {
+    const b = e.target.closest('[data-edit]'); if (!b) return;
+    const i = +b.dataset.edit, r = roles[i];
+    $('rlc-title').textContent = `Proceed to edit "${r.name}"?`;
+    $('rlc-desc').textContent = `${LINKED} Do you want to continue?`;
+    confOk = () => openRole(i, b); confBack = b; conf.showModal(); $('rlc-cancel').focus();
+  });
   nameEl.addEventListener('input', () => {
     const v = nameEl.value;   // first letter capitalised, like the form builder
     if (v && v[0] !== v[0].toLocaleUpperCase()) { const a = nameEl.selectionStart; nameEl.value = v[0].toLocaleUpperCase() + v.slice(1); nameEl.setSelectionRange(a, a); }

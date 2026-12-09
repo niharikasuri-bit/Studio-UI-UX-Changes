@@ -93,13 +93,13 @@
               <span class="acc-btn-text">${open ? 'Hide details' : 'View details'}</span><span class="sr-only"> for activation state</span>${ic(I.chev, 16, ' stroke-width="2.5"')}</button>
           </div>
           <p class="card-desc acc-desc">The state(s) that determine when this module becomes active and its process flow can begin.</p>
-          <div class="tags acc-summary"><span class="tag tag-info">${plural(p.length, 'Primary activation state')}</span><span class="tag tag-warn">${plural(s.length, 'Secondary activation state')}</span></div>
+          <div class="tags acc-summary"><span class="tag tag-info">${plural(p.length, 'state')} from other modules</span><span class="tag tag-warn">${plural(s.length, 'state')} from this module</span></div>
         </div>
         <div class="acc-panel" id="pb-act-panel" role="region" aria-labelledby="pb-act-t" ${open ? '' : 'hidden'}>
-          <div class="state-box"><div class="state-box-head"><h4 class="state-box-title">Primary activation state</h4></div>
-            <div class="tags">${chips(p, 'tag-info', 'No primary activation states added.')}</div></div>
-          <div class="state-box"><div class="state-box-head"><h4 class="state-box-title">Secondary activation state</h4></div>
-            <div class="tags">${chips(s, 'tag-warn', 'No secondary activation states added.')}</div></div>
+          <div class="state-box"><div class="state-box-head"><h4 class="state-box-title">From other modules</h4></div>
+            <div class="tags">${chips(p, 'tag-info', 'No states from other modules added.')}</div></div>
+          <div class="state-box"><div class="state-box-head"><h4 class="state-box-title">From this module</h4></div>
+            <div class="tags">${chips(s, 'tag-warn', 'No states from this module added.')}</div></div>
         </div>
       </section>`;
     // the module page's own cards (icons, illustrations, buttons), pointed at this module

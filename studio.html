@@ -382,7 +382,7 @@
 <link rel="stylesheet" href="citizen-landing.css?v=1794989059" />
 <link rel="stylesheet" href="users.css?v=1795006817" />
 <link rel="stylesheet" href="preview.css?v=1" />
-<link rel="stylesheet" href="dashboard.css?v=1795094000" />
+<link rel="stylesheet" href="dashboard.css?v=1795094105" />
 <link rel="stylesheet" href="guides.css?v=1794987504" />
 <link rel="stylesheet" href="viewmode.css?v=1795085782" />
 <link rel="stylesheet" href="services.css?v=1795093904" />
@@ -524,12 +524,12 @@
           <div class="acc-panel" id="activation-panel" role="region" aria-labelledby="activation-title" hidden>
             <div class="state-box">
               <div class="state-box-head">
-                <span class="title-with-tip"><h3 class="state-box-title" id="primary-states-title">Primary activation state</h3>
+                <span class="title-with-tip"><h3 class="state-box-title" id="primary-states-title">From other modules</h3>
                   <span class="tip">
-                    <button type="button" class="tip-btn" aria-label="About primary activation state" aria-describedby="tip-primary">
+                    <button type="button" class="tip-btn" aria-label="About states from other modules" aria-describedby="tip-primary">
                       <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
                     </button>
-                    <span class="tip-bubble" role="tooltip" id="tip-primary">When an application reaches any of these states, this module becomes active and its process flow starts.</span>
+                    <span class="tip-bubble" role="tooltip" id="tip-primary">States in another module’s process flow. When an application reaches one of these states, this module starts.</span>
                   </span></span>
                 <button type="button" class="btn-link" id="edit-primary" data-kind="primary" aria-haspopup="dialog" aria-describedby="primary-states-title"><span class="bl-ico"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></svg></span> <span class="bl-text">Edit activation state</span></button>
               </div>
@@ -537,12 +537,12 @@
             </div>
             <div class="state-box">
               <div class="state-box-head">
-                <span class="title-with-tip"><h3 class="state-box-title" id="secondary-states-title">Secondary activation state</h3>
+                <span class="title-with-tip"><h3 class="state-box-title" id="secondary-states-title">From this module</h3>
                   <span class="tip">
-                    <button type="button" class="tip-btn" aria-label="About secondary activation state" aria-describedby="tip-secondary">
+                    <button type="button" class="tip-btn" aria-label="About states from this module" aria-describedby="tip-secondary">
                       <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
                     </button>
-                    <span class="tip-bubble" role="tooltip" id="tip-secondary">Other states that can also make this module active, in addition to the primary ones.</span>
+                    <span class="tip-bubble" role="tooltip" id="tip-secondary">States in this module’s own process flow, at the start or partway through, that can also start this module.</span>
                   </span></span>
                 <button type="button" class="btn-link" id="edit-secondary" data-kind="secondary" aria-haspopup="dialog" aria-describedby="secondary-states-title"><span class="bl-ico"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></svg></span> <span class="bl-text">Edit activation state</span></button>
               </div>
@@ -641,6 +641,10 @@
         <h2 class="modal-title" id="states-title"></h2>
         <p class="modal-desc" id="states-desc"></p>
       </div>
+      <div class="db-sample sec-flow-info" id="sec-flow-info" role="note" aria-labelledby="sec-flow-info-t" hidden>
+        <p class="db-sample-t" id="sec-flow-info-t"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M12 10.5v6M12 7.2v.1" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>Info</p>
+        <p class="db-sample-d" id="sec-flow-info-d"></p>
+      </div>
       <fieldset class="check-list" id="states-list">
         <legend id="states-legend">Process flow states</legend>
       </fieldset>
@@ -651,7 +655,8 @@
     </div>
     <div class="modal-foot end">
       <button type="button" class="btn btn-secondary" data-close id="states-cancel">Cancel</button>
-      <button type="submit" class="btn btn-primary">Save</button>
+      <button type="submit" class="btn btn-primary" id="states-save">Save</button>
+      <a class="btn btn-primary sec-flow-cta" id="sec-flow-info-btn" href="#" hidden>Set Up Process Flow</a>
     </div>
   </form>
 </dialog>
@@ -872,13 +877,13 @@
     activation.hidden = !!m.primary;
     if (!m.primary) {
       const p = m.primaryStates || [], sec = m.secondaryStates || [];
-      $('primary-count').textContent = plural(p.length, 'Primary activation state');
-      $('secondary-count').textContent = plural(sec.length, 'Secondary activation state');
+      $('primary-count').textContent = plural(p.length, 'state') + ' from other modules';
+      $('secondary-count').textContent = plural(sec.length, 'state') + ' from this module';
       const chips = (list, cls, none) => list.length
         ? list.map(n => `<span class="tag ${cls}">${esc(n)}</span>`).join('')
         : `<p class="state-empty">${none}</p>`;
-      $('primary-list').innerHTML = chips(p, 'tag-info', 'No primary activation states added.');
-      $('secondary-list').innerHTML = chips(sec, 'tag-warn', 'No secondary activation states added.');
+      $('primary-list').innerHTML = chips(p, 'tag-info', 'No states from other modules added.');
+      $('secondary-list').innerHTML = chips(sec, 'tag-warn', 'No states from this module added.');
       // No states yet → "Add activation state" with a plus; otherwise "Edit activation state" with the pencil
       const PLUS = '<svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
       const PEN = '<svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></svg>';
@@ -1210,30 +1215,39 @@
   const sDialog = $('states-dialog'), sForm = $('states-form'), sList = $('states-list');
   let sKind = 'primary', sOpener = null, sModule = null, sMode = 'edit', sSaved = false;
 
+  const FROM = { primary: 'from other modules', secondary: 'from this module' };   // box names: where the states come from
   function openStates(kind, module, mode, opener) {
     sKind = kind; sModule = module; sMode = mode; sOpener = opener; sSaved = false;
     const chosen = module[kind + 'States'] || [];
     const name = `<q>${esc(module.name)}</q>`;
     if (mode === 'setup') {
       $('states-title').textContent = 'Set activation state';
-      $('states-desc').textContent = `Choose the ${kind} process flow state(s) at which a record becomes active/eligible for this module. You can change these later in the module dashboard too.`;
+      $('states-desc').textContent = `Choose the process flow state(s) ${FROM[kind]} at which a record becomes active/eligible for this module. You can change these later in the module dashboard too.`;
       $('states-cancel').hidden = false;
       $('states-close').hidden = false;
     } else {
-      $('states-title').textContent = `${chosen.length ? 'Edit' : 'Add'} ${kind} activation state(s)`;
-      $('states-desc').innerHTML = `${chosen.length ? 'Update' : 'Choose'} the ${kind} process flow state(s) at which a record becomes active/eligible for ${name}.`;
+      $('states-title').textContent = `${chosen.length ? 'Edit' : 'Add'} states ${FROM[kind]}`;
+      $('states-desc').innerHTML = `${chosen.length ? 'Update' : 'Choose'} the process flow state(s) ${FROM[kind]} at which a record becomes active/eligible for ${name}.`;
       $('states-cancel').hidden = false;
       $('states-close').hidden = false;
+    }
+    // Secondary activation states are states of this module's own process flow: until that flow is set up, none can be added
+    const noFlow = kind === 'secondary' && mode !== 'setup' && !chosen.length;   // Add secondary (none yet): set up this module's process flow first
+    sList.hidden = noFlow; $('states-save').hidden = noFlow; $('sec-flow-info').hidden = !noFlow; $('sec-flow-info-btn').hidden = !noFlow;
+    if (noFlow) {
+      $('sec-flow-info-d').textContent = `${module.name} doesn’t have a process flow yet. Set up the ${module.name} process flow to add states from this module.`;
+      $('sec-flow-info-btn').href = '#/module/' + encodeURIComponent(module.id) + '/process-flow';
     }
     sList.querySelectorAll('.check-row').forEach(r => r.remove());
     clearStatesError();
     FLOW_STATES.forEach(st => sList.insertAdjacentHTML('beforeend', `
       <label class="check-row"><input type="checkbox" name="state" value="${esc(st)}"${chosen.includes(st) ? ' checked' : ''}> ${esc(st)}</label>`));
     sDialog.showModal();
-    sList.querySelector('input').focus();
+    (noFlow ? $('sec-flow-info-btn') : sList.querySelector('input')).focus();
   }
   $('edit-primary').addEventListener('click', e => openStates('primary', current, 'edit', e.currentTarget));
   $('edit-secondary').addEventListener('click', e => openStates('secondary', current, 'edit', e.currentTarget));
+  $('sec-flow-info-btn').addEventListener('click', () => sDialog.close());   // close the popup, then open the process flow
   sDialog.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => sDialog.close()));
   sDialog.addEventListener('click', e => { if (e.target === sDialog) sDialog.close(); });
   function clearStatesError() {
@@ -1266,7 +1280,7 @@
     if (!viewModule.hidden && current === sModule) renderModule(sModule);
     sSaved = true;
     sDialog.close();
-    live.textContent = `${sKind === 'primary' ? 'Primary' : 'Secondary'} activation state(s) saved for ${sModule.name}.`;
+    live.textContent = `States ${FROM[sKind]} saved for ${sModule.name}.`;
   });
 
   /* ---------- How would you like to create your form? (after a new module's activation state) ---------- */
@@ -1334,7 +1348,7 @@
 })();
 </script>
 <script src="leave-guard.js?v=2"></script>
-<script src="roles.js?v=1795092349"></script>
+<script src="roles.js?v=1795094300"></script>
 <script src="notifications.js?v=1795085404"></script>
 <script src="checklists.js?v=1795085404"></script>
 <script src="payments.js?v=1795086053"></script>
@@ -1349,7 +1363,7 @@
 <script src="dashboard.js?v=1795094004"></script>
 <script src="form.js?v=1795090033"></script>
 <script src="services.js?v=1795093905"></script>
-<script src="published.js?v=1795087411"></script>
+<script src="published.js?v=1795094200"></script>
 
 <script src="guides.js?v=1794987504"></script>
 <script src="brand.js?v=1795600001"></script>
