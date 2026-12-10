@@ -1176,6 +1176,14 @@
     if (id === 'db-range-from') rFrom = e.target.value; else rTo = e.target.value;
     if (rFrom && rTo) { drawGrid(); S.announce(`Showing ${rFrom} to ${rTo}.`); }
   }));
+  /* Leaving with unsaved changes: "Save changes?" (leave-guard.js). Discard Changes puts back the last saved version. */
+  window.StudioLeave?.set({
+    what: 'dashboard',
+    active: () => !$('view-dashboard').hidden,
+    isDirty: () => JSON.stringify(data) !== saved,
+    save: () => { save(); S.toast?.('Dashboard saved'); },
+    discard: () => { data = JSON.parse(saved); selId = null; redraw(); },
+  });
   $('db-save').addEventListener('click', () => { save(); S.announce('Dashboard saved.'); });
 
   window.StudioDashboard = {

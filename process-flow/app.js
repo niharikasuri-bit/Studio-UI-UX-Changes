@@ -3354,7 +3354,18 @@
   });
 
   /* ================= Footer ================= */
-  $('#moduleBackBtn').addEventListener('click', goToModuleDashboard);
+  /* "Save changes?" (Studio's leave-guard.js): edits are kept as they are made, so "unsaved" = different from
+     the flow as it was when opened or last saved with Save. Discard Changes puts that version back. */
+  let pfSnap = JSON.stringify(wf);
+  window.pfLeave = {
+    isDirty: () => JSON.stringify(wf) !== pfSnap,
+    save: () => { clearTimeout(saveTimer); try { localStorage.setItem(STORAGE_KEY, JSON.stringify(wf)); } catch { /* storage unavailable */ } pfSnap = JSON.stringify(wf); },
+    discard: () => { clearTimeout(saveTimer); try { localStorage.setItem(STORAGE_KEY, pfSnap); } catch { /* storage unavailable */ } wf = JSON.parse(pfSnap); },
+  };
+  $('#moduleBackBtn').addEventListener('click', () => {
+    try { if (window.parent !== window && window.parent.StudioLeave) return window.parent.StudioLeave.ask(goToModuleDashboard); } catch { /* other site */ }
+    goToModuleDashboard();
+  });
   // Inside Studio: open Studio's Tutorials and Guides panel; on its own: a note
   $('#guidesBtn').addEventListener('click', () => {
     try { if (window.parent !== window && window.parent.Studio?.openGuides) return window.parent.Studio.openGuides(); } catch { /* other site */ }
@@ -3364,6 +3375,7 @@
     clearTimeout(saveTimer);
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(wf));
+      pfSnap = JSON.stringify(wf);
       $('#savedNote').replaceChildren(el('span', { 'aria-hidden': 'true' }, '✓'), ' Process flow saved');
     } catch {
       toast('Could not save. Your browser is blocking storage.');

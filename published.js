@@ -139,7 +139,7 @@
 ${!setup && saved() ? `
       <div class="digit-infobanner-wrap info pb-ok-info pb-saved" role="status">
         <p class="digit-infobanner-header">${ic('<circle cx="12" cy="12" r="10" fill="currentColor" stroke="none"/><path d="M12 11v6M12 7.5v.5" stroke="#fff" stroke-width="2.4"/>', 20)}Info</p>
-        <p class="pb-ok-info-t">This is where your whole service sits. Come back here any time to see your service app URLs, manage users and translations, and view your modules.</p>
+        <p class="pb-ok-info-t">This is your published service dashboard. Come back here any time to see your service app URLs, manage users, and view modules and configurations.</p>
       </div>` : ''}
 
       <section class="section pb-urls" aria-labelledby="pb-url-t">

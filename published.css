@@ -93,7 +93,7 @@
 
 /* a link that is still being generated: the address greyed out, then "(ready in 4:59)" */
 .pb-gen { margin: 0; min-height: 24px; line-height: 24px; font-size: var(--bodyS); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.pb-gen-u { color: #C84C0E; text-decoration: underline; text-decoration-color: #F2C8B4; text-underline-offset: 2px; }
+.pb-gen-u { color: #B1B4B6; text-decoration: underline; text-decoration-color: #B1B4B6; text-underline-offset: 2px; cursor: not-allowed; }   /* still generating: disabled grey link (underline kept) until the timer ends */
 .pb-gen-tag { flex: none; display: inline-flex; align-items: center; gap: 4px; height: 32px; margin-left: 0; padding: 0 8px; border-radius: 6px; vertical-align: middle;
                background: #FFFBF9; border: 1px solid #F2C8B4; color: #C84C0E; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; text-decoration: none; }   /* theme orange #C84C0E on a very light tint #FFFBF9 = 4.54:1 (AA for 12px bold); the darker #FBEEE8 tint would drop it to 4.11:1 */
 .pb-url.is-gen .pb-icon-btn:disabled { color: #B1B4B6; cursor: not-allowed; background: none; }

@@ -448,6 +448,14 @@
     const c = $('lp-q-view').querySelector(`[data-qcount="${k}"]`); if (c) c.innerHTML = `${e.target.value.length}/${FL[k]}<span class="sr-only"> characters</span>`;
   });
 
+  /* Leaving with unsaved changes: "Save changes?" (leave-guard.js). Discard Changes puts back the last saved version. */
+  window.StudioLeave?.set({
+    what: 'landing page',
+    active: () => !$('view-landing').hidden,
+    isDirty: () => JSON.stringify(data) !== saved,
+    save: () => { save(); S.toast?.('Landing page saved'); },
+    discard: () => { data = JSON.parse(saved); drawProps(); drawPhone(); },
+  });
   $('lp-save').addEventListener('click', () => { save(); S.toast('Landing page saved'); S.announce('Landing page saved.'); });
 
   window.StudioLanding = {
