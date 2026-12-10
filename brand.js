@@ -48,6 +48,10 @@
   var PRIMARY_BG = { '#047575': '#E8F0F0', '#0B5FD7': '#E2EAF6', '#B2491B': '#FBF4F1', '#B94C1C': '#FBF4F1' };   // Lagoon, Horizon, Ember (and Ember's older #B94C1C) only; DIGIT Classic is left as it is
   var PBG = PRIMARY_BG[String(t.primary || DEF.primary).toUpperCase()];
   PBG = PBG ? hex2rgb(PBG) : null;
+  // Info + Info bg from the theme spec, where the theme has its own (Horizon); other themes keep DIGIT's #0057BD / #DEEFFF
+  var THEME_INFO = { '#0B5FD7': ['#193C74', '#E0ECFF'] };
+  var INFO = THEME_INFO[String(t.primary || DEF.primary).toUpperCase()];
+  INFO = INFO ? INFO.map(hex2rgb) : null;
   var PRI = hex2rgb(t.primary || DEF.primary), HEAD = hex2rgb(t.header || DEF.heading), PAGE = hex2rgb(t.background || DEF.page);
   // Studio's orange family (the primary, its darker text shade, hover, tints, borders, illustration oranges):
   // hue ~10–35°, saturated. Each is moved to the theme's hue, keeping how much lighter or darker it was than the primary.
@@ -57,6 +61,10 @@
     if (PBG && c[0] === 251 && c[1] === 238 && c[2] === 232) return PBG;                // Primary bg #FBEEE8 -> the theme's Primary bg                         // primary #C84C0E -> exactly the theme's Primary 1
     if (c[0] === 11 && c[1] === 75 && c[2] === 102) return HEAD;                        // heading blue #0B4B66
     if (c[0] === 238 && c[1] === 238 && c[2] === 238) return PAGE;                       // page background #EEEEEE
+    if (INFO) {                                                                          // theme's own Info colours (Horizon)
+      if (c[0] === 0 && c[1] === 87 && c[2] === 189) return INFO[0];                     // info #0057BD
+      if ((c[0] === 222 && c[1] === 239 && c[2] === 255) || (c[0] === 234 && c[1] === 242 && c[2] === 252)) return INFO[1];   // info bg #DEEFFF / #EAF2FC
+    }
     if (!orange(c)) return null;
     var h = rgb2hsl(c), l = h[2];
     var nl = l <= P0[2] ? l * (P1[2] / P0[2]) : P1[2] + (l - P0[2]) * (1 - P1[2]) / (1 - P0[2]);

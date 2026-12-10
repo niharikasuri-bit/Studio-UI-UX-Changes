@@ -200,10 +200,13 @@
   .pc-list .tag { flex: none; }
   /* several unfinished modules: the list scrolls after 4 rows */
   #pa-list { max-height: 196px; overflow-y: auto; }
-  /* both buttons the same width: a bit wider popup so "Publish Without These Modules" fits; narrow screens wrap the label */
-  .modal.pfc.pc-alert { width: min(600px, calc(100vw - 32px)); }
-  .pc-alert .pfc-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .pc-alert .pfc-actions .btn { height: auto; min-height: 40px; white-space: normal; }
+  /* both buttons the same width, labels never wrap or truncate: the popup grows to fit the longer label
+     (title/desc/list don't push the width); narrow screens stack the buttons */
+  .modal.pfc.pc-alert { width: fit-content; min-width: min(600px, calc(100vw - 32px)); max-width: calc(100vw - 32px); }
+  .pc-alert .pfc-title, .pc-alert .pfc-desc, .pc-alert .pc-list { contain: inline-size; align-self: stretch; }
+  .pc-alert .pfc-actions { grid-template-columns: repeat(2, 1fr); }
+  .pc-alert .pfc-actions .btn { white-space: nowrap; }
+  @media (max-width: 520px) { .pc-alert .pfc-actions { grid-template-columns: 1fr; } }
   .actionbar.is-setup { border-radius: 12px 12px 0 0; }
   .pc-dlg { width: min(520px, calc(100vw - 32px)); }
   .modal.pc-dlg { border-radius: 16px !important; overflow: hidden; }
@@ -1528,6 +1531,6 @@
 <script src="published.js?v=1795600715"></script>
 
 <script src="guides.js?v=1794987504"></script>
-<script src="brand.js?v=1795600001"></script>
+<script src="brand.js?v=1795600002"></script>
 </body>
 </html>
