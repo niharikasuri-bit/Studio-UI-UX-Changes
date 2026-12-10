@@ -50,11 +50,10 @@
 /* draft version tag next to the service name (service and module pages) */
 .draft-tag { display: inline-flex; align-items: center; gap: 4px; vertical-align: middle; margin-left: 12px; height: 28px; padding: 0 10px; border-radius: 6px;
              background: #FFF6E5; border: 1px solid #F3D9A6; color: #9E5F00; font-size: 14px; font-weight: 700; }
-.draft-tag.is-v1 { background: #EAF2FC; color: #0057BD; }   /* V1 = blue */
+.draft-tag.is-v1 { background: #EAF2FC; border-color: #A9C6EC; color: #0057BD; }   /* V1 = blue */
 .draft-tag + .draft-tag { margin-left: 8px; }
-.draft-tag.is-v3 { background: #F1EDFD; color: #5B3FC4; }   /* V3 = purple, as on the services home */
+.draft-tag.is-v3 { background: #F1EDFD; border-color: #C9BDF5; color: #5B3FC4; }   /* V3 = purple, as on the services home */
 .draft-tag svg { flex: none; }
-.draft-tag { border-color: currentColor; }   /* stroke = text colour (V1 blue, V2 amber, V3 purple) */
 
 /* ---------- #/services/all (copy of the Studio landing) ---------- */
 .sva-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
