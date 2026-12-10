@@ -1242,7 +1242,7 @@
       $('states-cancel').hidden = false;
       $('states-close').hidden = false;
     } else {
-      $('states-title').textContent = `${chosen.length ? 'Edit' : 'Add'} states ${FROM[kind]}`;
+      $('states-title').textContent = `${chosen.length ? 'Edit' : 'Add'} activation state`;   // same words as the button that opens it
       $('states-desc').innerHTML = `${chosen.length ? 'Update' : 'Choose'} the process flow state(s) ${FROM[kind]} at which a record becomes active/eligible for ${name}.`;
       $('states-cancel').hidden = false;
       $('states-close').hidden = false;
