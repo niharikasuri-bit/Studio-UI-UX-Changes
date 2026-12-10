@@ -95,6 +95,29 @@
 .pb-gen { margin: 0; min-height: 24px; line-height: 24px; font-size: var(--bodyS); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pb-gen-u { color: #707070; text-decoration: underline; text-decoration-color: #B1B4B6; text-underline-offset: 2px; }
 .pb-gen-tag { flex: none; display: inline-flex; align-items: center; gap: 4px; height: 32px; margin-left: 0; padding: 0 8px; border-radius: 6px; vertical-align: middle;
-               background: #FBEEE8; border: 1px solid #F2C8B4; color: #A33E0B; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; text-decoration: none; }   /* primary tint; #A33E0B on #FBEEE8 = 5.7:1 */
+               background: #FFFBF9; border: 1px solid #F2C8B4; color: #C84C0E; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; text-decoration: none; }   /* theme orange #C84C0E on a very light tint #FFFBF9 = 4.54:1 (AA for 12px bold); the darker #FBEEE8 tint would drop it to 4.11:1 */
 .pb-url.is-gen .pb-icon-btn:disabled { color: #B1B4B6; cursor: not-allowed; background: none; }
 .pb-url.is-gen .pb-open:disabled { opacity: 1; background: #D6D5D4 !important; border-color: #D6D5D4 !important; color: #707070 !important; cursor: not-allowed; }
+
+/* "Your Application is Published" success screen (#/published/success) — reuses the DIGIT panel classes from users.css */
+.pb-ok-wrap { display: flex; flex-direction: column; gap: 24px; padding-bottom: 96px; }
+.pb-ok-wrap .digit-crumbs.um-crumbs { margin: 0; }
+.pb-ok-info.digit-infobanner-wrap { display: flex; flex-direction: column; gap: 4px; padding: 16px; background: #DEEFFF; border: 1px solid #0057BD; border-left-width: 4px; }
+.pb-ok-info .digit-infobanner-header { display: flex; align-items: center; gap: 8px; margin: 0; font: 700 16px/1.17 Roboto, sans-serif; color: #0057BD; }
+.pb-ok-info-t { margin: 0; font: 400 16px/1.37 Roboto, sans-serif; color: #363636; }
+.pb-ok-foot { position: fixed; left: 48px; right: 0; bottom: 0; z-index: 20; height: 72px; border-radius: 12px 12px 0 0; display: flex; align-items: center; justify-content: flex-end; gap: 16px; padding: 0 32px;
+              background: #fff; border-top: 1px solid var(--border); box-shadow: 0 -2px 6px rgba(0,0,0,.05); }
+.pb-ok-foot .btn { height: 40px; min-width: 128px; font-size: 16px; font-weight: 700; text-decoration: none; }
+
+/* Manage User, no users yet: two choice cards (Add User Manually / Upload User Data) */
+.pb-add-cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; margin: 4px -24px -24px; padding: 24px; border-top: 1px solid var(--border); }
+.pb-add-card { flex: 0 1 248px; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 24px 20px;   /* = SMS / Email type tiles (.ntw-tile) */
+               background: #fff; border: 1px solid #D6D5D4; border-radius: 10px; color: inherit; font: inherit; text-decoration: none; cursor: pointer; }
+.pb-add-card { transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+.pb-add-card:hover { border-color: var(--primary); transform: translateY(-4px); box-shadow: 0 8px 20px rgba(0,0,0,.12); }   /* lifts on hover */
+@media (prefers-reduced-motion: reduce) { .pb-add-card { transition: none; } .pb-add-card:hover { transform: none; } }
+.pb-add-card:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.pb-add-ic { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 8px; background: var(--primary-tint, #FBEEE8); color: var(--primary); }
+.pb-add-t { margin-top: 12px; font-size: 16px; font-weight: 700; color: #0B4B66; }
+.pb-add-d { margin-top: 4px; font-size: 14px; line-height: 1.4; color: #707070; }
+.pb-empty.field-empty { justify-content: flex-start; }   /* "Users yet to be added" sits on the left */

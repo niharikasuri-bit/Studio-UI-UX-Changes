@@ -197,3 +197,56 @@
 #view-users .nt-filters .nt-clear-btn { margin-left: auto; }
 #view-users .nt-filters .nt-filter:first-child { flex: 0 1 300px; }   /* search: its usual 300px, not stretched */
 #view-users .nt-filters .nt-filter:not(:first-child) { flex: 0 1 220px; min-width: 160px; }
+
+/* User added (success) = DIGIT Panels (success) inside a DIGIT PanelCard, warning = DIGIT AlertCard (warning).
+   Values from @egovernments/digit-ui-components-css. Sign-in details shown once (like a GitHub token). */
+#um-sfoot[hidden] { display: none; }
+#um-sfoot .btn { gap: 8px; text-decoration: none; }
+#um-sfoot { justify-content: flex-end; gap: 16px; border-radius: 12px 12px 0 0; }   /* both buttons on the right; rounded top corners */
+#um-sfoot .btn-primary { margin-left: 0; }
+.digit-crumbs.um-crumbs { position: static; margin: -8px 0 -8px; padding: 0; background: none; }
+/* PanelCard */
+.um-ok.digit-panelcard-wrap { display: flex; flex-direction: column; width: 100%; padding: 20px 20px 0; background: #fff; border-radius: 12px; box-shadow: 0 1px 2px 0 rgba(0,0,0,.161); overflow: hidden; }
+.um-ok .digit-panelcard-children-wrap { display: flex; flex-direction: column; gap: 24px; padding: 24px 0 20px; }
+.um-ok .digit-panelcard-description { margin: 0; font: 400 16px/1.37 Roboto, sans-serif; color: #505A5F; }
+.um-ok .digit-panelcard-footer { display: flex; padding: 24px; }
+.um-ok .digit-panelcard-footer-buttons { display: flex; flex-wrap: wrap; gap: 16px; margin-left: auto; max-width: 100%; }
+.um-ok .digit-panelcard-footer-buttons .btn { height: 40px; min-width: 160px; font-size: 16px; font-weight: 500; text-decoration: none; }
+/* Panel (success) */
+.um-ok .digit-panel-wrapper { display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 16px 40px 40px; background: #00703C; border-radius: 8px; text-align: center; }   /* inset in the white card with rounded corners (user reference) */
+.um-ok .digit-panel-message-wrapper { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.um-ok .digit-panel-message { margin: 0; font: 700 40px/1.14 Roboto, sans-serif; color: #fff; white-space: pre-wrap; overflow-wrap: break-word; }
+.um-ok .digit-panel-message:focus { outline: none; }
+.um-ok .digit-panel-message:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+.um-ok .digit-panel-info-wrapper { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.um-ok .digit-panel-info { margin: 0; font: 400 20px/1.37 Roboto, sans-serif; color: #fff; }
+.um-ok .digit-panel-response { margin: 0; font: 700 20px/normal Roboto, sans-serif; color: #fff; }
+.um-ok-anim { display: block; margin-bottom: -16px; }
+.um-ok-ring { stroke-dasharray: 214; stroke-dashoffset: 214; animation: um-draw .6s ease-out forwards; }
+.um-ok-tick { stroke-dasharray: 50; stroke-dashoffset: 50; animation: um-draw .35s .5s ease-out forwards; }
+@keyframes um-draw { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .um-ok-ring, .um-ok-tick { animation: none; stroke-dashoffset: 0; } }
+/* AlertCard (warning) */
+.um-warn.digit-infobanner-wrap { display: flex; flex-direction: column; gap: 4px; padding: 16px; background: #FFF9F0; border: 1px solid #9E5F00; border-left-width: 4px; border-radius: 0; }
+.um-warn .digit-infobanner-header { display: flex; align-items: center; gap: 8px; margin: 0; font: 700 16px/1.17 Roboto, sans-serif; color: #9E5F00; }
+.um-warn .um-warn-t { margin: 0; font: 400 16px/1.37 Roboto, sans-serif; color: #363636; }
+/* Sign-in details */
+.um-cred { border: 1px solid #D6D5D4; border-radius: 4px; background: #FAFAFA; }
+.um-cred-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 12px 16px; border-bottom: 1px solid #D6D5D4; }
+.um-cred-t { margin: 0; font-size: 20px; line-height: 1.14; font-weight: 700; color: #0B4B66; }
+.um-cred-list { margin: 0; }
+.um-cred-row { display: grid; grid-template-columns: 160px minmax(0, 1fr); align-items: center; gap: 8px 24px; min-height: 56px; padding: 8px 16px; }
+.um-cred-row + .um-cred-row { border-top: 1px solid #D6D5D4; }
+.um-cred-row dt { font-size: 16px; font-weight: 700; color: #363636; }
+.um-cred-row dd { margin: 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-width: 0; }
+.um-cred-v { font-size: 16px; color: #363636; overflow-wrap: anywhere; }
+.um-cred-v.is-code { padding: 4px 10px; background: #fff; border: 1px solid #D6D5D4; border-radius: 4px; font-family: Roboto, sans-serif; }
+.um-copy { flex: none; height: 32px; min-width: 96px; gap: 6px; font-size: 14px; }
+.um-copy.is-done { color: var(--primary); border-color: var(--primary); background: #FBEEE8; }   /* Copied = orange */
+@media (max-width: 640px) {
+  .um-cred-row { grid-template-columns: 1fr; }
+  .um-cred-row dd { flex-wrap: wrap; }
+  .um-ok .digit-panel-message { font-size: 32px; }
+  .um-ok .digit-panel-info, .um-ok .digit-panel-response { font-size: 16px; }
+  .um-ok .digit-panelcard-footer-buttons { flex-direction: column; width: 100%; }
+}

@@ -380,13 +380,13 @@
 <link rel="stylesheet" href="documents.css?v=1795091185" />
 <link rel="stylesheet" href="landing.css?v=1794989059" />
 <link rel="stylesheet" href="citizen-landing.css?v=1794989059" />
-<link rel="stylesheet" href="users.css?v=1795006817" />
+<link rel="stylesheet" href="users.css?v=1795600306" />
 <link rel="stylesheet" href="preview.css?v=1" />
 <link rel="stylesheet" href="dashboard.css?v=1795094105" />
 <link rel="stylesheet" href="guides.css?v=1794987504" />
 <link rel="stylesheet" href="viewmode.css?v=1795085782" />
 <link rel="stylesheet" href="services.css?v=1795093904" />
-<link rel="stylesheet" href="published.css?v=1795093151" />
+<link rel="stylesheet" href="published.css?v=1795600607" />
 </head>
 <body>
 <a class="skip" href="#content">Skip to main content</a>
@@ -598,7 +598,7 @@
     <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="12" cy="12" r="3"/></svg>
     Preview
   </button>
-  <button class="btn btn-primary">
+  <button class="btn btn-primary" id="ab-publish" onclick="location.hash='#/published/success'">
     <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>
     Publish Service
   </button>
@@ -1027,6 +1027,7 @@
   }
   function route() {
     setupCtas();
+    $('back-btn').hidden = false;   // only the "Service Published Successfully" screen hides it
     // Add User opened from Published Service: leaving the form (Back, Cancel or Add User) returns to Published Service
     try { const ret = sessionStorage.getItem('studio-users-return');
       if (ret && location.hash === '#/users') { sessionStorage.removeItem('studio-users-return'); location.replace(ret); return; }
@@ -1166,18 +1167,26 @@
       started = true;
       return;
     }
-    const pbView = location.hash === '#/published';
+    const pbOk = location.hash === '#/published/success';   // "Service Published Successfully" success screen, before the Published Service page
+    const pbSetup = location.hash === '#/published/setup';   // "Your Service Setup" (Proceed to Setup)
+    const pbView = location.hash === '#/published' || pbSetup || pbOk;
     $('view-published').hidden = !pbView;
-    $('actionbar').hidden = false;
+    $('actionbar').hidden = pbOk;
+    $('back-btn').hidden = pbOk;   // breadcrumb screen: no top-left Back
     $('actionbar').classList.toggle('is-published', pbView);   // published: only "Preview Service", as the primary button
     $('ab-preview').className = 'btn ' + (pbView ? 'btn-primary' : 'btn-secondary');
-    $('ab-preview').lastChild.textContent = pbView ? ' Preview Service ' : ' Preview ';
+    // Your Service Setup: the footer button is Save (shows a toast); elsewhere it opens Preview
+    const abp = $('ab-preview'), abIco = abp.querySelector('svg');
+    abp.lastChild.textContent = pbSetup ? ' Save ' : pbView ? ' Preview Service ' : ' Preview ';
+    abIco.innerHTML = pbSetup ? '<circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/>' : '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="12" cy="12" r="3"/>';
+    abp.onclick = pbSetup ? () => { try { sessionStorage.removeItem('pb-fresh'); } catch (e) {} location.hash = '#/published'; window.Studio.toast('Service setup saved'); } : () => { location.href = 'preview.html'; };   // Save → the full Published Service page
     if (pbView) {
       viewService.hidden = true; viewModule.hidden = true;
       $('back-label').textContent = 'Back to Home';
       if (!window.StudioPublished) { addEventListener('load', route, { once: true }); return; }
-      window.StudioPublished.render(started);
-      document.title = 'Published Service – Studio Prototype – Studio';
+      if (pbOk) { window.StudioPublished.renderSuccess(started); document.title = 'Service Published Successfully – Studio Prototype – Studio'; started = true; return; }
+      window.StudioPublished.render(started, pbSetup);
+      document.title = (pbSetup ? 'Your Service Setup' : 'Published Service') + ' – Studio Prototype – Studio';
       started = true;
       return;
     }
@@ -1207,7 +1216,10 @@
   window.addEventListener('hashchange', route);
   // Inside a module, "Back to Home" returns to the service page
   // Module page -> service page; service page (the first screen of Service Flow) -> the Studio Index. Label stays "Back to Home".
-  $('back-btn').addEventListener('click', () => { if (!viewModule.hidden) location.hash = '#/'; else location.href = 'index.html'; });
+  $('back-btn').addEventListener('click', () => {
+    if (location.hash === '#/published/setup') { location.hash = '#/services/all'; return; }   // Your Service Setup → services home (Template, Import, Duplicate, Edit Published)
+    if (!viewModule.hidden) location.hash = '#/'; else location.href = 'index.html';
+  });
 
   /* ---------- Activation states popup ----------
      mode 'edit'  : from "Edit activation state" on a module page
@@ -1358,12 +1370,12 @@
 <script src="documents.js?v=1795089393"></script>
 <script src="landing.js?v=1795089386"></script>
 <script src="citizen-landing.js?v=1795089386"></script>
-<script src="users.js?v=1795006841"></script>
+<script src="users.js?v=1795600702"></script>
 <script src="preview.js?v=1"></script>
 <script src="dashboard.js?v=1795094004"></script>
 <script src="form.js?v=1795090033"></script>
 <script src="services.js?v=1795093905"></script>
-<script src="published.js?v=1795094200"></script>
+<script src="published.js?v=1795600707"></script>
 
 <script src="guides.js?v=1794987504"></script>
 <script src="brand.js?v=1795600001"></script>

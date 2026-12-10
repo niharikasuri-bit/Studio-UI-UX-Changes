@@ -53,9 +53,9 @@
   const genPct = () => Math.round(100 * (1 - genLeft() / GEN_MS));
   const fmtLeft = ms => { const s = Math.ceil(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
   setInterval(() => {
-    const view = $('view-published'), t = $('pb-gen-t'); if (!view || view.hidden || !t) return;
-    if (genLeft() <= 0) { render(); window.Studio?.announce?.('Employee Portal link is ready.'); return; }
-    t.textContent = fmtLeft(genLeft());
+    const view = $('view-published'), ts = view ? view.querySelectorAll('.pb-gen-t') : []; if (!view || view.hidden || !ts.length) return;
+    if (genLeft() <= 0) { render(); window.Studio?.announce?.(setup ? 'Citizen Portal and Employee Portal links are ready.' : 'Employee Portal link is ready.'); return; }
+    ts.forEach(t => { t.textContent = fmtLeft(genLeft()); });
   }, 1000);
   let modId = null, tab = 'users', open = true;   // Manage Translation is disabled for now
   const modules = () => (window.Studio && window.Studio.modules()) || [];
@@ -122,24 +122,27 @@
     return c.outerHTML;
   }
 
+  let setup = false;   // #/published/setup = "Your Service Setup" (same page, setup wording)
+  const FRESH = 'pb-fresh';   // set by Back on Service Published Successfully: Manage User starts empty
+  const fresh = () => { try { return sessionStorage.getItem(FRESH) === '1'; } catch (e) { return false; } };
   function render(focus) {
     const view = $('view-published'), ms = modules();
     if (!modId || !ms.some(m => m.id === modId)) modId = ms[0] && ms[0].id;
     // for now the service starts with no users: the sample people (u1–u12) are left out, so only users added here count
     const SHOW_EMPTY = true;
-    const mine = SHOW_EMPTY ? usersList().filter(u => !/^u\d{1,2}$/.test(u.id)) : usersList();
+    const mine = fresh() ? [] : SHOW_EMPTY ? usersList().filter(u => !/^u\d{1,2}$/.test(u.id)) : usersList();
     const m = ms.find(x => x.id === modId), roles = byRole(mine), n = mine.length;
     const title = ((document.querySelector('#view-service .page-title') || {}).firstChild || {}).textContent?.trim() || 'Studio Prototype';
     view.innerHTML = `
-      <h1 class="page-title" tabindex="-1">${esc(title)}</h1>
+      <h1 class="page-title" tabindex="-1">${setup ? 'Your Service Setup' : esc(title)}</h1>
 
       <section class="section pb-urls" aria-labelledby="pb-url-t">
-        <h2 class="pb-h"><span class="card-icon">${ic(I.link)}</span><span id="pb-url-t">Service App URLs</span></h2>
-        <div class="pb-url-row">${URLS.map(([k, u], i) => i === GEN_I && genLeft() > 0 ? `
+        <h2 class="pb-h"><span class="card-icon">${ic(I.link)}</span><span id="pb-url-t">${setup ? 'App Created URL' : 'Service App URLs'}</span></h2>
+        <div class="pb-url-row">${URLS.map(([k, u], i) => (i === GEN_I || setup) && genLeft() > 0 ? `
           <div class="pb-url is-gen">
             <div class="pb-url-txt"><p class="pb-url-k" id="pb-u${i}">${k}</p>
               <p class="pb-gen"><span class="pb-gen-u">${esc(u)}</span></p></div>
-            <span class="pb-gen-tag">Generating in <span id="pb-gen-t">${fmtLeft(genLeft())}</span></span>
+            <span class="pb-gen-tag">Generating in <span class="pb-gen-t">${fmtLeft(genLeft())}</span></span>
           </div>` : `
           <div class="pb-url">
             <div class="pb-url-txt"><p class="pb-url-k" id="pb-u${i}">${k}</p><a class="pb-url-a" href="#" aria-describedby="pb-u${i}">${esc(u)}</a></div>
@@ -159,8 +162,11 @@
             <p class="card-desc">Add the users who will work on this service and give them roles to decide what each user can do.</p>
             ${n ? `<ul class="pb-ucount" aria-label="Users by role">${roles.map(([r, c]) => `<li><b>${c} ${c === 1 ? 'User' : 'Users'}</b><span>${esc(r)}</span></li>`).join('')}</ul>
             <div class="pb-foot"><a class="btn btn-secondary" href="#/users">${ic(I.manageUsers, 16)} Manage Users</a><a class="btn btn-primary" href="#/users/new">${ic('<path d="M12 5v14M5 12h14" stroke-width="2.4"/>', 16)} Add User</a></div>`
-            : `<p class="pb-note">${ic(I.alert, 18)} Users yet to be added</p>
-            <div class="pb-foot is-empty"><a class="btn btn-primary" href="#/users/new">${ic('<path d="M12 5v14M5 12h14" stroke-width="2.4"/>', 16)} Add User</a></div>`}`
+            : `<p class="field-empty pb-empty" role="status"><svg class="field-empty-ico" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13h4l2 3h4l2-3h4M4 13l2.5-7h11L20 13v5a1 1 0 01-1 1H5a1 1 0 01-1-1z"/></svg><span>Users yet to be added</span></p>
+            ${!setup ? `<div class="pb-foot is-empty"><a class="btn btn-primary" href="#/users/new">${ic('<path d="M12 5v14M5 12h14" stroke-width="2.4"/>', 16)} Add User</a></div>` : `<div class="pb-add-cards">
+              <a class="pb-add-card" href="#/users/new"><span class="pb-add-ic">${ic(I.plus, 20)}</span><span class="pb-add-t">Add User Manually</span><span class="pb-add-d">Fill in user details one at a time using a simple form.</span></a>
+              <button type="button" class="pb-add-card" id="pb-upload-users"><span class="pb-add-ic">${ic(I.upload, 20)}</span><span class="pb-add-t">Upload User Data</span><span class="pb-add-d">Upload multiple users at once using a CSV file.</span></button>
+            </div>`}`}`
           : `
             <h2 class="pb-h"><span class="card-icon">${ic(I.lang)}</span>Manage Translation</h2>
             <p class="card-desc">Add translations for the text in your service so people can use it in their own language. Download the template, add the translations, and upload it back.</p>
@@ -169,7 +175,7 @@
         </div>
       </section>
 
-      <section class="section" aria-labelledby="pb-mod-t" aria-describedby="pb-mod-d">
+      ${setup ? '' : `<section class="section" aria-labelledby="pb-mod-t" aria-describedby="pb-mod-d">
         <div class="pb-sec-head pb-sec-head--desc"><h2 class="section-title" id="pb-mod-t">Service Modules</h2>
           <p class="section-desc" id="pb-mod-d">These are the service modules you have added. Each module represents a different use case your service can support.</p></div>
         <div class="module-toggle pb-modtabs" role="tablist" aria-label="Modules">${ms.map(x => `
@@ -181,7 +187,7 @@
         <div class="section-head"><h2 class="section-title" id="pb-svc-t">Service Configuration</h2>
           <p class="section-desc">Configure settings that apply across the entire service</p></div>
         ${serviceGrid()}
-      </section>`;
+      </section>`}`;
     if (focus === 'title') view.querySelector('.page-title').focus();
     else if (focus) view.querySelector(focus)?.focus();
   }
@@ -194,7 +200,11 @@
     const c = e.target.closest('[data-copy]');
     if (c) { try { navigator.clipboard.writeText(c.dataset.copy); } catch (er) {} window.Studio?.toast?.('Link copied'); window.Studio?.announce?.('Link copied.'); return; }
     if (e.target.closest('.pb-url-a, .pb-open')) e.preventDefault();   // sample links
-    if (e.target.closest('a[href="#/users/new"]')) { try { sessionStorage.setItem('studio-users-return', '#/published'); } catch (er) {} }   // come back here after adding
+    if (e.target.closest('#pb-upload-users')) { window.Studio?.announce?.('Upload User Data is not available in this prototype yet.'); return; }   // no screen yet
+    // Proceed to Setup: the app URLs start generating now, so the Employee Portal shows its timer
+    if (e.target.closest('#pb-proceed')) { try { sessionStorage.setItem('pb-gen-start', Date.now()); sessionStorage.setItem(FRESH, '1'); } catch (er) {} }
+    if (e.target.closest('#pb-ok-back')) { try { sessionStorage.setItem(FRESH, '1'); } catch (er) {} }   // just published: no users yet
+    if (e.target.closest('a[href="#/users/new"]')) { try { sessionStorage.setItem('studio-users-return', setup ? '#/published/setup' : '#/published'); sessionStorage.removeItem(FRESH); } catch (er) {} }   // come back here after adding (and stop showing the empty state)
   });
   // Tabs: arrow keys move between them (WAI-ARIA tabs)
   document.addEventListener('keydown', e => {
@@ -204,5 +214,37 @@
     e.preventDefault(); tabs[(i + k + tabs.length) % tabs.length].click();
   });
 
-  window.StudioPublished = { render: started => render(started ? 'title' : null), moduleBlock: m => moduleBlock(m), serviceGrid: () => serviceGrid() };
+  /* "Service Published Successfully" — DIGIT Panels (success) in a PanelCard, same component as the User Added Successfully screen */
+  function renderSuccess(started) {
+    const view = $('view-published');
+    view.innerHTML = `
+      <div class="pb-ok-wrap">
+        <nav class="digit-crumbs um-crumbs" aria-label="Breadcrumb"><ol>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="#/">Service Dashboard</a></li>
+          <li><span aria-current="page">Service Published Successfully</span></li>
+        </ol></nav>
+        <section class="um-ok digit-panelcard-wrap" aria-labelledby="pb-ok-t">
+          <div class="digit-panel-wrapper success">
+            <svg class="um-ok-anim" aria-hidden="true" focusable="false" width="100" height="100" viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
+              <circle class="um-ok-ring" cx="50" cy="50" r="34" stroke-width="5"/><path class="um-ok-tick" d="M35 51l10 10 21-22" stroke-width="6"/></svg>
+            <div class="digit-panel-message-wrapper success"><h1 class="digit-panel-message" id="pb-ok-t" tabindex="-1">Service Published Successfully</h1></div>
+          </div>
+          <div class="digit-panelcard-children-wrap">
+            <div class="digit-infobanner-wrap info pb-ok-info" role="note">
+              <p class="digit-infobanner-header">${ic('<circle cx="12" cy="12" r="10" fill="currentColor" stroke="none"/><path d="M12 11v6M12 7.5v.5" stroke="#fff" stroke-width="2.4"/>', 20)}Info</p>
+              <p class="pb-ok-info-t">Proceed to access download links and continue with operational setup to start your service.</p>
+            </div>
+            <p class="digit-panelcard-description">Congratulations! You’ve completed all the basic setup. Your application is now published and ready to go.</p>
+          </div>
+        </section>
+      </div>
+      <footer class="pb-ok-foot">
+        <a class="btn btn-secondary" id="pb-ok-back" href="#/published">Back</a>
+        <a class="btn btn-primary" id="pb-proceed" href="#/published/setup">Proceed to Setup</a>
+      </footer>`;
+    if (started) $('pb-ok-t').focus();
+  }
+
+  window.StudioPublished = { renderSuccess, render: (started, isSetup) => { setup = !!isSetup; render(started ? 'title' : null); }, moduleBlock: m => moduleBlock(m), serviceGrid: () => serviceGrid() };
 })();

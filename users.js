@@ -87,6 +87,10 @@
     <footer class="form-foot" id="um-foot" hidden>
       <button type="submit" form="um-form" class="btn btn-primary" id="um-submit">${I.check} Add User</button>
     </footer>
+    <footer class="form-foot" id="um-sfoot" hidden>
+      <a class="btn btn-secondary" href="#/users/new">${I.plus} Add Another User</a>
+      <a class="btn btn-primary" id="um-s-back" href="#/users">Back to User Management</a>
+    </footer>
 
     <dialog class="modal um-alert" id="um-confirm" aria-labelledby="um-c-title" aria-describedby="um-c-desc">
       <div class="um-alert-head">
@@ -166,7 +170,7 @@
     ? `<span class="tag tag-info um-rtag" title="${esc(u.roles.join(', '))}">${u.roles.length} ${u.roles.length === 1 ? 'Role' : 'Roles'}<span class="sr-only">: ${esc(u.roles.join(', '))}</span></span>`
     : '<span class="um-none">No roles</span>';
   function drawList(focusId) {
-    $('um-foot').hidden = true;
+    $('um-foot').hidden = true; $('um-sfoot').hidden = true; $('um-back-top').hidden = false;
     $('um-back-top').setAttribute('href', 'index.html'); $('um-back-l').textContent = 'Back to Home';
     const act = users.filter(u => u.active).length;
     $('um-body').innerHTML = `
@@ -388,7 +392,7 @@
   function drawForm(u) {
     editing = u || null; picked = u ? [...u.roles] : [];
     const v = u || { current: true };
-    $('um-foot').hidden = false;
+    $('um-foot').hidden = false; $('um-sfoot').hidden = true; $('um-back-top').hidden = false;
     $('um-submit').innerHTML = `${I.check} ${u ? 'Save' : 'Add User'}`;
     $('um-back-top').setAttribute('href', '#/users'); $('um-back-l').textContent = 'Back to User Management';
     $('um-body').innerHTML = `
@@ -513,9 +517,111 @@
     const data = { name: val('um-name'), mobile: val('um-mobile'), gender: val('um-gender'), dob: val('um-dob'), email: val('um-email'), address: val('um-address'),
       type: val('um-type'), appointed: val('um-appointed'), userId: val('um-userid') || val('um-name').toLowerCase().trim().replace(/[^a-z0-9]+/g, '.').replace(/^\.|\.$/g, ''),
       dept: val('um-dept'), desig: val('um-desig'), start: val('um-start'), current: $('um-current').checked, end: $('um-current').checked ? '' : val('um-end'), roles: [...picked] };
-    if (editing) Object.assign(editing, data); else users.unshift({ id: 'u' + Date.now().toString(36), active: true, added: today(), ...data });
-    save(); const was = !!editing; location.hash = '#/users';
-    S.toast(was ? 'User details saved' : 'User added'); S.announce(was ? 'User details saved.' : 'User added.');
+    if (editing) {
+      Object.assign(editing, data); save(); location.hash = '#/users';
+      S.toast('User details saved'); S.announce('User details saved.');
+      return;
+    }
+    // New user → success screen with the sign-in details. The password is only kept for this one screen (like a GitHub token).
+    const nu = { id: 'u' + Date.now().toString(36), active: true, added: today(), ...data };
+    users.unshift(nu); save();
+    try { sessionStorage.setItem(ADDED_KEY, JSON.stringify({ id: nu.id, pw: makePassword() })); } catch (er) {}
+    location.hash = '#/users/added';
+  });
+
+  /* ---------- User added (success) ---------- */
+  const ADDED_KEY = 'studio-users-added';
+  function makePassword() {
+    const sets = ['ABCDEFGHJKLMNPQRSTUVWXYZ', 'abcdefghijkmnpqrstuvwxyz', '23456789', '@#$%&*'];
+    const rnd = n => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; };
+    const all = sets.join('');
+    const out = sets.map(s => s[rnd(s.length)]);                    // at least one of each kind
+    while (out.length < 12) out.push(all[rnd(all.length)]);
+    for (let i = out.length - 1; i > 0; i--) { const j = rnd(i + 1); [out[i], out[j]] = [out[j], out[i]]; }
+    return out.join('');
+  }
+  const I2 = {
+    tick: '<svg aria-hidden="true" focusable="false" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>',
+    copy: '<svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>',
+    done: '<svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+    warn: '<svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3 2 20h20L12 3z" fill="#9E5F00"/><path d="M12 10v4" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="17" r="1.2" fill="#fff"/></svg>',
+  };
+  function drawSuccess() {
+    let saved = null;
+    try { saved = JSON.parse(sessionStorage.getItem(ADDED_KEY)); } catch (e) {}
+    // opened straight from the Studio Index: show the newest user with a fresh password
+    const u = (saved && users.find(x => x.id === saved.id)) || users[0];
+    const pw = (saved && saved.id === u.id && saved.pw) || makePassword();
+    $('um-foot').hidden = true; $('um-sfoot').hidden = false; $('um-back-top').hidden = true;   // breadcrumb screen: no top-left Back
+    // Added from the Published Service page (Manage User tab), or opened as that flow from the Studio Index (?from=published)
+    const fromPub = (() => { try {
+      if (new URLSearchParams(location.search).get('from') === 'published') sessionStorage.setItem('studio-users-return', '#/published');
+      return /^#\/published/.test(sessionStorage.getItem('studio-users-return') || '');
+    } catch (e) { return false; } })();
+    let ret = '#/published'; try { ret = sessionStorage.getItem('studio-users-return') || ret; } catch (e) {}
+    const parent = !fromPub ? ['User Management', '#/users'] : ret === '#/published/setup' ? ['Your Service Setup', '#/published/setup'] : ['Published Service', '#/published'];
+    // Published Service flow: no password shown (so no "copy it now" warning either)
+    const rows = [['Name', u.name, false], ['User ID', u.userId, true]].concat(fromPub ? [] : [['Password', pw, true]]);
+    $('um-s-back').setAttribute('href', parent[1]); $('um-s-back').textContent = 'Back to ' + (parent[1] === '#/published/setup' ? 'Service Setup' : parent[0]);
+
+    $('um-body').innerHTML = `
+      <nav class="digit-crumbs um-crumbs" aria-label="Breadcrumb"><ol>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="${parent[1]}">${parent[0]}</a></li>
+        <li><span aria-current="page">User Added Successfully</span></li>
+      </ol></nav>
+      <section class="um-ok digit-panelcard-wrap" aria-labelledby="um-title">
+        <div class="digit-panel-wrapper success">
+          <svg class="um-ok-anim" aria-hidden="true" focusable="false" width="100" height="100" viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
+            <circle class="um-ok-ring" cx="50" cy="50" r="34" stroke-width="5"/>
+            <path class="um-ok-tick" d="M35 51l10 10 21-22" stroke-width="6"/>
+          </svg>
+          <div class="digit-panel-message-wrapper success">
+            <h1 class="digit-panel-message" id="um-title" tabindex="-1">User Added Successfully</h1>
+          </div>
+        </div>
+        <div class="digit-panelcard-children-wrap">
+          <p class="digit-panelcard-description">The user has been added successfully. This user can now access the service with their assigned role and start performing relevant actions.</p>
+          ${fromPub ? '' : `<div class="digit-infobanner-wrap warning um-warn" role="note">
+            <p class="digit-infobanner-header">${I2.warn}Warning</p>
+            <p class="um-warn-t">Copy these user details now. You won’t be able to see the password again after you leave this page. Share the details with the user so they can sign in.</p>
+          </div>`}
+          <div class="um-cred">
+            <div class="um-cred-head">
+              <h2 class="um-cred-t">User Details</h2>
+              <button type="button" class="btn btn-secondary um-copy" data-copy="all">${I2.copy}<span>Copy All Details</span></button>
+            </div>
+            <dl class="um-cred-list">
+              ${rows.map(([k, v, c]) => `<div class="um-cred-row">
+                <dt>${k}</dt>
+                <dd><span class="um-cred-v${c ? ' is-code' : ''}">${esc(v)}</span>
+                  ${c ? `<button type="button" class="btn btn-secondary um-copy" data-copy="${esc(v)}" aria-label="Copy ${k}">${I2.copy}<span>Copy</span></button>` : ''}</dd>
+              </div>`).join('')}
+            </dl>
+          </div>
+        </div>
+      </section>`;
+    $('um-body').dataset.all = rows.map(([k, v]) => `${k}: ${v}`).join('\n');
+    // leaving the page forgets the password
+    try { sessionStorage.removeItem(ADDED_KEY); } catch (e) {}
+  }
+  async function copyText(t) {
+    try { await navigator.clipboard.writeText(t); return true; }
+    catch (e) {
+      const ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (er) {} ta.remove(); return ok;
+    }
+  }
+  $('um-body').addEventListener('click', async e => {
+    const b = e.target.closest('.um-copy'); if (!b) return;
+    const all = b.dataset.copy === 'all';
+    const ok = await copyText(all ? $('um-body').dataset.all : b.dataset.copy);
+    const what = all ? 'All details' : (b.getAttribute('aria-label') || '').replace(/^Copy /, '');
+    if (!ok) { S.announce('Could not copy. Select the text and copy it yourself.'); return; }
+    S.announce(`${what} copied.`);
+    const lbl = b.querySelector('span'), was = lbl.textContent, ico = b.querySelector('svg').outerHTML;
+    b.classList.add('is-done'); b.querySelector('svg').outerHTML = I2.done; lbl.textContent = 'Copied';
+    clearTimeout(b._t); b._t = setTimeout(() => { b.classList.remove('is-done'); b.querySelector('svg').outerHTML = ico; lbl.textContent = was; }, 2000);
   });
 
   window.StudioUsers = {
@@ -523,6 +629,7 @@
     render(sub, focus) {
       if (!sub) drawList();
       else if (sub === 'new') drawForm(null);
+      else if (sub === 'added') drawSuccess();
       else { const u = users.find(x => x.id === decodeURIComponent(sub)); if (!u) { location.hash = '#/users'; return; } drawForm(u); }
       $('um-body').scrollTop = 0;
       if (focus) $('um-title').focus();
