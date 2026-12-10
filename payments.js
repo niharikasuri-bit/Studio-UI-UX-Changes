@@ -69,7 +69,7 @@
       </div>
       <section class="section nt-filters" aria-label="Filter payments">
         <div class="nt-filter">
-          <label class="nt-label" for="py-search">Search by payment or fee name</label>
+          <label class="nt-label" for="py-search">Search payments by payment or fee name</label>
           <div class="nt-search"><input class="input" id="py-search" type="search" autocomplete="off" aria-describedby="py-count"><span class="rs-ico" aria-hidden="true">${I.search}</span></div>
         </div>
         <div class="nt-filter">

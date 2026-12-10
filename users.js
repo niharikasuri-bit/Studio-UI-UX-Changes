@@ -88,7 +88,7 @@
       <button type="submit" form="um-form" class="btn btn-primary" id="um-submit">${I.check} Add User</button>
     </footer>
     <footer class="form-foot" id="um-sfoot" hidden>
-      <a class="btn btn-secondary" href="#/users/new">${I.plus} Add Another User</a>
+      <a class="btn btn-secondary" id="um-s-add" href="#/users/new">${I.plus} Add Another User</a>
       <a class="btn btn-primary" id="um-s-back" href="#/users">Back to User Management</a>
     </footer>
 
@@ -188,7 +188,7 @@
       </div>
       <section class="section nt-filters" aria-label="Filter users"${users.length ? '' : ' hidden'}>
         <div class="nt-filter">
-          <label class="nt-label" for="um-q">Search by user name or user ID</label>
+          <label class="nt-label" for="um-q">Search users by name or user ID</label>
           <div class="nt-search"><input class="input" id="um-q" type="search" autocomplete="off" aria-describedby="um-count" value="${esc(f.q)}"><span class="rs-ico" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span></div>
         </div>
         <div class="nt-filter">
@@ -518,7 +518,9 @@
       type: val('um-type'), appointed: val('um-appointed'), userId: val('um-userid') || val('um-name').toLowerCase().trim().replace(/[^a-z0-9]+/g, '.').replace(/^\.|\.$/g, ''),
       dept: val('um-dept'), desig: val('um-desig'), start: val('um-start'), current: $('um-current').checked, end: $('um-current').checked ? '' : val('um-end'), roles: [...picked] };
     if (editing) {
-      Object.assign(editing, data); save(); location.hash = '#/users';
+      Object.assign(editing, data); save();
+      try { sessionStorage.setItem(UPDATED_KEY, editing.id); } catch (er) {}
+      location.hash = '#/users/updated';   // User Details Updated Successfully
       S.toast('User details saved'); S.announce('User details saved.');
       return;
     }
@@ -530,7 +532,7 @@
   });
 
   /* ---------- User added (success) ---------- */
-  const ADDED_KEY = 'studio-users-added';
+  const ADDED_KEY = 'studio-users-added', UPDATED_KEY = 'studio-users-updated';
   function makePassword() {
     const sets = ['ABCDEFGHJKLMNPQRSTUVWXYZ', 'abcdefghijkmnpqrstuvwxyz', '23456789', '@#$%&*'];
     const rnd = n => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; };
@@ -546,29 +548,32 @@
     done: '<svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
     warn: '<svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3 2 20h20L12 3z" fill="#9E5F00"/><path d="M12 10v4" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="17" r="1.2" fill="#fff"/></svg>',
   };
-  function drawSuccess() {
+  /* edited = true → "User Details Updated Successfully": no password, no Add Another User, warning only about the user ID */
+  function drawSuccess(edited) {
     let saved = null;
-    try { saved = JSON.parse(sessionStorage.getItem(ADDED_KEY)); } catch (e) {}
+    try { saved = edited ? { id: sessionStorage.getItem(UPDATED_KEY) } : JSON.parse(sessionStorage.getItem(ADDED_KEY)); } catch (e) {}
     // opened straight from the Studio Index: show the newest user with a fresh password
     const u = (saved && users.find(x => x.id === saved.id)) || users[0];
     const pw = (saved && saved.id === u.id && saved.pw) || makePassword();
     $('um-foot').hidden = true; $('um-sfoot').hidden = false; $('um-back-top').hidden = true;   // breadcrumb screen: no top-left Back
     // Added from the Published Service page (Manage User tab), or opened as that flow from the Studio Index (?from=published)
-    const fromPub = (() => { try {
+    const fromPub = !edited && (() => { try {
       if (new URLSearchParams(location.search).get('from') === 'published') sessionStorage.setItem('studio-users-return', '#/published');
       return /^#\/published/.test(sessionStorage.getItem('studio-users-return') || '');
     } catch (e) { return false; } })();
     let ret = '#/published'; try { ret = sessionStorage.getItem('studio-users-return') || ret; } catch (e) {}
     const parent = !fromPub ? ['User Management', '#/users'] : ret === '#/published/setup' ? ['Your Service Setup', '#/published/setup'] : ['Published Service', '#/published'];
     // Published Service flow: no password shown (so no "copy it now" warning either)
-    const rows = [['Name', u.name, false], ['User ID', u.userId, true]].concat(fromPub ? [] : [['Password', pw, true]]);
+    const rows = [['Name', u.name, false], ['User ID', u.userId, true]];   // no password shown (user)
+    const TITLE = edited ? 'User Details Updated Successfully' : 'User Added Successfully';
+    $('um-s-add').hidden = !!edited;
     $('um-s-back').setAttribute('href', parent[1]); $('um-s-back').textContent = 'Back to ' + (parent[1] === '#/published/setup' ? 'Service Setup' : parent[0]);
 
     $('um-body').innerHTML = `
       <nav class="digit-crumbs um-crumbs" aria-label="Breadcrumb"><ol>
         <li><a href="index.html">Home</a></li>
         <li><a href="${parent[1]}">${parent[0]}</a></li>
-        <li><span aria-current="page">User Added Successfully</span></li>
+        <li><span aria-current="page">${TITLE}</span></li>
       </ol></nav>
       <section class="um-ok digit-panelcard-wrap" aria-labelledby="um-title">
         <div class="digit-panel-wrapper success">
@@ -577,25 +582,25 @@
             <path class="um-ok-tick" d="M35 51l10 10 21-22" stroke-width="6"/>
           </svg>
           <div class="digit-panel-message-wrapper success">
-            <h1 class="digit-panel-message" id="um-title" tabindex="-1">User Added Successfully</h1>
+            <h1 class="digit-panel-message" id="um-title" tabindex="-1">${TITLE}</h1>
           </div>
         </div>
         <div class="digit-panelcard-children-wrap">
-          <p class="digit-panelcard-description">The user has been added successfully. This user can now access the service with their assigned role and start performing relevant actions.</p>
+          <p class="digit-panelcard-description">${edited ? 'The user details have been updated successfully. This user can access the service with their updated details and assigned role.' : 'The user has been added successfully. This user can now access the service with their assigned role and start performing relevant actions.'}</p>
           ${fromPub ? '' : `<div class="digit-infobanner-wrap warning um-warn" role="note">
             <p class="digit-infobanner-header">${I2.warn}Warning</p>
-            <p class="um-warn-t">Copy these user details now. You won’t be able to see the password again after you leave this page. Share the details with the user so they can sign in.</p>
+            <p class="um-warn-t">${edited ? 'Make sure to copy the user ID now so you can use it to find this user. You won’t be able to retrieve it again.' : 'Make sure to copy the user ID now so you can use it to find this user. You won’t be able to retrieve it again.'}</p>
           </div>`}
           <div class="um-cred">
             <div class="um-cred-head">
               <h2 class="um-cred-t">User Details</h2>
-              <button type="button" class="btn btn-secondary um-copy" data-copy="all">${I2.copy}<span>Copy All Details</span></button>
+              <button type="button" class="btn btn-secondary um-copy" data-copy="all">${I2.copy}<span>Copy User Details</span></button>
             </div>
             <dl class="um-cred-list">
               ${rows.map(([k, v, c]) => `<div class="um-cred-row">
                 <dt>${k}</dt>
                 <dd><span class="um-cred-v${c ? ' is-code' : ''}">${esc(v)}</span>
-                  ${c ? `<button type="button" class="btn btn-secondary um-copy" data-copy="${esc(v)}" aria-label="Copy ${k}">${I2.copy}<span>Copy</span></button>` : ''}</dd>
+                  ${c && rows.filter(r => r[2]).length > 1 ? `<button type="button" class="btn btn-secondary um-copy" data-copy="${esc(v)}" aria-label="Copy ${k}">${I2.copy}<span>Copy</span></button>` : ''}</dd>
               </div>`).join('')}
             </dl>
           </div>
@@ -603,7 +608,7 @@
       </section>`;
     $('um-body').dataset.all = rows.map(([k, v]) => `${k}: ${v}`).join('\n');
     // leaving the page forgets the password
-    try { sessionStorage.removeItem(ADDED_KEY); } catch (e) {}
+    try { sessionStorage.removeItem(edited ? UPDATED_KEY : ADDED_KEY); } catch (e) {}
   }
   async function copyText(t) {
     try { await navigator.clipboard.writeText(t); return true; }
@@ -616,7 +621,7 @@
     const b = e.target.closest('.um-copy'); if (!b) return;
     const all = b.dataset.copy === 'all';
     const ok = await copyText(all ? $('um-body').dataset.all : b.dataset.copy);
-    const what = all ? 'All details' : (b.getAttribute('aria-label') || '').replace(/^Copy /, '');
+    const what = all ? 'User details' : (b.getAttribute('aria-label') || '').replace(/^Copy /, '');
     if (!ok) { S.announce('Could not copy. Select the text and copy it yourself.'); return; }
     S.announce(`${what} copied.`);
     const lbl = b.querySelector('span'), was = lbl.textContent, ico = b.querySelector('svg').outerHTML;
@@ -629,7 +634,8 @@
     render(sub, focus) {
       if (!sub) drawList();
       else if (sub === 'new') drawForm(null);
-      else if (sub === 'added') drawSuccess();
+      else if (sub === 'added') drawSuccess(false);
+      else if (sub === 'updated') drawSuccess(true);
       else { const u = users.find(x => x.id === decodeURIComponent(sub)); if (!u) { location.hash = '#/users'; return; } drawForm(u); }
       $('um-body').scrollTop = 0;
       if (focus) $('um-title').focus();

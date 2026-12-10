@@ -217,7 +217,7 @@
 .um-ok .digit-panel-message-wrapper { display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .um-ok .digit-panel-message { margin: 0; font: 700 40px/1.14 Roboto, sans-serif; color: #fff; white-space: pre-wrap; overflow-wrap: break-word; }
 .um-ok .digit-panel-message:focus { outline: none; }
-.um-ok .digit-panel-message:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+.um-ok .digit-panel-message:focus-visible { outline: none; }   /* focused only so screen readers announce it; not clickable */
 .um-ok .digit-panel-info-wrapper { display: flex; flex-direction: column; align-items: center; gap: 4px; }
 .um-ok .digit-panel-info { margin: 0; font: 400 20px/1.37 Roboto, sans-serif; color: #fff; }
 .um-ok .digit-panel-response { margin: 0; font: 700 20px/normal Roboto, sans-serif; color: #fff; }

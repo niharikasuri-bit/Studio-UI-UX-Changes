@@ -53,7 +53,7 @@
       </div>
       <section class="section nt-filters" aria-label="Filter roles">
         <div class="nt-filter">
-          <label class="nt-label" for="role-search">Search by role name</label>
+          <label class="nt-label" for="role-search">Search roles by name</label>
           <div class="nt-search"><input class="input" id="role-search" type="search" autocomplete="off" aria-describedby="role-count"><span class="rs-ico" aria-hidden="true">${I.search}</span></div>
         </div>
       </section>

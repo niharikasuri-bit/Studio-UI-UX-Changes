@@ -193,6 +193,65 @@
   .error[hidden] { display: none; }
 
   .modal-foot { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 0 24px 24px; }
+  /* Publish check — 1) alert card list  2) publishing: progress ring + module checklist */
+  .pc-list { align-self: stretch; margin: 8px 0 0; padding: 0; list-style: none; border: 1px solid var(--border); border-radius: 8px; background: #FAFAFA; text-align: left; }
+  .pc-list li { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; padding: 8px 16px; font-size: 16px; font-weight: 700; color: #363636; }
+  .pc-list li + li { border-top: 1px solid var(--border); }
+  .pc-list .tag { flex: none; }
+  /* several unfinished modules: the list scrolls after 4 rows */
+  #pa-list { max-height: 196px; overflow-y: auto; }
+  /* both buttons the same width: a bit wider popup so "Publish Without These Modules" fits; narrow screens wrap the label */
+  .modal.pfc.pc-alert { width: min(600px, calc(100vw - 32px)); }
+  .pc-alert .pfc-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pc-alert .pfc-actions .btn { height: auto; min-height: 40px; white-space: normal; }
+  .actionbar.is-setup { border-radius: 12px 12px 0 0; }
+  .pc-dlg { width: min(520px, calc(100vw - 32px)); }
+  .modal.pc-dlg { border-radius: 16px !important; overflow: hidden; }
+  .modal.pc-dlg[open] { display: flex; flex-direction: column; }   /* only when open: a closed dialog must stay display:none */
+  /* only the module list scrolls; ring, title, text and buttons stay put */
+  .pc-dlg .pc-body { flex: 1; min-height: 0; max-height: calc(100vh - 48px); overflow: hidden; }
+  .pc-dlg .pc-steps { flex: 0 1 auto; min-height: 120px; overflow-y: auto; }
+  .modal.pc-alert[open] { max-height: calc(100vh - 48px); overflow: hidden; }
+  #pa-list { flex: 0 1 auto; min-height: 96px; }
+  .pc-dlg .pc-steps, #pa-list { scrollbar-width: thin; scrollbar-color: #B1B4B6 transparent; }
+  .pc-dlg .pc-steps::-webkit-scrollbar, #pa-list::-webkit-scrollbar { width: 8px; }
+  .pc-dlg .pc-steps::-webkit-scrollbar-thumb, #pa-list::-webkit-scrollbar-thumb { background: #B1B4B6; border-radius: 8px; }
+  /* Publishing popup keeps rounded corners even when the theme uses sharp corners */
+  .pc-body { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 32px 24px 24px; text-align: center; }
+  .pc-ring { position: relative; width: 120px; height: 120px; margin-bottom: 8px; }
+  .pc-ring-bar { stroke: #0057BD; stroke-dasharray: 327; stroke-dashoffset: 327; transition: stroke-dashoffset .6s ease, stroke .3s; }
+  .pc-ring-n { position: absolute; inset: 0; display: grid; place-items: center; font-size: 24px; font-weight: 700; color: #0057BD; transition: opacity .2s; }
+  .pc-ring-tick { stroke-dasharray: 60; stroke-dashoffset: 60; }
+  .pc-ring.is-done .pc-ring-bar { stroke: #00703C; }
+  .pc-ring.is-done .pc-ring-n { opacity: 0; }
+  .pc-ring.is-done .pc-ring-tick { animation: pc-draw .45s .15s ease-out forwards; }
+  .pc-ring.is-done { animation: pc-pop .5s ease-out; }
+  .pc-title { margin: 0; font-size: 24px; line-height: 1.3; font-weight: 700; color: #0B4B66; }
+  .pc-title:focus { outline: none; }   /* focused only so screen readers announce it */
+  .pc-desc { margin: 0; font-size: 16px; line-height: 1.5; color: #707070; }
+  .pc-steps { align-self: stretch; margin: 16px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; text-align: left; }
+  .pc-step { position: relative; display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 16px; border: 1px solid var(--border); border-radius: 8px;
+             background: #FAFAFA; font-size: 16px; font-weight: 700; color: #707070; overflow: hidden; transition: background .3s, border-color .3s, color .3s; }
+  .pc-dot { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; border: 2px solid #C5C5C5; background: #fff; color: #fff; transition: background .3s, border-color .3s; }
+  .pc-step-n { flex: 1; min-width: 0; }
+  .pc-step-s { flex: none; font-size: 14px; font-weight: 500; }
+  .pc-step.is-now { background: #DEEFFF; border-color: #0057BD; color: #0B4B66; }   /* DIGIT info: #0057BD on #DEEFFF */
+  .pc-step.is-now .pc-dot { border-color: #0057BD; border-right-color: transparent; animation: pc-rot .8s linear infinite; }
+  .pc-step.is-now::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255,255,255,.7), transparent); transform: translateX(-100%); animation: pc-shine 1.2s ease-in-out infinite; }
+  .pc-step.is-now .pc-step-s { color: #0057BD; }
+  .pc-step.is-done { background: #F1FFF8; border-color: #9FD8BB; color: #363636; }
+  .pc-step.is-done .pc-dot { background: #00703C; border-color: #00703C; animation: pc-pop .35s ease-out; }
+  .pc-step.is-done .pc-step-s { color: #00703C; font-weight: 700; }
+  .pc-tick { stroke-dasharray: 22; stroke-dashoffset: 22; animation: pc-draw .35s .05s ease-out forwards; }
+  @keyframes pc-rot { to { transform: rotate(360deg); } }
+  @keyframes pc-draw { to { stroke-dashoffset: 0; } }
+  @keyframes pc-pop { 0% { transform: scale(.85); } 60% { transform: scale(1.08); } 100% { transform: scale(1); } }
+  @keyframes pc-shine { to { transform: translateX(100%); } }
+  @media (prefers-reduced-motion: reduce) {
+    .pc-step.is-now .pc-dot, .pc-step.is-now::after, .pc-step.is-done .pc-dot, .pc-ring.is-done { animation: none; }
+    .pc-tick, .pc-ring.is-done .pc-ring-tick { animation: none; stroke-dashoffset: 0; }
+    .pc-ring-bar { transition: none; }
+  }
   .modal-foot .btn { height: 40px; font-size: var(--buttonM); font-weight: 700; }
   .modal-foot .btn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
   /* ---------- Edit activation states popup ---------- */
@@ -361,7 +420,7 @@
 </style>
 <link rel="stylesheet" href="form.css?v=1795090028" />
 <link rel="stylesheet" href="roles.css?v=1795092489" />
-<link rel="stylesheet" href="notifications.css?v=1794479800" />
+<link rel="stylesheet" href="notifications.css?v=1795601004" />
 <link rel="stylesheet" href="checklists.css?v=17944720800" />
 <style>
   /* DIGIT Breadcrumbs: orange links, grey "/" separators, current page grey (#505A5F for contrast on the grey page) */
@@ -380,13 +439,13 @@
 <link rel="stylesheet" href="documents.css?v=1795091185" />
 <link rel="stylesheet" href="landing.css?v=1794989059" />
 <link rel="stylesheet" href="citizen-landing.css?v=1794989059" />
-<link rel="stylesheet" href="users.css?v=1795600306" />
+<link rel="stylesheet" href="users.css?v=1795601301" />
 <link rel="stylesheet" href="preview.css?v=1" />
 <link rel="stylesheet" href="dashboard.css?v=1795094105" />
-<link rel="stylesheet" href="guides.css?v=1794987504" />
+<link rel="stylesheet" href="guides.css?v=1795601101" />
 <link rel="stylesheet" href="viewmode.css?v=1795085782" />
 <link rel="stylesheet" href="services.css?v=1795600804" />
-<link rel="stylesheet" href="published.css?v=1795600607" />
+<link rel="stylesheet" href="published.css?v=1795600610" />
 </head>
 <body>
 <a class="skip" href="#content">Skip to main content</a>
@@ -598,11 +657,40 @@
     <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="12" cy="12" r="3"/></svg>
     Preview
   </button>
-  <button class="btn btn-primary" id="ab-publish" onclick="location.hash='#/published/success'">
+  <button class="btn btn-primary" id="ab-publish">
     <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>
     Publish Service
   </button>
 </div>
+
+<!-- Publish check (Studio Index "Publish With Modules Not Ready"):
+     1) alert card: some modules are not completed  2) publishing progress  3) Service Published Successfully screen -->
+<dialog class="modal pfc pc-alert" id="pub-alert" aria-labelledby="pa-title" aria-describedby="pa-desc">
+  <div class="pfc-icon" aria-hidden="true"><svg viewBox="0 0 48 44" width="48" height="48"><path d="M24 2L46 42H2z" fill="#B91900"/><rect x="21.5" y="15" width="5" height="15" rx="1.5" fill="#fff"/><circle cx="24" cy="35.5" r="2.8" fill="#fff"/></svg></div>
+  <h2 class="pfc-title" id="pa-title">Some Modules Are Not Completed</h2>
+  <p class="pfc-desc" id="pa-desc">These modules are not completed and won’t be published with this service. Do you want to publish the service without these modules?</p>
+  <ul class="pc-list" id="pa-list" aria-label="Modules not completed"></ul>
+  <div class="pfc-actions">
+    <button type="button" class="btn btn-secondary" id="pa-cancel">Cancel</button>
+    <button type="button" class="btn btn-primary" id="pa-ok">Publish Without These Modules</button>
+  </div>
+</dialog>
+
+<dialog class="modal pc-dlg" id="pub-check" aria-labelledby="pc-title" aria-describedby="pc-desc">
+  <div class="pc-body">
+    <div class="pc-ring" id="pc-ring" aria-hidden="true">
+      <svg viewBox="0 0 120 120" width="120" height="120">
+        <circle cx="60" cy="60" r="52" fill="none" stroke="#DEEFFF" stroke-width="10"/>
+        <circle class="pc-ring-bar" id="pc-ring-bar" cx="60" cy="60" r="52" fill="none" stroke-width="10" stroke-linecap="round" transform="rotate(-90 60 60)"/>
+        <path class="pc-ring-tick" d="M42 61l12 12 25-27" fill="none" stroke="#00703C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="pc-ring-n" id="pc-ring-n"></span>
+    </div>
+    <h2 class="pc-title" id="pc-title" tabindex="-1">Publishing Service</h2>
+    <p class="pc-desc" id="pc-desc" role="status"></p>
+    <ol class="pc-steps" id="pc-list" aria-label="Modules being published"></ol>
+  </div>
+</dialog>
 
 <dialog class="modal" id="add-module-dialog" aria-labelledby="add-module-title" aria-describedby="add-module-desc">
   <form id="add-module-form" novalidate>
@@ -1025,8 +1113,57 @@
     if (on) { vmObs = new MutationObserver(scan); roots.forEach(r => vmObs.observe(r, { childList: true, subtree: true })); }
     scan();
   }
+  /* Publish Service. Opened from the Studio Index as "Publish With Modules Not Ready" (?notready=1): first the modules that
+     are not ready (they won't be published), then the modules that will be published, then Service Published Successfully. */
+  (() => {
+    try { if (new URLSearchParams(location.search).get('notready') === '1') sessionStorage.setItem('studio-pub-check', '1'); } catch (e) {}
+    const alertDlg = $('pub-alert'), dlg = $('pub-check'); let opener = null, timers = [];
+    // prototype: the last module isn't completed; every other module is
+    const split = () => { const ms = modules.slice(); const bad = ms.length > 2 ? ms.slice(-2) : ms.length > 1 ? [ms[ms.length - 1]] : []; return { bad, good: ms.filter(m => !bad.includes(m)) }; };
+    const TICK = '<svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path class="pc-tick" d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+    const RING = 327;   // circumference of the progress ring (2πr, r = 52)
+    $('ab-publish').addEventListener('click', e => {
+      let on = false; try { on = sessionStorage.getItem('studio-pub-check') === '1'; } catch (er) {}
+      if (!on || !split().bad.length) { location.hash = '#/published/success'; return; }
+      opener = e.currentTarget;
+      $('pa-list').innerHTML = split().bad.map(m => `<li>${esc(m.name)}<span class="tag tag-warn">Not completed</span></li>`).join('');
+      alertDlg.showModal(); $('pa-cancel').focus();
+    });
+    $('pa-cancel').addEventListener('click', () => { alertDlg.close(); opener?.focus(); });
+    $('pa-ok').addEventListener('click', () => { alertDlg.close(); publish(); });
+    // publishing can't be stopped half way
+    dlg.addEventListener('cancel', e => e.preventDefault());
+    function publish() {
+      const { good } = split(), n = good.length;
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, gap = reduce ? 400 : 1100;
+      const ring = $('pc-ring'), bar = $('pc-ring-bar');
+      ring.classList.remove('is-done'); bar.style.strokeDashoffset = RING;
+      $('pc-title').textContent = 'Publishing Service';
+      $('pc-ring-n').textContent = `0/${n}`;
+      $('pc-desc').textContent = `Publishing ${n} ${n === 1 ? 'module' : 'modules'}. This will take a moment.`;
+      $('pc-list').innerHTML = good.map((m, i) => `<li class="pc-step" id="pc-step-${i}"><span class="pc-dot" aria-hidden="true"></span><span class="pc-step-n">${esc(m.name)}</span><span class="pc-step-s">Waiting</span></li>`).join('');
+      dlg.showModal(); $('pc-title').focus();
+      const set = (i, cls, label, html) => { const li = $('pc-step-' + i); if (!li) return; li.className = 'pc-step ' + cls; li.querySelector('.pc-step-s').textContent = label; if (html != null) li.querySelector('.pc-dot').innerHTML = html; if (cls === 'is-now') li.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' }); };
+      set(0, 'is-now', 'Publishing');
+      good.forEach((m, i) => timers.push(setTimeout(() => {
+        set(i, 'is-done', 'Published', TICK);
+        bar.style.strokeDashoffset = RING * (1 - (i + 1) / n);
+        $('pc-ring-n').textContent = `${i + 1}/${n}`;
+        if (i + 1 < n) { set(i + 1, 'is-now', 'Publishing'); window.Studio.announce(`${m.name} published.`); return; }
+        // all published: green ring with a tick, then the success screen
+        ring.classList.add('is-done');
+        $('pc-title').textContent = 'Service Published';
+        $('pc-desc').textContent = `All ${n} ${n === 1 ? 'module has' : 'modules have'} been published.`;
+        timers.push(setTimeout(() => { dlg.close(); location.hash = '#/published/success'; }, reduce ? 800 : 1400));
+      }, gap * (i + 1))));
+    }
+    dlg.addEventListener('close', () => { timers.forEach(clearTimeout); timers = []; });
+  })();
+
   function route() {
     setupCtas();
+    if (location.hash !== '#/published') { try { sessionStorage.removeItem('pb-saved'); } catch (e) {} }   // the "Service Setup Saved" note shows once, right after Save
+    $('actionbar').classList.toggle('is-setup', location.hash === '#/published/setup');   // Your Service Setup: footer with a 12px top radius
     $('back-btn').hidden = false;   // only the "Service Published Successfully" screen hides it
     // Add User opened from Published Service: leaving the form (Back, Cancel or Add User) returns to Published Service
     try { const ret = sessionStorage.getItem('studio-users-return');
@@ -1098,7 +1235,7 @@
     if (umView) {
       if (!window.StudioUsers) { addEventListener('load', route, { once: true }); return; }
       window.StudioUsers.render(umMatch[1], started);
-      document.title = (umMatch[1] ? (umMatch[1] === 'new' ? 'Add User' : 'Edit User') : 'User Management') + ' – Studio Prototype – Studio';
+      document.title = (umMatch[1] ? ({ new: 'Add User', added: 'User Added Successfully', updated: 'User Details Updated Successfully' }[umMatch[1]] || 'Edit User') : 'User Management') + ' – Studio Prototype – Studio';
       started = true;
       return;
     }
@@ -1177,9 +1314,9 @@
     $('ab-preview').className = 'btn ' + (pbView ? 'btn-primary' : 'btn-secondary');
     // Your Service Setup: the footer button is Save (shows a toast); elsewhere it opens Preview
     const abp = $('ab-preview'), abIco = abp.querySelector('svg');
-    abp.lastChild.textContent = pbSetup ? ' Save ' : pbView ? ' Preview Service ' : ' Preview ';
+    abp.lastChild.textContent = pbSetup ? ' Done ' : pbView ? ' Preview Service ' : ' Preview ';
     abIco.innerHTML = pbSetup ? '<circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/>' : '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="12" cy="12" r="3"/>';
-    abp.onclick = pbSetup ? () => { try { sessionStorage.removeItem('pb-fresh'); } catch (e) {} location.hash = '#/published'; window.Studio.toast('Service setup saved'); } : () => { location.href = 'preview.html'; };   // Save → the full Published Service page
+    abp.onclick = pbSetup ? () => { try { sessionStorage.removeItem('pb-fresh'); sessionStorage.setItem('pb-saved', '1'); } catch (e) {} location.hash = '#/published'; } : () => { location.href = 'preview.html'; };   // Save → the full Published Service page
     if (pbView) {
       viewService.hidden = true; viewModule.hidden = true;
       $('back-label').textContent = 'Back to Home';
@@ -1221,7 +1358,7 @@
   // Inside a module, "Back to Home" returns to the service page
   // Module page -> service page; service page (the first screen of Service Flow) -> the Studio Index. Label stays "Back to Home".
   $('back-btn').addEventListener('click', () => {
-    if (location.hash === '#/published/setup') { location.hash = '#/services/all'; return; }   // Your Service Setup → services home (Template, Import, Duplicate, Edit Published)
+    if (location.hash === '#/published/setup' || location.hash === '#/published') { location.hash = '#/services/all'; return; }   // Your Service Setup / Published Service → services home (Template, Import, Duplicate, Edit Published)
     if (!viewModule.hidden) location.hash = '#/'; else location.href = 'index.html';
   });
 
@@ -1364,22 +1501,22 @@
 })();
 </script>
 <script src="leave-guard.js?v=2"></script>
-<script src="roles.js?v=1795094300"></script>
-<script src="notifications.js?v=1795085404"></script>
-<script src="checklists.js?v=1795085404"></script>
-<script src="payments.js?v=1795086053"></script>
+<script src="roles.js?v=1795601001"></script>
+<script src="notifications.js?v=1795601002"></script>
+<script src="checklists.js?v=1795601001"></script>
+<script src="payments.js?v=1795601001"></script>
 <script src="breadcrumbs.js?v=1795163247"></script>
 <script src="form-empty.js?v=1795091111"></script>
 <script src="loader.js?v=1795089385"></script>
-<script src="documents.js?v=1795089393"></script>
+<script src="documents.js?v=1795601001"></script>
 <script src="landing.js?v=1795089386"></script>
 <script src="citizen-landing.js?v=1795089386"></script>
-<script src="users.js?v=1795600702"></script>
+<script src="users.js?v=1795601213"></script>
 <script src="preview.js?v=1"></script>
-<script src="dashboard.js?v=1795094004"></script>
+<script src="dashboard.js?v=1795601201"></script>
 <script src="form.js?v=1795090033"></script>
 <script src="services.js?v=1795093905"></script>
-<script src="published.js?v=1795600707"></script>
+<script src="published.js?v=1795600713"></script>
 
 <script src="guides.js?v=1794987504"></script>
 <script src="brand.js?v=1795600001"></script>

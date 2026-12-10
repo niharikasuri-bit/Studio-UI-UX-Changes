@@ -259,7 +259,7 @@
       </div>
       <section class="section nt-filters" aria-label="Filter documents">
         <div class="nt-filter">
-          <label class="nt-label" for="dc-search">Search by document name</label>
+          <label class="nt-label" for="dc-search">Search documents by name</label>
           <div class="nt-search"><input class="input" id="dc-search" type="search" autocomplete="off" aria-describedby="dc-count" value="${esc(f.q)}"><span class="rs-ico" aria-hidden="true">${I.search}</span></div>
         </div>
         <div class="nt-filter">

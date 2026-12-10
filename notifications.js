@@ -50,7 +50,7 @@
       </div>
       <section class="section nt-filters" aria-label="Filter notifications">
         <div class="nt-filter">
-          <label class="nt-label" for="nt-search">Search by notification name</label>
+          <label class="nt-label" for="nt-search">Search notifications by name or message</label>
           <div class="nt-search"><input class="input" id="nt-search" type="search" autocomplete="off" aria-describedby="nt-count"><span class="rs-ico" aria-hidden="true">${I.search}</span></div>
         </div>
         <div class="nt-filter">
@@ -168,7 +168,7 @@
 
   function render() {
     const q = f.q.trim().toLowerCase();
-    const shown = list.filter(n => (!q || n.name.toLowerCase().includes(q)) && (!f.state || n.state === f.state) && (!f.type || n.type === f.type));
+    const shown = list.filter(n => (!q || [n.name, n.subject, n.message].some(t => (t || '').toLowerCase().includes(q))) && (!f.state || n.state === f.state) && (!f.type || n.type === f.type));
     $('nt-list').innerHTML = shown.map(n => `
       <li class="nt-card">
         <div class="nt-body">

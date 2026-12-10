@@ -124,6 +124,7 @@
 
   let setup = false;   // #/published/setup = "Your Service Setup" (same page, setup wording)
   const FRESH = 'pb-fresh';   // set by Back on Service Published Successfully: Manage User starts empty
+  const saved = () => { try { return sessionStorage.getItem('pb-saved') === '1'; } catch (e) { return false; } };   // just saved Your Service Setup: say what this page is
   const fresh = () => { try { return sessionStorage.getItem(FRESH) === '1'; } catch (e) { return false; } };
   function render(focus) {
     const view = $('view-published'), ms = modules();
@@ -135,9 +136,14 @@
     const title = ((document.querySelector('#view-service .page-title') || {}).firstChild || {}).textContent?.trim() || 'Studio Prototype';
     view.innerHTML = `
       <h1 class="page-title" tabindex="-1">${setup ? 'Your Service Setup' : esc(title)}</h1>
+${!setup && saved() ? `
+      <div class="digit-infobanner-wrap info pb-ok-info pb-saved" role="status">
+        <p class="digit-infobanner-header">${ic('<circle cx="12" cy="12" r="10" fill="currentColor" stroke="none"/><path d="M12 11v6M12 7.5v.5" stroke="#fff" stroke-width="2.4"/>', 20)}Info</p>
+        <p class="pb-ok-info-t">This is where your whole service sits. Come back here any time to see your service app URLs, manage users and translations, and view your modules.</p>
+      </div>` : ''}
 
       <section class="section pb-urls" aria-labelledby="pb-url-t">
-        <h2 class="pb-h"><span class="card-icon">${ic(I.link)}</span><span id="pb-url-t">${setup ? 'App Created URL' : 'Service App URLs'}</span></h2>
+        <h2 class="pb-h"><span class="card-icon">${ic(I.link)}</span><span id="pb-url-t">Service App URLs</span></h2>
         <div class="pb-url-row">${URLS.map(([k, u], i) => (i === GEN_I || setup) && genLeft() > 0 ? `
           <div class="pb-url is-gen">
             <div class="pb-url-txt"><p class="pb-url-k" id="pb-u${i}">${k}</p>
@@ -161,12 +167,9 @@
             <h2 class="pb-h"><span class="card-icon pb-ic-lg">${ic(I.manageUsers, 24)}</span>Manage User</h2>
             <p class="card-desc">Add the users who will work on this service and give them roles to decide what each user can do.</p>
             ${n ? `<ul class="pb-ucount" aria-label="Users by role">${roles.map(([r, c]) => `<li><b>${c} ${c === 1 ? 'User' : 'Users'}</b><span>${esc(r)}</span></li>`).join('')}</ul>
-            <div class="pb-foot"><a class="btn btn-secondary" href="#/users">${ic(I.manageUsers, 16)} Manage Users</a><a class="btn btn-primary" href="#/users/new">${ic('<path d="M12 5v14M5 12h14" stroke-width="2.4"/>', 16)} Add User</a></div>`
+            <div class="pb-foot">${setup ? '' : `<a class="btn btn-secondary" href="#/users">${ic(I.manageUsers, 16)} Manage Users</a>`}<a class="btn btn-primary" href="#/users/new">${ic('<path d="M12 5v14M5 12h14" stroke-width="2.4"/>', 16)} Add User</a></div>`
             : `<p class="field-empty pb-empty" role="status"><svg class="field-empty-ico" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13h4l2 3h4l2-3h4M4 13l2.5-7h11L20 13v5a1 1 0 01-1 1H5a1 1 0 01-1-1z"/></svg><span>Users yet to be added</span></p>
-            ${!setup ? `<div class="pb-foot is-empty"><a class="btn btn-primary" href="#/users/new">${ic('<path d="M12 5v14M5 12h14" stroke-width="2.4"/>', 16)} Add User</a></div>` : `<div class="pb-add-cards">
-              <a class="pb-add-card" href="#/users/new"><span class="pb-add-ic">${ic(I.plus, 20)}</span><span class="pb-add-t">Add User Manually</span><span class="pb-add-d">Fill in user details one at a time using a simple form.</span></a>
-              <button type="button" class="pb-add-card" id="pb-upload-users"><span class="pb-add-ic">${ic(I.upload, 20)}</span><span class="pb-add-t">Upload User Data</span><span class="pb-add-d">Upload multiple users at once using a CSV file.</span></button>
-            </div>`}`}`
+            <div class="pb-foot is-empty"><a class="btn btn-primary" href="#/users/new">${ic('<path d="M12 5v14M5 12h14" stroke-width="2.4"/>', 16)} Add User</a></div>`}`
           : `
             <h2 class="pb-h"><span class="card-icon">${ic(I.lang)}</span>Manage Translation</h2>
             <p class="card-desc">Add translations for the text in your service so people can use it in their own language. Download the template, add the translations, and upload it back.</p>

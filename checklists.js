@@ -53,7 +53,7 @@
       </div>
       <section class="section nt-filters" aria-label="Filter checklists">
         <div class="nt-filter">
-          <label class="nt-label" for="cl-search">Search by checklist name</label>
+          <label class="nt-label" for="cl-search">Search checklists by name</label>
           <div class="nt-search"><input class="input" id="cl-search" type="search" autocomplete="off" aria-describedby="cl-count"><span class="rs-ico" aria-hidden="true">${I.search}</span></div>
         </div>
         <div class="nt-filter">

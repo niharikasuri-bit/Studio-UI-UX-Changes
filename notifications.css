@@ -3,6 +3,7 @@
 .nt-main { padding-bottom: 48px; }
 .nt-filters { display: flex; flex-wrap: wrap; gap: 16px 24px; padding: 20px 24px; }
 .nt-filter { display: flex; flex-direction: column; gap: 4px; width: min(300px, 100%); }
+.nt-filter:has(#nt-search), .nt-filter:has(#py-search) { width: min(420px, 100%); }   /* Notifications + Payments search: longer labels, a bit wider */
 .nt-label { font-size: 16px; line-height: 20px; color: #707070; }
 .nt-search { position: relative; }
 .nt-search .input { width: 100%; height: 40px; padding: 0 40px 0 12px; }

@@ -12,8 +12,8 @@
 .pb-url { display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: #FAFAFA; border: 1px solid var(--border); border-radius: var(--radius-card); min-width: 0; }
 .pb-url-txt { flex: 1; min-width: 0; display: grid; gap: 4px; }
 .pb-url-k { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #707070; }
-.pb-url-a { color: #A33E0B; font-size: var(--bodyS); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-decoration: underline; text-underline-offset: 2px; }
-.pb-url-a:hover { color: #A33E0B; }
+.pb-url-a { color: #C84C0E; font-size: var(--bodyS); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-decoration: underline; text-underline-offset: 2px; }
+.pb-url-a:hover { color: #C84C0E; }   /* theme orange #C84C0E on #FAFAFA = 4.66:1 (AA) */
 .pb-icon-btn { flex: none; width: 32px; height: 32px; display: grid; place-items: center; border: 0; border-radius: var(--radius-btn); background: none; color: var(--primary); cursor: pointer; }
 .pb-icon-btn:hover { background: #FBEEE8; }
 .pb-open { flex: none; height: 32px !important; min-height: 32px !important; padding: 0 12px !important; gap: 6px; font-size: 14px !important; }
@@ -93,7 +93,7 @@
 
 /* a link that is still being generated: the address greyed out, then "(ready in 4:59)" */
 .pb-gen { margin: 0; min-height: 24px; line-height: 24px; font-size: var(--bodyS); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.pb-gen-u { color: #707070; text-decoration: underline; text-decoration-color: #B1B4B6; text-underline-offset: 2px; }
+.pb-gen-u { color: #C84C0E; text-decoration: underline; text-decoration-color: #F2C8B4; text-underline-offset: 2px; }
 .pb-gen-tag { flex: none; display: inline-flex; align-items: center; gap: 4px; height: 32px; margin-left: 0; padding: 0 8px; border-radius: 6px; vertical-align: middle;
                background: #FFFBF9; border: 1px solid #F2C8B4; color: #C84C0E; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; text-decoration: none; }   /* theme orange #C84C0E on a very light tint #FFFBF9 = 4.54:1 (AA for 12px bold); the darker #FBEEE8 tint would drop it to 4.11:1 */
 .pb-url.is-gen .pb-icon-btn:disabled { color: #B1B4B6; cursor: not-allowed; background: none; }
@@ -121,3 +121,6 @@
 .pb-add-t { margin-top: 12px; font-size: 16px; font-weight: 700; color: #0B4B66; }
 .pb-add-d { margin-top: 4px; font-size: 14px; line-height: 1.4; color: #707070; }
 .pb-empty.field-empty { justify-content: flex-start; }   /* "Users yet to be added" sits on the left */
+
+/* "Service Setup Saved" note at the top of Published Service, right after Save on Your Service Setup */
+.pb-saved { margin: 0; }

@@ -419,7 +419,7 @@
     <dialog class="modal dlg-logic" id="db-flt-dlg" aria-labelledby="db-flt-t">
       <form id="db-flt-form" novalidate>
         <div class="lg-head">
-          <h2 class="lg-title db-flt-title"><span class="dc-vd-ico" aria-hidden="true">${I.plusSq}</span><span id="db-flt-t">Add Filter</span></h2>
+          <h2 class="lg-title db-flt-title"><span id="db-flt-t">Add Filter</span></h2>
           <button type="button" class="icon-btn" data-close aria-label="Close">${I.close}</button>
         </div>
         <div class="lg-body" id="db-flt-body"></div>
