@@ -385,7 +385,7 @@
 <link rel="stylesheet" href="dashboard.css?v=1795094105" />
 <link rel="stylesheet" href="guides.css?v=1794987504" />
 <link rel="stylesheet" href="viewmode.css?v=1795085782" />
-<link rel="stylesheet" href="services.css?v=1795093904" />
+<link rel="stylesheet" href="services.css?v=1795600803" />
 <link rel="stylesheet" href="published.css?v=1795600607" />
 </head>
 <body>
@@ -1193,8 +1193,12 @@
     viewService.hidden = !!m;
     viewModule.hidden = !m;
     let draft = ''; try { draft = sessionStorage.getItem('studio-draft') || ''; } catch (e) {}
-    [viewService, viewModule].forEach(v => { const t = v.querySelector('.page-title'); t.querySelector('.draft-tag')?.remove();
-      if (draft) t.insertAdjacentHTML('beforeend', `<span class="draft-tag">${draft} · Draft</span>`); });
+    [viewService, viewModule].forEach(v => { const t = v.querySelector('.page-title'); t.querySelectorAll('.draft-tag').forEach(x => x.remove());
+      // module page: version tags next to the service name — V1 blue, V2 amber
+      // same branch icon + colours as the version tags on the services home (V1 blue, V2 amber, V3 purple)
+      const verIco = '<svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="7" cy="5" r="2.2"/><circle cx="7" cy="19" r="2.2"/><circle cx="17" cy="7" r="2.2"/><path d="M7 7.2v9.6M17 9.2c0 4.5-6.5 3.6-9.4 7.6"/></svg>';
+      if (v === viewModule) t.insertAdjacentHTML('beforeend', [['is-v1', 'V1'], ['', 'V2'], ['is-v3', 'V3']].map(([c, n]) => `<span class="draft-tag ${c}">${verIco} ${n} - Draft</span>`).join(''));
+      else if (draft) t.insertAdjacentHTML('beforeend', `<span class="draft-tag">${draft} · Draft</span>`); });
     // On a module dashboard the back button returns to the service dashboard
     $('back-label').textContent = m ? 'Back to Service Dashboard' : 'Back to Home';
     if (m) {
