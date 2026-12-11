@@ -448,7 +448,7 @@
 .lg-sum-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 6px;
               font-size: 16px; color: #363636; background: #fff; }
 .lg-if-s { font-weight: 700; color: #707070; }
-.lg-and-s { align-self: center; font-size: 14px; font-weight: 700; color: #C84C0E; }
+.lg-and-s { align-self: center; font-size: 14px; font-weight: 700; color: #0057BD; }   /* summary And/Or stays blue (user), not theme orange */
 .lg-then { border: 0; padding: 0 2px; background: none; }
 .lg-tag { display: inline-flex; align-items: center; min-height: 28px; padding: 2px 10px; border-radius: 4px; background: #EAF2FC; color: #0057BD; font-weight: 700; font-size: 14px; }
 .lg-foot { display: flex; justify-content: flex-end; gap: 12px; padding: 12px 24px 20px; border-top: 1px solid var(--divider); }
