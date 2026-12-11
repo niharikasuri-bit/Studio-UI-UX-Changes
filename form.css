@@ -441,7 +441,7 @@
 .lg-join { align-self: center; display: inline-flex; gap: 2px; padding: 3px; background: #FFFBF9; border: 1px solid var(--primary, #C84C0E); border-radius: var(--radius-card, 8px); }   /* same bg as the 'Generating in' timer tag + Primary 1 stroke */
 .lg-join-b { min-width: 56px; height: 32px; padding: 0 14px; border: 0; border-radius: var(--radius-btn, 4px); background: none; color: var(--primary, #C84C0E);   /* Primary 1 on #FFFBF9 = 4.54:1 (AA) */
              font: 700 14px/1 Roboto, system-ui, sans-serif; cursor: pointer; }
-.lg-join-b:hover { background: #fff; }   /* unselected option turns white on hover (#C84C0E on white = 4.67:1) */
+.lg-join-b:hover { background: #fff; box-shadow: inset 0 0 0 1px var(--primary, #C84C0E); }   /* hover: white fill + orange stroke (#C84C0E on white = 4.67:1) */
 .lg-join-b[aria-checked="true"], .lg-join-b[aria-checked="true"]:hover { background: var(--primary, #C84C0E); color: #fff; }   /* active = Primary 1, white text 4.7:1 */
 .lg-join-b:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 /* Summary: larger, easier to read */
