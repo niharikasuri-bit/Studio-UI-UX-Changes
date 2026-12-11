@@ -220,7 +220,7 @@
     $('#delTitle').textContent = title || `Proceed to delete ${what}"${name}"?`;
     $('#delDesc').replaceChildren(
       ...(question
-        ? [question]
+        ? [].concat(question)   // a string, or an array of strings / nodes (for bold parts)
         : [`Are you sure you want to delete ${what}`, el('strong', {}, `"${name}"`), '?']),
       // extra may be a string or an array of strings/nodes (for bold parts)
       ' ', ...(extra ? [].concat(extra) : []), ...(undoNote ? [el('br'), 'This action cannot be undone.'] : [])
@@ -233,20 +233,26 @@
   /* Turning off a switch that already has something added (notifications, documents,
      a payment, a checklist) asks first. Turning it off deletes what was set up, so the undo note shows. */
   // e.g. "Disabling will permanently delete your notifications" /
-  //      "No notifications will be sent out for this state. Are you sure you want to disable and delete the notifications for this state?"
-  function confirmDisable(one, many, n, where, consequence, onConfirm) {
-    // title states what happens; the description asks the question
+  //      "**2 notifications** are attached to this state and will no longer be sent out.
+  //       Are you sure you want to disable and delete the notifications for this state?"
+  function confirmDisable(one, many, n, where, verb, onConfirm) {
+    const things = n === 1 ? one : many;
+    // title states what happens; the description is ONE sentence with the count (bold) and what stops, then the question
     confirmDelete('', onConfirm, [], {
-      title: `Disabling will permanently delete your ${n === 1 ? one : many}`,
-      question: `${consequence.charAt(0).toUpperCase() + consequence.slice(1)}. Are you sure you want to disable and delete the ${many} for this ${where}?`,
+      title: `Disabling will permanently delete your ${things}`,
+      question: [
+        el('strong', {}, `${n} ${things}`),
+        ` ${n === 1 ? 'is' : 'are'} attached to this ${where} and will no longer be ${verb}. Are you sure you want to disable and delete the ${things} for this ${where}?`,
+      ],
       cta: 'Proceed',
       undoNote: false,
     });
   }
+  // [one, many, what stops happening]
   const DISABLE_NOTES = {
-    notify: ['notification', 'notifications', 'no notifications will be sent out for this state'],
-    docs: ['document', 'documents', 'no documents will be generated for this state'],
-    payment: ['payment', 'payments', 'no payment will be collected at this state'],
+    notify: ['notification', 'notifications', 'sent out'],
+    docs: ['document', 'documents', 'generated'],
+    payment: ['payment', 'payments', 'collected'],
   };
   $('#delConfirm').addEventListener('click', () => {
     const run = pendingDelete;
@@ -2687,7 +2693,7 @@
             renderInspector();
             $('[aria-labelledby="checklistTitle"]', inspector)?.focus();
           };
-          if (data.enabled && data.item) return confirmDisable('checklist', 'checklists', 1, 'action', 'no checklist will be shown for this action', () => { data.item = null; flip(); });   // turning off deletes the checklist
+          if (data.enabled && data.item) return confirmDisable('checklist', 'checklists', 1, 'action', 'shown', () => { data.item = null; flip(); });   // turning off deletes the checklist
           flip();
         },
       },
