@@ -19,7 +19,7 @@
   };
   const actLabel = k => (data.actions.labels && data.actions.labels[k]) || ACTIONS[k][0];
   const DEFAULT = () => ({
-    hero: { on: true, title: 'Business License', desc: 'Learn more about Business License, submit an application, and track the progress of your applications.' },
+    hero: { on: true, title: 'Business License', desc: 'Learn more about the business license, submit an application, and track the progress of your applications.' },
     actions: { on: true, list: ['apply', 'renew', 'track'] },
     faq: { on: true, list: [
       { q: 'Who can apply?', a: 'Any business owner trading within the city limits can apply for a business license.' },
@@ -104,7 +104,7 @@
     <dialog class="modal dc-vd lp-faq-dlg" id="lp-faq-dlg" aria-labelledby="lp-fq-t" aria-describedby="lp-fq-d">
       <form id="lp-faq-form" novalidate>
         <button type="button" class="icon-btn dc-vd-close" data-close aria-label="Close">${I.close}</button>
-        <div class="vd-head"><h2 class="dc-vd-title" id="lp-fq-t"><span class="dc-vd-ico" aria-hidden="true">${I.plusSq}</span><span id="lp-fq-tt">Add FAQ</span></h2>
+        <div class="vd-head"><h2 class="dc-vd-title" id="lp-fq-t"><span class="dc-vd-ico" aria-hidden="true">${I.plusSq}</span><span id="lp-fq-tt">Add an FAQ</span></h2>
         <p class="dc-vd-desc" id="lp-fq-d">Add a question applicants often ask, and its answer.</p></div>
         <div class="dc-vd-field">
           <label class="dc-vd-label" for="lp-fq-q">Question <span class="req" aria-hidden="true">*</span></label>
@@ -118,7 +118,7 @@
         </div>
         <div class="dc-vd-actions">
           <button type="button" class="btn btn-secondary" data-close>Cancel</button>
-          <button type="submit" class="btn btn-primary" id="lp-fq-ok">Add FAQ</button>
+          <button type="submit" class="btn btn-primary" id="lp-fq-ok">Add an FAQ</button>
         </div>
       </form>
     </dialog>`;
@@ -226,7 +226,7 @@
               <button type="button" class="lp-li-open" data-editfaq="${i}" aria-label="Edit FAQ ${i + 1}: ${esc(x.q)}">FAQ ${i + 1}</button>
               <button type="button" class="lp-li-btn" data-rmfaq="${i}" aria-label="Delete FAQ ${i + 1}">${I.trash}</button></li>`).join('')}</ul>`
               : `<p class="field-empty lp-faq-none" role="status"><svg class="field-empty-ico" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13h4l2 3h4l2-3h4M4 13l2.5-7h11L20 13v5a1 1 0 01-1 1H5a1 1 0 01-1-1z"/></svg><span>FAQs yet to be added.</span></p>`}
-            <button type="button" class="btn btn-secondary lp-ic-add" id="lp-add-faq">${I.plus} Add FAQ</button>` : ''}
+            <button type="button" class="btn btn-secondary lp-ic-add" id="lp-add-faq">${I.plus} Add an FAQ</button>` : ''}
         </div>
       </div>`;
     $('lp-props').querySelectorAll('.tip').forEach(t => { const b2 = t.querySelector('.tip-btn'); if (!b2) return;
@@ -276,14 +276,14 @@
 
   /* ---------- Add / edit question ---------- */
   const faqDlg = $('lp-faq-dlg'); let faqIdx = -1, faqBack = null;
-  // character counts in the Add / Edit FAQ popup (same caps as the FAQ item properties)
+  // character counts in the Add an FAQ / Edit FAQ popup (same caps as the FAQ item properties)
   const faqDlgCount = () => [['lp-fq-q', 'lp-fq-q-n'], ['lp-fq-a', 'lp-fq-a-n']].forEach(([f, n]) => {
     const c = $(n); c.innerHTML = `${$(f).value.length}/${c.dataset.dcount}<span class="sr-only"> characters</span>`; });
   $('lp-fq-q').addEventListener('input', faqDlgCount); $('lp-fq-a').addEventListener('input', faqDlgCount);
   function openFaqDlg(i, from) {
     faqIdx = i; faqBack = from; const x = i >= 0 ? data.faq.list[i] : { q: '', a: '' };
-    $('lp-fq-tt').textContent = i >= 0 ? `Edit FAQ ${i + 1}` : 'Add FAQ';
-    $('lp-fq-ok').textContent = i >= 0 ? 'Save' : 'Add FAQ';
+    $('lp-fq-tt').textContent = i >= 0 ? `Edit FAQ ${i + 1}` : 'Add an FAQ';
+    $('lp-fq-ok').textContent = i >= 0 ? 'Save' : 'Add an FAQ';
     $('lp-fq-q').value = x.q; $('lp-fq-a').value = x.a;
     ['q', 'a'].forEach(k => { $(`lp-fq-${k}-err`).hidden = true; $(`lp-fq-${k}`).removeAttribute('aria-invalid'); });
     faqDlgCount(); faqDlg.showModal(); $('lp-fq-q').focus();
@@ -365,7 +365,7 @@
     if (!/^https?:\/\/\S+$/i.test(url)) { bgLinkErr = 'Enter a link that starts with https://'; return redrawHero('lp-bg-link'); }
     const img = new Image();
     img.onload = () => { data.hero.bg = url; bgLinkErr = ''; drawPhone(); redrawHero(); S.announce('Background image added.'); };
-    img.onerror = () => { bgLinkErr = 'We couldn’t load an image from this link. Check it opens a PNG, SVG or JPG.'; redrawHero('lp-bg-link'); };
+    img.onerror = () => { bgLinkErr = 'We couldn’t load an image from this link. Check that it opens a PNG, SVG or JPG file.'; redrawHero('lp-bg-link'); };
     img.src = url;
   }
   const qv0 = $('lp-q-view');

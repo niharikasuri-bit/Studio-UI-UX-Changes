@@ -431,21 +431,23 @@
 .lg-mode:has(input:focus-visible) { box-shadow: var(--focus-ring); }
 .lg-mode strong { display: block; font-size: 14px; color: var(--heading); }
 .lg-mode small { display: block; margin-top: 2px; font-size: 12px; line-height: 1.4; color: #707070; }
-.lg-and { align-self: center; padding: 2px 12px; border-radius: 12px; background: #EAF2FC; color: #0057BD; font-size: 12px; font-weight: 700; }
+.lg-and { align-self: center; padding: 2px 12px; border-radius: var(--radius-btn, 4px); background: #FBEEE8; color: #A33E0B; font-size: 12px; font-weight: 700; }
 .lg-add { align-self: flex-start; height: 32px; }
 .lg-add svg { width: 18px; height: 18px; }
 .lg-summary { border-top: 1px solid var(--divider); padding-top: 12px; display: flex; flex-direction: column; gap: 8px; }
-/* And | Or switch between conditions: same blue as before, taller + larger text */
-.lg-join { align-self: center; display: inline-flex; padding: 3px; gap: 2px; border-radius: 20px; background: #EAF2FC; border: 1px solid #A9C6EC; }
-.lg-join-b { min-width: 56px; height: 32px; padding: 0 14px; border: 0; border-radius: 16px; background: none; color: #0057BD; font: 700 14px Roboto, system-ui, sans-serif; cursor: pointer; }
-.lg-join-b:hover { background: #D7E7FA; }
-.lg-join-b[aria-checked="true"] { background: #0057BD; color: #fff; }   /* 6.8:1 */
+/* And | Or switch between conditions: same as the module switch (DIGIT Toggle) so it follows the theme's
+   primary colour and button corners — white segments, grey border, selected = solid primary + white bold */
+.lg-join { align-self: center; display: inline-flex; overflow: hidden; background: var(--surface, #fff); border: 1px solid var(--border, #D6D5D4); border-radius: var(--radius-btn, 4px); }
+.lg-join-b { min-width: 64px; height: 32px; padding: 0 16px; border: 0; border-radius: 0; background: var(--surface, #fff); color: var(--text-muted, #707070); font: 400 14px Roboto, system-ui, sans-serif; cursor: pointer; }
+.lg-join-b + .lg-join-b { border-left: 1px solid var(--border, #D6D5D4); }
+.lg-join-b:hover { background: #FBEEE8; color: #A33E0B; }
+.lg-join-b[aria-checked="true"], .lg-join-b[aria-checked="true"]:hover { background: var(--primary, #C84C0E); color: #fff; font-weight: 700; }
 .lg-join-b:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 /* Summary: larger, easier to read */
 .lg-sum-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 6px;
               font-size: 16px; color: #363636; background: #fff; }
 .lg-if-s { font-weight: 700; color: #707070; }
-.lg-and-s { align-self: center; font-size: 14px; font-weight: 700; color: #0057BD; }
+.lg-and-s { align-self: center; font-size: 14px; font-weight: 700; color: #C84C0E; }
 .lg-then { border: 0; padding: 0 2px; background: none; }
 .lg-tag { display: inline-flex; align-items: center; min-height: 28px; padding: 2px 10px; border-radius: 4px; background: #EAF2FC; color: #0057BD; font-weight: 700; font-size: 14px; }
 .lg-foot { display: flex; justify-content: flex-end; gap: 12px; padding: 12px 24px 20px; border-top: 1px solid var(--divider); }

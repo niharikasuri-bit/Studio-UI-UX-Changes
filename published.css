@@ -22,7 +22,7 @@
 /* Manage User / Manage Translation */
 .pb-tabs-card { padding: 0 !important; overflow: hidden; }
 .pb-tabs { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--border); background: var(--surface); }
-.pb-tab { height: 56px; padding: 0 40px; border: 0; background: var(--surface); text-align: left; font: 400 var(--bodyL, 18px) Roboto, sans-serif; color: var(--text-muted); cursor: pointer; }
+.pb-tab { height: 56px; padding: 0 24px; border: 0; background: var(--surface); text-align: left; font: 400 var(--bodyL, 18px) Roboto, sans-serif; color: var(--text-muted); cursor: pointer; }
 .pb-tab + .pb-tab { border-left: 1px solid var(--border); }
 .pb-tab:hover { background: #FBEEE8; color: #A33E0B; }
 .pb-tab[aria-selected="true"] { position: relative; z-index: 1; color: var(--primary); font-weight: 500; background: var(--surface); border: 2px solid var(--primary) !important; border-bottom-width: 4px !important; border-radius: 8px 8px 0 0; }   /* reference: outlined selected tab */
@@ -124,3 +124,5 @@
 
 /* "Service Setup Saved" note at the top of Published Service, right after Save on Your Service Setup */
 .pb-saved { margin: 0; }
+/* tab labels start where the panel's icon / text start (24px); the selected tab's 2px border is taken off its padding */
+.pb-tab[aria-selected="true"] { padding-left: 22px; }

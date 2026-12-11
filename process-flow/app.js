@@ -232,13 +232,13 @@
   }
   /* Turning off a switch that already has something added (notifications, documents,
      a payment, a checklist) asks first. Turning it off deletes what was set up, so the undo note shows. */
-  // e.g. "Turning this off deletes your notifications" /
-  //      "The 3 notifications added to this state will be permanently deleted, and no notifications will be sent out for this state."
+  // e.g. "Disabling will permanently delete your notifications" /
+  //      "No notifications will be sent out for this state. Are you sure you want to disable and delete the notifications for this state?"
   function confirmDisable(one, many, n, where, consequence, onConfirm) {
-    const what = n === 1 ? `The ${one} added` : `The ${n} ${many} added`;
-    confirmDelete('', onConfirm, [el('br'), 'Disabling cannot be undone. Are you sure you want to proceed?'], {
-      title: `Disabling this deletes your ${n === 1 ? one : many}`,
-      question: `${what} to this ${where} will be permanently deleted, and ${consequence}.`,
+    // title states what happens; the description asks the question
+    confirmDelete('', onConfirm, [], {
+      title: `Disabling will permanently delete your ${n === 1 ? one : many}`,
+      question: `${consequence.charAt(0).toUpperCase() + consequence.slice(1)}. Are you sure you want to disable and delete the ${many} for this ${where}?`,
       cta: 'Proceed',
       undoNote: false,
     });

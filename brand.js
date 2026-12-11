@@ -135,11 +135,12 @@
     if (rd && t.radius !== 'rounded') {
       var R = rd[0], C = rd[1];
       css += '.tag, .nt-tag, .type-tag, .lg-tag, .db-flt-tag, .db-type-tag, .dc-ar-tag, .dc-tag-cat, .dc-ar-badge, .draft-tag, .pb-gen-tag, .pv-tag, .py-tag-kind,'
-        + ' .rt-tag, .sv-choice-tag, .tg-tag, .um-rtag, .vb-tag, .as-used-tag, .ntw-type-tag, .chip, .um-chip, .var-chip, .lg-and, .lg-join, .lg-join-b'
+        + ' .rt-tag, .sv-choice-tag, .tg-tag, .um-rtag, .vb-tag, .as-used-tag, .ntw-type-tag, .chip, .um-chip, .var-chip, .lg-and, .lg-join'
         + ' { border-radius: ' + R + 'px !important; }';
       css += '.module-toggle { border-radius: ' + R + 'px !important; overflow: hidden; }'
         + ' .module-tab:first-child { border-radius: ' + R + 'px 0 0 ' + R + 'px !important; } .module-tab:last-child { border-radius: 0 ' + R + 'px ' + R + 'px 0 !important; }'
-        + ' .module-tab:only-child { border-radius: ' + R + 'px !important; }';
+        + ' .module-tab:only-child { border-radius: ' + R + 'px !important; }'
+        + ' .lg-join { overflow: hidden; } .lg-join-b { border-radius: 0 !important; }';
       css += '.modal, .role-modal, .db-card, .dc-fcard, .ntw-tile, .ntw-radio, .radio-card, .fpp-box, .tg-card, .rm-card, .field-card, .type-tile, .inner-card, .lp-tile,'
         + ' .state-box, .roles-box, .pick-card, .toggle-card, .ntw-pcard, .lp-tcard, .cz-tile, .as-card, .role-tile, .ntw-box, .empty-state, .lg-cond, .lg-mode, .add-card, .nt-card'
         + ' { border-radius: ' + C + 'px !important; }';

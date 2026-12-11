@@ -1563,3 +1563,7 @@ select:not([multiple]):not([size]):disabled { background-image: url("data:image/
 
 /* Roles yet to be added: left aligned */
 .empty-note.empty-note--start { justify-content: flex-start; text-align: left; }
+/* role access note in the Roles card: same 14px as the role tiles */
+.role-access-info .digit-infobanner-header { font-size: 14px; }
+.role-access-info .digit-infobanner-text { font-size: 14px; line-height: 1.43; }
+.role-access-info .digit-infobanner-header svg { width: 18px; height: 18px; }
