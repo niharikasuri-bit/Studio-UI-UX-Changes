@@ -222,8 +222,8 @@
     const none = !rows.length;
     $('um-tbl').hidden = none; $('um-empty').hidden = !none;
     if (none) users.length
-      ? S.setEmpty($('um-empty'), false, 'No users found', 'Nothing matches your search or filters. Check the spelling, or change the filters.')
-      : S.setEmpty($('um-empty'), true, 'User yet to be added', 'Add users so they can sign in and work on the services they are given roles for.');
+      ? S.setEmpty($('um-empty'), false, 'No Users Found', 'Nothing matches your search or filters. Check the spelling, or change the filters.')
+      : S.setEmpty($('um-empty'), true, 'User Yet to Be Added', 'Add users so they can sign in and work on the services they are given roles for.');
     $('um-tbl').innerHTML = `
         <div class="um-scroll">
           <table class="um-table">

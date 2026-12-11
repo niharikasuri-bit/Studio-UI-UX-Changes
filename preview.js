@@ -63,7 +63,7 @@
     </div>
     <div class="pv-body">
       <nav class="pv-nav" aria-labelledby="pv-mods-t"><h2 class="pv-nav-t" id="pv-mods-t">Modules</h2><ul class="pv-list" id="pv-mods"></ul></nav>
-      <nav class="pv-nav pv-nav-2" aria-labelledby="pv-roles-t"><h2 class="pv-nav-t" id="pv-roles-t">Roles with access</h2><p class="pv-nav-d">Preview the service as each role sees it.</p><ul class="pv-list" id="pv-roles"></ul></nav>
+      <nav class="pv-nav pv-nav-2" aria-labelledby="pv-roles-t"><h2 class="pv-nav-t" id="pv-roles-t">Roles with Access</h2><p class="pv-nav-d">Preview the service as each role sees it.</p><ul class="pv-list" id="pv-roles"></ul></nav>
       <main class="pv-main">
         <div class="pv-head">
           <div><h1 class="page-title" id="pv-title" tabindex="-1">Service Preview</h1><p class="pv-sub" id="pv-sub"></p></div>

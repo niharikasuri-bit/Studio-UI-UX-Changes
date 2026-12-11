@@ -75,7 +75,7 @@
           <div class="ntw-bars-wrap" id="ntw-bars-wrap"><span class="sr-only" id="ntw-step-text"></span><span class="ntw-bars" id="ntw-bars" aria-hidden="true"></span></div>
 
           <section data-step="how">
-            <div class="ntw-head ntw-head--step"><h2 class="ntw-title" id="ntw-title-how">How do you want to add the notification?</h2>
+            <div class="ntw-head ntw-head--step"><h2 class="ntw-title" id="ntw-title-how">How Do You Want to Add the Notification?</h2>
             <p class="ntw-desc">Pick a starting point for adding your notification. You can edit its content once it is added.</p></div>
             <fieldset class="ntw-options"><legend class="sr-only">How to add the notification</legend>
               <label class="ntw-radio"><input type="radio" name="ntw-mode" value="new" checked><span class="ntw-rdot" aria-hidden="true"></span><span><span class="ntw-rlabel">Create new notification</span><span class="ntw-rtext">Create a new notification for this module.</span></span></label>
@@ -192,8 +192,8 @@
     document.querySelector('.nt-filters[aria-label="Filter notifications"]').hidden = !list.length;   // nothing created yet → no search/filters
     $('nt-new').hidden = !list.length;   // nothing created yet → only the empty-state CTA
     if (empty) list.length
-      ? S.setEmpty($('nt-empty'), false, 'No results found', 'Nothing matches your search or filters. Check the spelling, or change the filters.')
-      : S.setEmpty($('nt-empty'), true, 'Notification yet to be created', 'Create notifications to update applicants via SMS or email as they move through the process flow.');
+      ? S.setEmpty($('nt-empty'), false, 'No Results Found', 'Nothing matches your search or filters. Check the spelling, or change the filters.')
+      : S.setEmpty($('nt-empty'), true, 'Notification Yet to Be Created', 'Create notifications to update applicants via SMS or email as they move through the process flow.');
     $('nt-count').textContent = (q || f.state || f.type) ? `${shown.length} notification${shown.length === 1 ? '' : 's'} found.` : '';
     $('nt-results').hidden = !(q || f.state || f.type);
     $('nt-clear').disabled = !(q || f.state || f.type);
@@ -392,10 +392,10 @@
   $('nt-list').addEventListener('click', e => {
     const b = e.target.closest('[data-edit],[data-dup],[data-del]'); if (!b) return;
     const n = list.find(x => x.id === (b.dataset.edit || b.dataset.dup || b.dataset.del));
-    if (b.dataset.edit) return confirmPF({ title: `Proceed to edit "${n.name}"?`, desc: `${LINKED} Do you want to continue?`, cta: 'Continue', back: b, onOk: () => open(n, b) });
+    if (b.dataset.edit) return confirmPF({ title: `Proceed to Edit "${n.name}"?`, desc: `${LINKED} Do you want to continue?`, cta: 'Continue', back: b, onOk: () => open(n, b) });
     if (b.dataset.dup) return openCopy(n, b);   // opens the details step with "Name (copy)"; saved only on Save
     confirmPF({
-      title: `Proceed to delete "${n.name}"?`,
+      title: `Proceed to Delete "${n.name}"?`,
       desc: `Are you sure you want to delete <strong>"${esc(n.name)}"</strong>? ${LINKED} This action cannot be undone.`,
       cta: 'Delete', back: b,
       onOk: () => {

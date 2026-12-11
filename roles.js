@@ -133,7 +133,7 @@
       </li>`).join('');
     $('roles-empty').hidden = shown.length > 0;
     $('role-cards').hidden = !shown.length;   // an empty list would add its own gap above "No results found"
-    if (!shown.length) S.setEmpty($('roles-empty'), false, 'No results found', `Nothing matches “${query.trim()}”. Check the spelling, or try a different search.`);
+    if (!shown.length) S.setEmpty($('roles-empty'), false, 'No Results Found', `Nothing matches “${query.trim()}”. Check the spelling, or try a different search.`);
     $('role-count').textContent = q ? `${shown.length} role${shown.length === 1 ? '' : 's'} found.` : '';
   }
   $('role-search').addEventListener('input', e => { query = e.target.value; render(); });
@@ -176,7 +176,7 @@
   $('role-cards').addEventListener('click', e => {
     const b = e.target.closest('[data-edit]'); if (!b) return;
     const i = +b.dataset.edit, r = roles[i];
-    $('rlc-title').textContent = `Proceed to edit "${r.name}"?`;
+    $('rlc-title').textContent = `Proceed to Edit "${r.name}"?`;
     $('rlc-desc').textContent = `${LINKED} Do you want to continue?`;
     confOk = () => openRole(i, b); confBack = b; conf.showModal(); $('rlc-cancel').focus();
   });

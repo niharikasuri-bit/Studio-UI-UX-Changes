@@ -46,7 +46,7 @@
     card = document.createElement('section');
     card.className = 'section fe-empty'; card.id = 'fe-empty'; card.setAttribute('aria-labelledby', 'fe-empty-t');
     card.innerHTML = `${ART}
-      <h2 id="fe-empty-t">Start by creating your form</h2>
+      <h2 id="fe-empty-t">Start by Creating Your Form</h2>
       <p>The form is what people fill in when they use this service. Add the sections and fields you need, and set the rules for each one.</p>
       <a class="btn btn-primary fe-cta" href="#/module/${m[1]}/form"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg> Create Form</a>`;
     grid.parentNode.insertBefore(card, grid);

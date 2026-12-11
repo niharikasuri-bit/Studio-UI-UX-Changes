@@ -74,7 +74,7 @@
           <div class="ntw-bars-wrap" id="clw-bars-wrap"><span class="sr-only" id="clw-step-text"></span><span class="ntw-bars" id="clw-bars" aria-hidden="true"></span></div>
 
           <section data-step="how">
-            <div class="ntw-head ntw-head--step"><h2 class="ntw-title" id="clw-title-how">How would you like to add the checklist?</h2>
+            <div class="ntw-head ntw-head--step"><h2 class="ntw-title" id="clw-title-how">How Would You Like to Add the Checklist?</h2>
             <p class="ntw-desc">Pick a starting point for adding your checklist. You can edit its content once it is added.</p></div>
             <fieldset class="ntw-options"><legend class="sr-only">How to add the checklist</legend>
               <label class="ntw-radio"><input type="radio" name="clw-mode" value="new" checked><span class="ntw-rdot" aria-hidden="true"></span><span><span class="ntw-rlabel">Create new checklist</span><span class="ntw-rtext">Create a new checklist for this action.</span></span></label>
@@ -156,8 +156,8 @@
     document.querySelector('.nt-filters[aria-label="Filter checklists"]').hidden = !list.length;   // nothing created yet → no search/filters
     $('cl-new').hidden = !list.length;   // nothing created yet → only the empty-state CTA
     if (!shown.length) list.length
-      ? S.setEmpty($('cl-empty'), false, 'No results found', 'Nothing matches your search or filter. Check the spelling, or change the filter.')
-      : S.setEmpty($('cl-empty'), true, 'Checklist yet to be created', 'Create checklists to ask users questions as they move through the process flow.');
+      ? S.setEmpty($('cl-empty'), false, 'No Results Found', 'Nothing matches your search or filter. Check the spelling, or change the filter.')
+      : S.setEmpty($('cl-empty'), true, 'Checklist Yet to Be Created', 'Create checklists to ask users questions as they move through the process flow.');
     $('cl-count').textContent = (qq || f.action) ? `${shown.length} checklist${shown.length === 1 ? '' : 's'} found.` : '';
     $('cl-results').hidden = !(qq || f.action);
     $('cl-clear').disabled = !(qq || f.action);
@@ -343,10 +343,10 @@
   $('cl-list').addEventListener('click', e => {
     const b = e.target.closest('[data-edit],[data-dup],[data-del]'); if (!b) return;
     const c = list.find(x => x.id === (b.dataset.edit || b.dataset.dup || b.dataset.del));
-    if (b.dataset.edit) return confirmPF({ title: `Proceed to edit "${c.name}"?`, desc: `${LINKED} Do you want to continue?`, cta: 'Continue', back: b, onOk: () => open(c, b) });
+    if (b.dataset.edit) return confirmPF({ title: `Proceed to Edit "${c.name}"?`, desc: `${LINKED} Do you want to continue?`, cta: 'Continue', back: b, onOk: () => open(c, b) });
     if (b.dataset.dup) return open(c, b, true);
     confirmPF({
-      title: `Proceed to delete "${c.name}"?`,
+      title: `Proceed to Delete "${c.name}"?`,
       desc: `Are you sure you want to delete <strong>"${esc(c.name)}"</strong>? ${LINKED} This action cannot be undone.`,
       cta: 'Delete', back: b,
       onOk: () => {

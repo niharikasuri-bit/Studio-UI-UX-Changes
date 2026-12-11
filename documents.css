@@ -124,21 +124,21 @@
 .dp-el { border-radius: 4px; }
 .dc-stage .dp-el { cursor: pointer; }
 .dp-el.is-sel { outline: 2px solid var(--primary); outline-offset: 4px; background: #FFF8F5; }
-.dp-head { display: flex; align-items: flex-start; gap: 16px; padding-bottom: 16px; border-bottom: 2px solid #0B4B66; }
-.dp-logo { display: grid; place-items: center; width: 56px; height: 56px; background: #0B4B9C; color: #fff; font-size: 12px; font-weight: 700; letter-spacing: .04em; }
+.dp-head { display: flex; align-items: flex-start; gap: 16px; padding-bottom: 16px; border-bottom: 2px solid #363636; }
+.dp-logo { display: grid; place-items: center; width: 56px; height: 56px; background: #5C5C5C; color: #fff; font-size: 12px; font-weight: 700; letter-spacing: .04em; }
 .dp-org { flex: 1; display: flex; flex-direction: column; gap: 4px; }
 .dp-org-name { font-size: 16px; font-weight: 700; color: #363636; }
 .dp-org-addr { font-size: 12px; color: #707070; }
 .dp-appno { font-size: 12px; text-align: right; color: #707070; }
 .dp-body { flex: 1; display: flex; flex-direction: column; gap: 18px; }
-.dp-h { margin: 0 0 6px; padding-bottom: 4px; border-bottom: 1px solid #E0E0E0; font-size: 13px; font-weight: 700; color: #0B4B66; }
+.dp-h { margin: 0 0 6px; padding: 4px 8px; background: #F0F0F0; font-size: 13px; font-weight: 700; color: #1F1F1F; }   /* grey tinted section band */
 .dp-row { display: flex; gap: 12px; padding: 3px 0; }
 .dp-k { width: 140px; flex: none; color: #707070; }
 .dp-v { flex: 1; }
 .dp-tok { padding: 0 3px; border-radius: 3px; background: #F3F3F3; color: #363636; }
 .dp-table { width: 100%; border-collapse: collapse; }
 .dp-table th, .dp-table td { padding: 6px 4px; border-bottom: 1px solid #E0E0E0; text-align: left; }
-.dp-table th { font-weight: 500; color: #707070; }
+.dp-table th { font-weight: 700; color: #363636; background: #F7F7F7; }
 .dp-table th:last-child, .dp-table td:last-child { text-align: right; }
 .dp-total td { font-weight: 700; color: #363636; }
 .dp-p { font-size: 12px; }
@@ -146,6 +146,12 @@
 .dp-cert-sub { font-size: 12px; text-align: center; }
 .dp-cert-name { margin-top: 8px; font-family: Georgia, serif; font-size: 26px; font-weight: 700; text-align: center; }
 .dp-cat-certificate .dp-body { gap: 24px; }
+/* Templates are black, white and grey only (the organisation's logo brings its own colour) */
+.dp-doc-title { font-size: 22px; font-weight: 700; color: #1F1F1F; }
+.dp-page.dp-cat-certificate { background: #FCFCFC; }
+.dp-page.dp-cat-certificate::before { content: ""; position: absolute; inset: 14px; border: 2px solid #9E9E9E; pointer-events: none; }
+.dp-page.dp-cat-certificate::after { content: ""; position: absolute; inset: 20px; border: 1px solid #D6D6D6; pointer-events: none; }
+.dp-cat-certificate .dp-cert-title { letter-spacing: .02em; }
 .dp-cat-certificate .dp-p { text-align: center; }
 .dp-sign { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; margin-top: 24px; font-size: 12px; }
 .dp-sign-line { width: 160px; border-top: 1px solid #9E9E9E; }

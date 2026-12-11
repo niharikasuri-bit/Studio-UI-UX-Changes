@@ -18,18 +18,27 @@
   const STATES = ['Pending for Verification', 'Pending for Field Inspect', 'Payment Stage 1 - Paid', 'Approved',
                   'Manual Expired', 'Terminated', 'Auto Expired', 'Due for Renewal'];
   const KINDS = { TEMPLATE: 'Predefined template', UPLOAD: 'Uploaded design' };
+  // Template chooser: two templates — the classic one for most documents, and the certificate.
+  // The card names say "Template"; the document made from one is just a "Document" or a "Certificate" (CATS).
+  const TEMPLATES = {
+    multipurpose: ['Classic Template', 'A structured layout with a document title and three sections that suits most documents'],
+    certificate: ['Certificate Template', 'A formal layout with a certificate title, recipient details and a signature for official certificates'],
+  };
+  // Document types (type dropdowns, type filter, older documents)
   const CATS = {
+    multipurpose: ['Document', TEMPLATES.multipurpose[1]],
     application: ['Application Details', 'Create an application summary containing applicant details, submitted information, and application status'],
-    certificate: ['Certificate', 'Design an official certificate issued upon approval, including configurable fields, branding, and QR codes'],
+    certificate: ['Certificate', 'A formal layout with a certificate title, recipient details and a signature for official certificates'],
     invoice: ['Invoice / Receipt', 'Generate payment receipts/ invoices with transaction details and payment information'],
     demand: ['Demand / Bill', 'Create demand notices/ bills outlining fees, taxes, dues, due dates, and payment instructions'],
   };
-  // Document type dropdowns (and the type filter) also offer Other; the template chooser keeps the four CATS only
+  // Document type dropdowns (and the type filter) also offer Other; the template chooser shows TEMPLATES only
   const TYPES = { ...CATS, other: ['Other', ''] };
   // Document elements per template: Header + Body (varies) + Footer. [key, label, required]
   const HEADER = [['logo', 'Logo', true], ['orgName', 'Organization Name'], ['orgAddr', 'Organization Address'], ['appNo', 'Application Number']];
   const FOOTER = [['qr', 'QR Code'], ['note', 'Bottom note']];
   const BODY = {
+    multipurpose: [['docTitle', 'Document Title'], ['sec1', 'Section 1'], ['sec2', 'Section 2'], ['sec3', 'Section 3']],
     application: [['applicant', 'Applicant Details'], ['submitted', 'Submitted Information'], ['status', 'Application Status']],
     certificate: [['certTitle', 'Certificate Title'], ['recipient', 'Recipient Details'], ['certText', 'Certificate Text'], ['signature', 'Signature']],
     invoice: [['payer', 'Payer Details'], ['payment', 'Payment Details'], ['txn', 'Transaction Details']],
@@ -58,7 +67,7 @@
     <rect x="48" y="760" width="160" height="1" fill="#9E9E9E"/><text x="48" y="780" font-family="Arial" font-size="11" fill="#505A5F">Inspector signature</text></svg>`);
   const seed = () => [
     { id: nid(), name: 'Trade licence certificate', kind: 'TEMPLATE', cat: 'certificate', state: 'Approved', els: allOn('certificate') },
-    { id: nid(), name: 'Application acknowledgement', kind: 'TEMPLATE', cat: 'application', state: 'Pending for Verification', els: { ...allOn('application'), note: false } },
+    { id: nid(), name: 'Application acknowledgement', kind: 'TEMPLATE', cat: 'multipurpose', state: 'Pending for Verification', els: allOn('multipurpose'), props: { docTitle: { text: 'Application Acknowledgement' } } },
     { id: nid(), name: 'Field inspection report', kind: 'UPLOAD', cat: 'application', state: 'Pending for Field Inspect',
       pages: [{ src: svgPage('Field Inspection Report'), label: 'Inspection report' }], qr: true, varsOn: true,
       vars: [{ page: 0, name: 'Application Number', x: 360, y: 72 }, { page: 0, name: 'Name', x: 230, y: 276 }] },
@@ -117,6 +126,10 @@
     orgName: { text: '' }, orgAddr: { text: '' },
     appNo: { label: 'Application No.', text: '{Application Number}' },
     applicant: { heading: 'Applicant Details' }, submitted: { heading: 'Submitted Information' }, status: { heading: 'Application Status' },
+    docTitle: { text: 'Document Title' },
+    sec1: { heading: 'Section 1', text: 'This document records the details of application {Application Number}, submitted by {Name} on {Submission Date}.' },
+    sec2: { heading: 'Section 2', text: 'Add the details this section needs to show, such as fees, dates or conditions.' },
+    sec3: { heading: 'Section 3', text: 'Add any notes or instructions for the applicant here.' },
     certTitle: { text: 'Certificate of Registration' },
     recipient: { label: 'This certificate is proudly presented to', text: '{Name}' },
     certText: { text: 'In recognition of the registration of {Business Name}, approved under application {Application Number} on {Submission Date}.' },
@@ -132,6 +145,10 @@
   const row = (k, v) => `<div class="dp-row"><span class="dp-k">${k}</span><span class="dp-v">${v}</span></div>`;
   const H = (d, k) => `<h3 class="dp-h">${fmt(pv(d, k, 'heading'))}</h3>`;
   const BODY_HTML = {
+    docTitle: d => `<p class="dp-doc-title">${fmt(pv(d, 'docTitle', 'text'))}</p>`,
+    sec1: d => `${H(d, 'sec1')}<p class="dp-p">${fmt(pv(d, 'sec1', 'text'))}</p>`,
+    sec2: d => `${H(d, 'sec2')}<p class="dp-p">${fmt(pv(d, 'sec2', 'text'))}</p>`,
+    sec3: d => `${H(d, 'sec3')}<p class="dp-p">${fmt(pv(d, 'sec3', 'text'))}</p>`,
     applicant: d => `${H(d, 'applicant')}${row('Name', tok('Name'))}${row('Mobile Number', tok('Mobile Number'))}${row('Email', tok('Email'))}`,
     submitted: d => `${H(d, 'submitted')}${row('Business Name', tok('Business Name'))}${row('Established Date', tok('Established Date'))}${row('Address', `${tok('Street Name')}, ${tok('Pincode')}`)}`,
     status: d => `${H(d, 'status')}${row('Current State', tok('Current State'))}${row('Submitted On', tok('Submission Date'))}`,
@@ -312,8 +329,8 @@
     document.querySelector('.nt-filters[aria-label="Filter documents"]').hidden = !list.length;
     $('dc-new').hidden = !list.length;
     if (!shown.length) list.length
-      ? S.setEmpty($('dc-empty'), false, 'No results found', 'Nothing matches your search or filters. Check the spelling, or change the filters.')
-      : S.setEmpty($('dc-empty'), true, 'Document yet to be created', 'Create documents to give applicants the documents they need as they move through the process flow.');
+      ? S.setEmpty($('dc-empty'), false, 'No Results Found', 'Nothing matches your search or filters. Check the spelling, or change the filters.')
+      : S.setEmpty($('dc-empty'), true, 'Document Yet to Be Created', 'Create documents to give applicants the documents they need as they move through the process flow.');
     $('dc-count').textContent = (qq || f.state || f.kind) ? `${shown.length} document${shown.length === 1 ? '' : 's'} found.` : '';
     $('dc-results').hidden = !(qq || f.state || f.kind);
     $('dc-clear').disabled = !(qq || f.state || f.kind);
@@ -323,7 +340,7 @@
   function onCardClick(e) {
     const b = e.target.closest('[data-edit],[data-dup],[data-del]'); if (!b) return;
     const d = list.find(x => x.id === (b.dataset.edit || b.dataset.dup || b.dataset.del));
-    if (b.dataset.edit) return confirmPF({ title: `Proceed to edit "${d.name}"?`, desc: `${LINKED} Do you want to continue?`, cta: 'Continue', back: b,
+    if (b.dataset.edit) return confirmPF({ title: `Proceed to Edit "${d.name}"?`, desc: `${LINKED} Do you want to continue?`, cta: 'Continue', back: b,
       onOk: () => openEditor(JSON.parse(JSON.stringify(d)), { edit: d, from: 'list' }) });
     if (b.dataset.dup) {
       const c = JSON.parse(JSON.stringify(d)); delete c.id; c.name = uniqueName(`${d.name} (copy)`);
@@ -331,7 +348,7 @@
       return openEditor(c, { from: 'list' });
     }
     confirmPF({
-      title: `Proceed to delete "${d.name}"?`,
+      title: `Proceed to Delete "${d.name}"?`,
       desc: `Are you sure you want to delete <strong>"${esc(d.name)}"</strong>? ${LINKED} This action cannot be undone.`,
       cta: 'Delete', back: b,
       onOk: () => {
@@ -349,7 +366,7 @@
       <form id="dc-how-form" novalidate>
         <div class="ntw-body">
           <button type="button" class="icon-btn ntw-close" data-close aria-label="Close">${I.close}</button>
-          <div class="ntw-head ntw-head--step"><h2 class="ntw-title" id="dcw-how-title">How would you like to create your document?</h2>
+          <div class="ntw-head ntw-head--step"><h2 class="ntw-title" id="dcw-how-title">How Would You Like to Create Your Document?</h2>
           <p class="ntw-desc" id="dcw-how-desc">Pick a starting point for creating your document. You can edit its content once it is created.</p></div>
           <fieldset class="ntw-tiles"><legend class="sr-only">How to create the document</legend>
             <label class="ntw-tile"><input type="radio" name="dc-how" value="TEMPLATE"><span class="ntw-tile-ico">${I.tplTile}</span>
@@ -479,12 +496,12 @@
   function showChooser(kind, picked) {
     setScreen('choose');
     const tpl = kind === 'TEMPLATE';
-    let cur = picked || 'application';
+    let cur = picked && TEMPLATES[picked] ? picked : 'multipurpose';
     view.innerHTML = `${subbar}
     <main class="content dc-choose">
-      <h1 class="page-title" id="dc-ch-title" tabindex="-1">${tpl ? 'Choose a document template' : 'Choose a document category'}</h1>
+      <h1 class="page-title" id="dc-ch-title" tabindex="-1">${tpl ? 'Choose a Document Template' : 'Choose a Document Category'}</h1>
       <p class="dc-ch-desc" id="dc-ch-desc">${tpl ? 'Pick the template closest to the document you need, then personalize it to suit your service.' : 'Select the type of document you are uploading.'}</p>
-      <div class="dc-tpl-grid" role="radiogroup" aria-labelledby="dc-ch-title" aria-describedby="dc-ch-desc">${Object.entries(CATS).map(([k, [t, d]]) => `
+      <div class="dc-tpl-grid" role="radiogroup" aria-labelledby="dc-ch-title" aria-describedby="dc-ch-desc">${Object.entries(TEMPLATES).map(([k, [t, d]]) => `
         <label class="dc-tpl"><input type="radio" name="dc-cat" value="${k}"${k === cur ? ' checked' : ''}>
           <span class="dc-tpl-thumb" aria-hidden="true"><span class="dc-scale">${templatePage({ cat: k, els: allOn(k) })}</span></span>
           <span class="dc-tpl-text"><span class="dc-tpl-title">${t}</span><span class="dc-tpl-desc">${d}</span></span>
@@ -839,6 +856,10 @@
     applicant: [['heading', 'Heading', 'text', 'Heading text']], submitted: [['heading', 'Heading', 'text', 'Heading text']], status: [['heading', 'Heading', 'text', 'Heading text']],
     payer: [['heading', 'Heading', 'text', 'Heading text']], payment: [['heading', 'Heading', 'text', 'Heading text']], txn: [['heading', 'Heading', 'text', 'Heading text']], bill: [['heading', 'Heading', 'text', 'Heading text']],
     section2: [['heading', 'Heading', 'text', 'Heading text'], ['text', 'Text', 'textarea', 'Paragraph text']],
+    docTitle: [['text', 'Title', 'text', 'Title text']],
+    sec1: [['heading', 'Heading', 'text', 'Heading text'], ['text', 'Text', 'textarea', 'Paragraph text']],
+    sec2: [['heading', 'Heading', 'text', 'Heading text'], ['text', 'Text', 'textarea', 'Paragraph text']],
+    sec3: [['heading', 'Heading', 'text', 'Heading text'], ['text', 'Text', 'textarea', 'Paragraph text']],
     certTitle: [['text', 'Title', 'text', 'Title text']], recipient: [['label', 'Intro Text', 'text', 'Intro text'], ['text', 'Recipient Name', 'text', 'Recipient name']],
     certText: [['text', 'Text', 'textarea', 'Paragraph text']], signature: [['text', 'Signatory Label', 'text', 'Label text']], note: [['text', 'Note', 'textarea', 'Note text']],
   };

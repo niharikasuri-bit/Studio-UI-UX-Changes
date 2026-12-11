@@ -5,7 +5,7 @@
    Copy is kept short and literal so it translates well: no idioms, no contractions, the thing is always named. */
 (() => {
   const COPY = {
-    title: 'Save changes?',
+    title: 'Save Changes?',
     desc: what => `The changes to this ${what} are not saved. If you leave without saving, the changes will be lost.`,
     discard: 'Discard Changes',
     save: 'Save Changes',

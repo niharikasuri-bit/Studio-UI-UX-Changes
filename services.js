@@ -72,7 +72,7 @@
     const view = $('view-services');
     view.innerHTML = `${subbar('#/services/draft')}
       <div class="sv-body">
-        <h1 class="page-title" tabindex="-1">Choose how you want to continue editing</h1>
+        <h1 class="page-title" tabindex="-1">Choose How You Want to Continue Editing</h1>
         <p class="sv-desc">You already have a draft for this service. You can continue working on it or start fresh from the live version.</p>
         <div class="sv-choices">
           <button type="button" class="sv-choice" data-choice="continue">
@@ -109,7 +109,7 @@
     // alert card popup (same as the Studio's delete / exit alerts): red triangle, centred title, grey text, Back + Proceed
     + `<dialog class="modal pfc sv-dlg" id="sv-fresh" aria-labelledby="sv-fresh-t" aria-describedby="sv-fresh-d">
       <div class="pfc-icon" aria-hidden="true"><svg viewBox="0 0 48 44" width="48" height="48"><path d="M24 2L46 42H2z" fill="#B91900"/><rect x="21.5" y="15" width="5" height="15" rx="1.5" fill="#fff"/><circle cx="24" cy="35.5" r="2.8" fill="#fff"/></svg></div>
-      <h2 class="pfc-title" id="sv-fresh-t">Start Again From Scratch?</h2>
+      <h2 class="pfc-title" id="sv-fresh-t">Start Again from Scratch?</h2>
       <p class="pfc-desc" id="sv-fresh-d">You're about to discard your current draft. A new draft will be made from the latest published version. The changes in your current draft will be deleted, and this cannot be undone.</p>
       <div class="pfc-actions"><button type="button" class="btn btn-secondary" data-close>Back</button><button type="button" class="btn btn-primary" data-proceed>Proceed</button></div>
     </dialog>`;
@@ -214,7 +214,7 @@
           ${rows.length > 3 ? `<div class="sva-more"><button type="button" class="btn btn-secondary" id="sva-more" aria-expanded="${ALL.more}" aria-controls="sva-grid">${ALL.more ? 'View Less' : 'View More'} ${svg(CARET, 20, ALL.more ? ' style="transform:rotate(180deg)"' : '')}</button></div>` : ''}
         </section>
         <section class="section sva-box sva-tpl" aria-labelledby="sva-tpl-t">
-          <h2 class="section-title sva-tpl-title" id="sva-tpl-t">Start from a pre-configured template</h2>
+          <h2 class="section-title sva-tpl-title" id="sva-tpl-t">Start from a Pre-Configured Template</h2>
           <div class="sva-grid sva-tgrid">
             ${TEMPLATES.map((t, i) => `
               <article class="card sva-tcard" aria-labelledby="sva-tt${i}">
@@ -232,7 +232,7 @@
       ${popups()}
       <dialog class="modal pfc sv-dlg" id="sva-del" aria-labelledby="sva-del-t" aria-describedby="sva-del-d">
         <div class="pfc-icon" aria-hidden="true"><svg viewBox="0 0 48 44" width="48" height="48"><path d="M24 2L46 42H2z" fill="#B91900"/><rect x="21.5" y="15" width="5" height="15" rx="1.5" fill="#fff"/><circle cx="24" cy="35.5" r="2.8" fill="#fff"/></svg></div>
-        <h2 class="pfc-title" id="sva-del-t">Delete service?</h2>
+        <h2 class="pfc-title" id="sva-del-t">Delete Service?</h2>
         <p class="pfc-desc" id="sva-del-d">Everything you have created in this service, including its modules and their settings, will be deleted. This action cannot be undone.</p>
         <div class="pfc-actions"><button type="button" class="btn btn-secondary" data-close>Cancel</button><button type="button" class="btn btn-primary" id="sva-del-ok">Delete</button></div>
       </dialog>

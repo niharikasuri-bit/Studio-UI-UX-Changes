@@ -13,10 +13,10 @@
 
   /* Section types offered in "Add Section" (copy from the Studio screenshot). single = can be added once only (Custom section any number of times) */
   const SECTION_TYPES = [
-    { type: 'custom', title: 'Custom section', desc: 'Configure a custom section with a heading, description, and fields as required.' },
-    { type: 'address', title: 'Address details', desc: 'Add address-related fields such as house number, street, locality, city, and pin code.', single: true },
-    { type: 'applicant', title: 'Applicant details', desc: 'Configure applicant information such as name, mobile number, email, and other personal details.', single: true },
-    { type: 'document', title: 'Document details', desc: 'Configure document upload fields to collect supporting documents from applicants.', single: true },
+    { type: 'custom', title: 'Custom Section', desc: 'Configure a custom section with a heading, description, and fields as required.' },
+    { type: 'address', title: 'Address Details', desc: 'Add address-related fields such as house number, street, locality, city, and pin code.', single: true },
+    { type: 'applicant', title: 'Applicant Details', desc: 'Configure applicant information such as name, mobile number, email, and other personal details.', single: true },
+    { type: 'document', title: 'Document Details', desc: 'Configure document upload fields to collect supporting documents from applicants.', single: true },
   ];
 
   const FILE_TYPES = [['pdf', 'PDF'], ['jpg', 'JPG'], ['png', 'PNG'], ['doc', 'DOC / DOCX'], ['xls', 'XLS / XLSX']];
@@ -118,7 +118,7 @@
             </div>
           </div>
           <div class="fp-section">
-            <h3 class="fp-subtitle" id="fp-fields-title">Section fields ${tip('tip-fields', 'section fields', 'Section fields are the inputs in this section of the form, such as name or mobile number, that applicants fill in.')}</h3>
+            <h3 class="fp-subtitle" id="fp-fields-title">Section Fields ${tip('tip-fields', 'section fields', 'Section fields are the inputs in this section of the form, such as name or mobile number, that applicants fill in.')}</h3>
             <ul class="field-list" id="field-list" aria-labelledby="fp-fields-title"></ul>
             <button type="button" class="btn btn-secondary fp-add-field" id="add-field-btn">${ICON.add} Add Field</button>
           </div>
@@ -239,7 +239,7 @@
       <li class="${i <= active ? 'reached' : ''}">
         <button type="button" class="step-btn" data-i="${i}"${i === active ? ' aria-current="step"' : ''}>
           <span class="step-num" aria-hidden="true">${i + 1}</span>
-          <span class="step-label"><span class="sr-only">Section ${i + 1}: </span>${esc(s.heading || 'Untitled section')}</span>
+          <span class="step-label"><span class="sr-only">Section ${i + 1}: </span>${esc(s.heading || 'Untitled Section')}</span>
         </button>
       </li>`).join('');
   }
@@ -248,18 +248,18 @@
     const s = form.sections[active];
     const shown = s.fields.filter(f => f.fixed || f.enabled !== false);   // fixed fields can't be hidden
     $('section-preview').innerHTML = `
-      <h2 class="sp-title">${esc(s.heading || 'Untitled section')}</h2>
+      <h2 class="sp-title">${esc(s.heading || 'Untitled Section')}</h2>
       ${s.description ? `<p class="sp-desc">${esc(s.description)}</p>` : ''}
       ${shown.length ? `<div class="sp-fields">${shown.map(previewField).join('')}</div>` : ''}
       <button type="button" class="add-dashed canvas-add-field" id="canvas-add-field">${ICON.add} Add Field</button>`;
-    $('pager-label').textContent = s.heading || 'Untitled section';
+    $('pager-label').textContent = s.heading || 'Untitled Section';
     $('pager-prev').disabled = active === 0;
     $('pager-next').disabled = active === form.sections.length - 1;
   }
 
   function renderPanel() {
     const s = form.sections[active];
-    $('fp-title').textContent = s.heading || 'Untitled section';
+    $('fp-title').textContent = s.heading || 'Untitled Section';
     $('fp-heading').value = s.heading;
     $('fp-desc').value = s.description;
     updateCount('heading'); updateCount('desc');
@@ -401,7 +401,7 @@
     if (f.type === 'docTemplate') {
       // Template details for "Document download & upload": grey box with a white inner container
       const tp = f.template || (f.template = { key: '', url: '' });
-      html += box(`<h3 class="fpp-box-title">Template details</h3>
+      html += box(`<h3 class="fpp-box-title">Template Details</h3>
         <div class="fpp-inner">
           <div class="fpp-field"><label class="fpp-label" for="fpp-tkey">Template PDF key</label>
             <input class="fp-input" id="fpp-tkey" type="text" value="${esc(tp.key)}" data-input="tplKey" autocomplete="off" spellcheck="false"></div>
@@ -414,7 +414,7 @@
     }
     if (f.type === 'dropdown') {
       const o = f.options, data = o.source === 'data';
-      html += box(`<h3 class="fpp-box-title" id="fpp-resp">Response options</h3>
+      html += box(`<h3 class="fpp-box-title" id="fpp-resp">Response Options</h3>
         <div class="rc-group" role="radiogroup" aria-labelledby="fpp-resp">
           <div class="rc${data ? ' is-on' : ''}">
             <label class="rc-head"><input type="radio" name="fpp-src" value="data" data-act="source"${data ? ' checked' : ''}><span class="rc-dot" aria-hidden="true"></span>Pull from existing data</label>
@@ -453,18 +453,18 @@
     if (use.files) {
       // "File validation" switch; when on, choose the accepted file types (no size limit)
       const d = f.doc || (f.doc = { on: false, types: ['pdf', 'jpg', 'png'] });
-      html += box(`<div class="fpp-box-head"><h3 class="fpp-box-title">File validation</h3>${sw('fileValid', !!d.on, 'File validation')}</div>
+      html += box(`<div class="fpp-box-head"><h3 class="fpp-box-title">File Validation</h3>${sw('fileValid', !!d.on, 'File validation')}</div>
         ${d.on ? `<fieldset class="fpp-fs fpp-inner"><legend class="fpp-label">Accepted file types</legend>
           <div class="ft-grid">${FILE_TYPES.map(([v, t]) => `
             <label class="ft-check"><input type="checkbox" value="${v}" data-act="ftype"${d.types.includes(v) ? ' checked' : ''}><span class="ft-box" aria-hidden="true"></span>${t}</label>`).join('')}
           </div>${d.types.length ? '' : '<p class="fp-error">Select at least one file type.</p>'}</fieldset>` : ''}`);
     }
-    if (use.count) html += box(`<div class="fpp-box-head"><h3 class="fpp-box-title">Set character count</h3>${sw('count', L.count.on, 'Set character count')}</div>
+    if (use.count) html += box(`<div class="fpp-box-head"><h3 class="fpp-box-title">Set Character Count</h3>${sw('count', L.count.on, 'Set character count')}</div>
       ${L.count.on ? `<div class="fpp-two">
         ${inp('fpp-min', 'Minimum', L.count.min, 'min', ' inputmode="numeric"')}
         ${inp('fpp-max', 'Maximum', L.count.max, 'max', ' inputmode="numeric"')}</div>` : ''}`);
     const vOn = !!L.validOn;
-    let rule = `<div class="fpp-box-head"><h3 class="fpp-box-title">Field validation</h3>${sw('valid', vOn, 'Field validation')}</div>`;
+    let rule = `<div class="fpp-box-head"><h3 class="fpp-box-title">Field Validation</h3>${sw('valid', vOn, 'Field validation')}</div>`;
     // The selected rule's plain description lives in the ⓘ tooltip next to "Validation rule"
     if (vOn) rule += `<div class="fpp-field"><span class="fpp-label fpp-with-tip"><span id="fpp-rule-l">Validation rule</span>${tip('tip-vrule', 'validation rule', 'A validation rule sets what applicants are allowed to type in this field.')}</span>
       ${sel('rule', 'fpp-rule', 'fpp-rule-l', Object.keys(RULES).filter(k => k !== 'none').map(k => ({ v: k, t: RULES[k].label })), L.rule, { placeholder: 'Select a rule' })}
@@ -762,7 +762,7 @@
   function fieldSelectHTML(id, label, cur, key, i, err) {
     const groups = form.sections.map(sec => {
       const fs = sec.fields.filter(x => x.id !== lg.f.id);
-      return fs.length ? `<optgroup label="${esc(sec.heading || 'Untitled section')}">${fs.map(x => opt(x.id, x.label, cur)).join('')}</optgroup>` : '';
+      return fs.length ? `<optgroup label="${esc(sec.heading || 'Untitled Section')}">${fs.map(x => opt(x.id, x.label, cur)).join('')}</optgroup>` : '';
     }).join('');
     return `<div class="lg-field">
       <label class="lg-label" for="${id}">${label}</label>
@@ -779,7 +779,7 @@
   }
   function condHTML(c, i, n) {
     const err = lg.errors[i] || {};
-    const pages = form.sections.map(x => ({ v: x.id, t: x.heading || 'Untitled section' }));
+    const pages = form.sections.map(x => ({ v: x.id, t: x.heading || 'Untitled Section' }));
     const fieldsOf = pid => (secById(pid)?.fields || []).filter(x => x.id !== lg.f.id).map(x => ({ v: x.id, t: x.label }));
     const src = fieldOf(c.page, c.field);
     const choices = src && src.type === 'dropdown' && src.options?.source === 'manual' ? src.options.items.filter(x => x.trim()) : null;
@@ -925,7 +925,7 @@
     }
     form.sections[active].heading = e.target.value;
     renderSteps(); renderPreview();
-    $('fp-title').textContent = e.target.value || 'Untitled section';
+    $('fp-title').textContent = e.target.value || 'Untitled Section';
     S.saveModules();
   });
   $('fp-desc').addEventListener('input', e => { form.sections[active].description = e.target.value; renderPreview(); S.saveModules(); });
@@ -1063,8 +1063,8 @@
   /* ---------- Delete Section (confirm first, like the workflow designer) ---------- */
   const dsDlg = $('del-section-dialog');
   $('delete-section-btn').addEventListener('click', () => {
-    const name = form.sections[active].heading || 'Untitled section';
-    $('ds-title').textContent = `Proceed to delete "${name}"?`;
+    const name = form.sections[active].heading || 'Untitled Section';
+    $('ds-title').textContent = `Proceed to Delete "${name}"?`;
     $('ds-desc').textContent = `Are you sure you want to delete "${name}"? All fields in this section will be deleted too. This action cannot be undone.`;
     dsDlg.showModal();
     $('ds-cancel').focus();

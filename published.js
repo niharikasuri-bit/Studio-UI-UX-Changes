@@ -88,7 +88,7 @@
         <div class="acc-header">
           <div class="acc-top">
             <span class="acc-icon">${ic(I.bolt)}</span>
-            <h3 class="card-title acc-title" id="pb-act-t">Activation state</h3>
+            <h3 class="card-title acc-title" id="pb-act-t">Activation State</h3>
             <button type="button" class="btn btn-secondary acc-btn" id="pb-act-btn" aria-expanded="${open}" aria-controls="pb-act-panel">
               <span class="acc-btn-text">${open ? 'Hide details' : 'View details'}</span><span class="sr-only"> for activation state</span>${ic(I.chev, 16, ' stroke-width="2.5"')}</button>
           </div>
@@ -96,9 +96,9 @@
           <div class="tags acc-summary"><span class="tag tag-info">${plural(p.length, 'state')} from other modules</span><span class="tag tag-warn">${plural(s.length, 'state')} from this module</span></div>
         </div>
         <div class="acc-panel" id="pb-act-panel" role="region" aria-labelledby="pb-act-t" ${open ? '' : 'hidden'}>
-          <div class="state-box"><div class="state-box-head"><h4 class="state-box-title">From other modules</h4></div>
+          <div class="state-box"><div class="state-box-head"><h4 class="state-box-title">From Other Modules</h4></div>
             <div class="tags">${chips(p, 'tag-info', 'No states from other modules added.')}</div></div>
-          <div class="state-box"><div class="state-box-head"><h4 class="state-box-title">From this module</h4></div>
+          <div class="state-box"><div class="state-box-head"><h4 class="state-box-title">From This Module</h4></div>
             <div class="tags">${chips(s, 'tag-warn', 'No states from this module added.')}</div></div>
         </div>
       </section>`;
@@ -107,7 +107,7 @@
     tmp.querySelectorAll('a[data-href]').forEach(a => { a.href = a.dataset.href + encodeURIComponent(m.id) + (a.dataset.sub || '/process-flow'); });
     tmp.querySelectorAll('[id]').forEach(x => x.removeAttribute('id'));
     tmp.querySelectorAll('.card-foot').forEach(f => { const a = f.querySelector('a[href]'); f.innerHTML = viewBtn(f.closest('.card'), a ? a.getAttribute('href') : '#'); });   // view only
-    return `${act}<h3 class="sr-only">${esc(m.name)} configuration</h3><div class="config-grid">${tmp.innerHTML}</div>`;
+    return `${act}<h3 class="sr-only">${esc(m.name)} Configuration</h3><div class="config-grid">${tmp.innerHTML}</div>`;
   }
   // 32px "View …" button named after the card (View Form, View Checklists …)
   const VIEW_NAME = { 'Service Landing Page': 'Landing Page' };

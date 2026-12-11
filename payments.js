@@ -93,7 +93,7 @@
           <button type="button" class="icon-btn ntw-close" data-close aria-label="Close">${I.close}</button>
           <div class="ntw-bars-wrap" id="pyw-bars-wrap"><span class="sr-only" id="pyw-step-text"></span><span class="ntw-bars" id="pyw-bars" aria-hidden="true"></span></div>
           <section data-step="how" hidden>
-            <div class="ntw-head ntw-head--step"><h2 class="ntw-title" id="pyw-title-how">How would you like to set the fee for this payment?</h2>
+            <div class="ntw-head ntw-head--step"><h2 class="ntw-title" id="pyw-title-how">How Would You Like to Set the Fee for This Payment?</h2>
             <p class="ntw-desc">Pick a starting point for setting the fee for this payment.</p></div>
             <fieldset class="ntw-tiles"><legend class="sr-only">How to set the fee</legend>
               <label class="ntw-tile"><input type="radio" name="pyw-how" value="existing">
@@ -189,8 +189,8 @@
     document.querySelector('.nt-filters[aria-label="Filter payments"]').hidden = !list.length;   // nothing created yet → no search/filters
     $('py-new').hidden = !list.length;   // nothing created yet → only the empty-state CTA
     if (!shown.length) list.length
-      ? S.setEmpty($('py-empty'), false, 'No results found', 'Nothing matches your search or filters. Check the spelling, or change the filters.')
-      : S.setEmpty($('py-empty'), true, 'Payment yet to be created', 'Create payments to collect fees from applicants as they move through the process flow.');
+      ? S.setEmpty($('py-empty'), false, 'No Results Found', 'Nothing matches your search or filters. Check the spelling, or change the filters.')
+      : S.setEmpty($('py-empty'), true, 'Payment Yet to Be Created', 'Create payments to collect fees from applicants as they move through the process flow.');
     $('py-count').textContent = (qq || f.state || f.fee) ? `${shown.length} payment${shown.length === 1 ? '' : 's'} found.` : '';
     $('py-results').hidden = !(qq || f.state || f.fee);
     $('py-clear').disabled = !(qq || f.state || f.fee);
@@ -402,10 +402,10 @@
   $('py-list').addEventListener('click', e => {
     const b = e.target.closest('[data-edit],[data-dup],[data-del]'); if (!b) return;
     const p = list.find(x => x.id === (b.dataset.edit || b.dataset.dup || b.dataset.del));
-    if (b.dataset.edit) return confirmPF({ title: `Proceed to edit "${p.name}"?`, desc: `${LINKED} Do you want to continue?`, cta: 'Continue', back: b, onOk: () => open(p, b) });
+    if (b.dataset.edit) return confirmPF({ title: `Proceed to Edit "${p.name}"?`, desc: `${LINKED} Do you want to continue?`, cta: 'Continue', back: b, onOk: () => open(p, b) });
     if (b.dataset.dup) return open(p, b, true);
     confirmPF({
-      title: `Proceed to delete "${p.name}"?`,
+      title: `Proceed to Delete "${p.name}"?`,
       desc: `Are you sure you want to delete <strong>"${esc(p.name)}"</strong>? ${LINKED} This action cannot be undone.`,
       cta: 'Delete', back: b,
       onOk: () => {

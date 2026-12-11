@@ -216,12 +216,12 @@
   let pendingDelete = null;
 
   function confirmDelete(name, onConfirm, extra = '', { title, question, cta = 'Delete', kind = '', undoNote = true } = {}) {
-    const what = kind ? `${kind.toLowerCase()} ` : '';
-    $('#delTitle').textContent = title || `Proceed to delete ${what}"${name}"?`;
+    const what = kind ? `${kind} ` : '';   // title case: State, Action, Checklist
+    $('#delTitle').textContent = title || `Proceed to Delete ${what}"${name}"?`;
     $('#delDesc').replaceChildren(
       ...(question
         ? [].concat(question)   // a string, or an array of strings / nodes (for bold parts)
-        : [`Are you sure you want to delete ${what}`, el('strong', {}, `"${name}"`), '?']),
+        : [`Are you sure you want to delete ${what.toLowerCase()}`, el('strong', {}, `"${name}"`), '?']),
       // extra may be a string or an array of strings/nodes (for bold parts)
       ' ', ...(extra ? [].concat(extra) : []), ...(undoNote ? [el('br'), 'This action cannot be undone.'] : [])
     );
@@ -239,7 +239,7 @@
     const things = n === 1 ? one : many;
     // title states what happens; the description is ONE sentence with the count (bold) and what stops, then the question
     confirmDelete('', onConfirm, [], {
-      title: `Disabling will permanently delete your ${things}`,
+      title: `Disabling Will Permanently Delete Your ${things.charAt(0).toUpperCase() + things.slice(1)}`,
       question: [
         el('strong', {}, `${n} ${things}`),
         ` ${n === 1 ? 'is' : 'are'} attached to this ${where} and will no longer be ${verb}. Are you sure you want to disable and delete the ${things} for this ${where}?`,
@@ -1272,7 +1272,7 @@
   /* Paths (same flow as Studio Documents):
        first document:  Create (template | upload) -> Add Document   (no template choice or details in the popup)
        later documents: How to add -> new: Create -> ... | existing: Select Document */
-  const DOC_TEMPLATES = { application: 'Application Details', certificate: 'Certificate', invoice: 'Invoice / Receipt', demand: 'Demand / Bill' };
+  const DOC_TEMPLATES = { multipurpose: 'Document', application: 'Application Details', certificate: 'Certificate', invoice: 'Invoice / Receipt', demand: 'Demand / Bill' };
   const DOC_TITLES = { how: 'docHowTitle', create: 'docCreateTitle', template: 'docTplTitle', details: 'docDetTitle', pick: 'docPickTitle' };
   function docPath() {
     const ctx = docCtx, first = ctx.anyDocs ? ['how'] : [];
@@ -2285,7 +2285,7 @@
           return chooseAdd({ key, sources: [], stateName: s.name, uniqueName: () => item.name, edit: item, view: true, onSave: () => {} });
         }
         // the document's page (rendered by Studio Documents), not its details; details only when Studio isn't around
-        const CAT = { 'Application Details': 'application', Certificate: 'certificate', 'Invoice / Receipt': 'invoice', 'Demand / Bill': 'demand' };
+        const CAT = { Document: 'multipurpose', 'All-Purpose Document': 'multipurpose', 'Multipurpose Document': 'multipurpose', 'Application Details': 'application', Certificate: 'certificate', 'Invoice / Receipt': 'invoice', 'Demand / Bill': 'demand' };
         let page = '';
         try { page = window.parent !== window && window.parent.Studio?.docPreviewHTML?.(STUDIO_MODULE, item.docId || item.id, CAT[docTypeOf(item)] || 'application') || ''; } catch { /* other site */ }
         if (page) return openViewDialog({ title: item.name, noun: 'Document', page });
@@ -2332,7 +2332,7 @@
     const docTypeOf = (item) => {
       if (item.docType) return item.docType;
       try {
-        const cats = { application: 'Application Details', certificate: 'Certificate', invoice: 'Invoice / Receipt', demand: 'Demand / Bill' };
+        const cats = { multipurpose: 'Document', application: 'Application Details', certificate: 'Certificate', invoice: 'Invoice / Receipt', demand: 'Demand / Bill' };
         const all = JSON.parse(localStorage.getItem('studio-prototype.documents.v1')) || {};
         const d = (all[STUDIO_MODULE] || []).find((x) => x.id === (item.docId || item.id));
         if (d && cats[d.cat]) return cats[d.cat];
@@ -2573,7 +2573,7 @@
     return el(
       'div',
       { class: 'inner-card inner-card--muted' },
-        el('div', { class: 'inner-card__head' }, el('h4', { class: 'inner-card__title', id: 'rolesListTitle' }, 'Roles for this action')),
+        el('div', { class: 'inner-card__head' }, el('h4', { class: 'inner-card__title', id: 'rolesListTitle' }, 'Roles for This Action')),
         note,
         all.length ? el(
           'ul',
@@ -2660,7 +2660,7 @@
       el(
         'div',
         { class: 'inner-card inner-card--muted' },
-        el('div', { class: 'inner-card__head' }, el('h4', { class: 'inner-card__title' }, 'Form for this state')),
+        el('div', { class: 'inner-card__head' }, el('h4', { class: 'inner-card__title' }, 'Form for This State')),
         el('ul', { class: 'logic-list' }, el('li', { class: 'logic-item' }, el('span', { class: 'logic-item__name' }, form.name)))
       )
     );
@@ -3252,7 +3252,7 @@
       resetView();
       toast('Canvas cleared');
     }, ['This removes all ', el('strong', {}, plural(wf.states.length, 'state')), ' and ', el('strong', {}, plural(wf.actions.length, 'action')), '. Any documents, notifications, payments and checklists associated with these states and actions will be deleted too.'], {
-      title: 'Proceed to clear canvas?',
+      title: 'Proceed to Clear Canvas?',
       question: 'Are you sure you want to clear the canvas?',
       cta: 'Clear Canvas',
     });

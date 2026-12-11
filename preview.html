@@ -238,7 +238,7 @@
       </div><figure class="br-preview is-dash" aria-label="Service preview"><div class="br-dash" id="pv-dash" style="--br-p: #C84C0E; --br-h: #0B4B66; --br-bg: #F5F7F8; --br-r: 10px; --br-rb: 6px; font-family: Roboto, system-ui, sans-serif;"><div class="br-dash-chrome" aria-hidden="true"><span></span><span></span><span></span></div><div class="pv-screen" id="pv-screen"></div></div></figure></div></div><footer class="cg-bar br-bar"><button id="root-standalone-btn-10" class="digit-button-primary large  " type="button" title="" aria-label="Publish Service" data-screen="root" data-composer-type="standalone" data-button-type="button"><div class="icon-label-container primary "><h2 class="digit-button-label">Publish Service</h2></div></button></footer></div></main></div></div></div></div>
 <dialog class="pv-exit" id="pv-exit" aria-labelledby="pv-exit-t" aria-describedby="pv-exit-d">
   <div class="pv-exit-ic" aria-hidden="true"><svg viewBox="0 0 48 44" width="48" height="48"><path d="M24 2L46 42H2z" fill="#B91900"/><rect x="21.5" y="15" width="5" height="15" rx="1.5" fill="#fff"/><circle cx="24" cy="35.5" r="2.8" fill="#fff"/></svg></div>
-  <h2 class="pv-exit-t" id="pv-exit-t">Are you sure you want to exit preview?</h2>
+  <h2 class="pv-exit-t" id="pv-exit-t">Are You Sure You Want to Exit Preview?</h2>
   <p class="pv-exit-d" id="pv-exit-d">The progress made here cannot be saved. Any applications, actions and updates from this preview will be cleared.</p>
   <div class="pv-exit-actions">
     <button type="button" class="pv-exit-btn is-sec" id="pv-exit-cancel">Cancel</button>
@@ -564,7 +564,7 @@
     btn.setAttribute('aria-label', unread ? `What happens now? ${unread} new` : 'What happens now?');
     pop.hidden = !popOpen; if (!popOpen) return;
     const cur = notes.find(x => x.current);   // newest update not acted on
-    pop.innerHTML = `<div class="pv-pop-top"><div class="pv-pop-head"><h2 class="pv-pop-t" id="pv-pop-t" tabindex="-1">What happens now?</h2>
+    pop.innerHTML = `<div class="pv-pop-top"><div class="pv-pop-head"><h2 class="pv-pop-t" id="pv-pop-t" tabindex="-1">What Happens Now?</h2>
         <button type="button" class="pv-pop-x" data-note="close" aria-label="Close"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#363636" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
       <p class="pv-pop-sub">Based on the process flow you set up for this service.</p></div>
       ${!cur ? `<div class="pv-pop-empty">

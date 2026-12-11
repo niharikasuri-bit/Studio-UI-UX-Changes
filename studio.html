@@ -447,7 +447,7 @@
   .digit-crumbs { display: flex; align-items: center; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap; }
 </style>
 <link rel="stylesheet" href="payments.css?v=1795093095" />
-<link rel="stylesheet" href="documents.css?v=1796971087" />
+<link rel="stylesheet" href="documents.css?v=1796971200" />
 <link rel="stylesheet" href="landing.css?v=1794989059" />
 <link rel="stylesheet" href="citizen-landing.css?v=1794989059" />
 <link rel="stylesheet" href="users.css?v=1795601301" />
@@ -579,7 +579,7 @@
           <div class="acc-header">
             <div class="acc-top">
               <span class="acc-icon"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M13 6l-5 7h4l-1 5 5-7h-4z"/></svg></span>
-              <h2 class="card-title acc-title" id="activation-title">Activation state</h2>
+              <h2 class="card-title acc-title" id="activation-title">Activation State</h2>
               <button type="button" class="btn btn-secondary acc-btn" id="activation-toggle" aria-expanded="false" aria-controls="activation-panel">
                 <span class="acc-btn-text">View details</span><span class="sr-only"> for activation state</span>
                 <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
@@ -594,7 +594,7 @@
           <div class="acc-panel" id="activation-panel" role="region" aria-labelledby="activation-title" hidden>
             <div class="state-box">
               <div class="state-box-head">
-                <span class="title-with-tip"><h3 class="state-box-title" id="primary-states-title">From other modules</h3>
+                <span class="title-with-tip"><h3 class="state-box-title" id="primary-states-title">From Other Modules</h3>
                   <span class="tip">
                     <button type="button" class="tip-btn" aria-label="About states from other modules" aria-describedby="tip-primary">
                       <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
@@ -607,7 +607,7 @@
             </div>
             <div class="state-box">
               <div class="state-box-head">
-                <span class="title-with-tip"><h3 class="state-box-title" id="secondary-states-title">From this module</h3>
+                <span class="title-with-tip"><h3 class="state-box-title" id="secondary-states-title">From This Module</h3>
                   <span class="tip">
                     <button type="button" class="tip-btn" aria-label="About states from this module" aria-describedby="tip-secondary">
                       <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
@@ -788,7 +788,7 @@
   <form id="fm-how-form" novalidate>
     <div class="ntw-body">
       <button type="button" class="icon-btn ntw-close" data-close aria-label="Close"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-      <div class="ntw-head ntw-head--step"><h2 class="ntw-title" id="fm-how-title">How would you like to create your form?</h2>
+      <div class="ntw-head ntw-head--step"><h2 class="ntw-title" id="fm-how-title">How Would You Like to Create Your Form?</h2>
       <p class="ntw-desc" id="fm-how-desc">Pick a starting point for creating your form. You can edit its content once it is created.</p></div>
       <fieldset class="ntw-tiles"><legend class="sr-only">How to create the form</legend>
         <label class="ntw-tile"><input type="radio" name="fm-how" value="COPY"><span class="ntw-tile-ico"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><rect x="8" y="8" width="13" height="13" rx="2" fill="currentColor"/><path d="M5 16H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h11a1 1 0 0 1 1 1v1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
@@ -926,7 +926,7 @@
       <circle cx="12" cy="20" r="3" fill="#D6D5D4"/><circle cx="150" cy="78" r="3.5" fill="#E8E8E8"/>
       <path d="M146 8v10M141 13h10" stroke="#D6D5D4" stroke-width="2.5" stroke-linecap="round"/>
     </svg>`;
-  window.Studio.emptyState = ({ id = '', title = 'No results found', text = 'Check the spelling, or try a different search.', ctaId = '', ctaLabel = '' } = {}) => `
+  window.Studio.emptyState = ({ id = '', title = 'No Results Found', text = 'Check the spelling, or try a different search.', ctaId = '', ctaLabel = '' } = {}) => `
     <div class="empty-state"${id ? ` id="${id}"` : ''} hidden>
       ${EMPTY_ART.replace('class="es-art"', 'class="es-art es-art-search"')}${NEW_ART}
       <h2 class="es-title">${esc(title)}</h2>
@@ -994,7 +994,7 @@
       <button type="button" class="module-tab" role="tab" id="tab-${x.id}" data-id="${x.id}"
         aria-selected="${x.id === m.id}" aria-controls="module-panel" tabindex="${x.id === m.id ? 0 : -1}">${esc(x.name)}</button>`).join('');
     panel.setAttribute('aria-labelledby', `tab-${m.id}`);
-    $('module-config-title').textContent = `${m.name} configuration`;
+    $('module-config-title').textContent = `${m.name} Configuration`;
     // The primary module has no activation state
     activation.hidden = !!m.primary;
     if (!m.primary) {
@@ -1373,7 +1373,7 @@
       return;
     }
     if (flow) {
-      const src = 'process-flow/index.html?module=' + encodeURIComponent(m.id) + '&v=1795094400';   // version forces a fresh copy after edits
+      const src = 'process-flow/index.html?module=' + encodeURIComponent(m.id) + '&v=1797100000';   // version forces a fresh copy after edits
       if (frame.getAttribute('src') !== src) frame.setAttribute('src', src);
       frame.title = `Process flow designer for ${m.name}`;
       document.title = `Process Flow – ${m.name} – Studio Prototype – Studio`;
@@ -1451,12 +1451,12 @@
     const chosen = module[kind + 'States'] || [];
     const name = `<q>${esc(module.name)}</q>`;
     if (mode === 'setup') {
-      $('states-title').textContent = 'Set activation state';
+      $('states-title').textContent = 'Set Activation State';
       $('states-desc').textContent = `Choose the process flow state(s) ${FROM[kind]} at which a record becomes active/eligible for this module. You can change these later in the module dashboard too.`;
       $('states-cancel').hidden = false;
       $('states-close').hidden = false;
     } else {
-      $('states-title').textContent = `${chosen.length ? 'Edit' : 'Add'} activation state`;   // same words as the button that opens it
+      $('states-title').textContent = `${chosen.length ? 'Edit' : 'Add'} Activation State`;   // same words as the button that opens it
       $('states-desc').innerHTML = `${chosen.length ? 'Update' : 'Choose'} the process flow state(s) ${FROM[kind]} at which a record becomes active/eligible for ${name}.`;
       $('states-cancel').hidden = false;
       $('states-close').hidden = false;
@@ -1577,23 +1577,23 @@
   route();
 })();
 </script>
-<script src="leave-guard.js?v=2"></script>
-<script src="roles.js?v=1795601001"></script>
-<script src="notifications.js?v=1795601002"></script>
-<script src="checklists.js?v=1795601001"></script>
-<script src="payments.js?v=1795601001"></script>
+<script src="leave-guard.js?v=1797100000"></script>
+<script src="roles.js?v=1797100000"></script>
+<script src="notifications.js?v=1797100000"></script>
+<script src="checklists.js?v=1797100000"></script>
+<script src="payments.js?v=1797100000"></script>
 <script src="breadcrumbs.js?v=1795163247"></script>
-<script src="form-empty.js?v=1795091111"></script>
+<script src="form-empty.js?v=1797100000"></script>
 <script src="loader.js?v=1795089385"></script>
-<script src="documents.js?v=1796971087"></script>
+<script src="documents.js?v=1797100000"></script>
 <script src="landing.js?v=1795093900"></script>
 <script src="citizen-landing.js?v=1795093900"></script>
-<script src="users.js?v=1795601213"></script>
-<script src="preview.js?v=1"></script>
-<script src="dashboard.js?v=1795601202"></script>
-<script src="form.js?v=1795090033"></script>
-<script src="services.js?v=1795093905"></script>
-<script src="published.js?v=1795600715"></script>
+<script src="users.js?v=1797100000"></script>
+<script src="preview.js?v=1797100000"></script>
+<script src="dashboard.js?v=1797100000"></script>
+<script src="form.js?v=1797100001"></script>
+<script src="services.js?v=1797100000"></script>
+<script src="published.js?v=1797100001"></script>
 
 <script src="guides.js?v=1794987504"></script>
 <script src="brand.js?v=1795600004"></script>
