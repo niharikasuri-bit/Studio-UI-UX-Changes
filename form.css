@@ -370,10 +370,11 @@
 .sel-list .opt-d { font-size: 14px; line-height: 1.35; color: #707070; font-weight: 400; }
 .sel-list { max-height: 320px; }
 .opt-row .del-btn svg { width: 20px; height: 20px; }   /* bigger bin next to manual options */
-/* Selected rule in one sentence — DIGIT info card (light blue, blue ⓘ). Text #0B0C0C on #EAF2FC = 17:1 */
-.fpp-rule-box { display: flex; align-items: flex-start; gap: 8px; padding: 12px; background: #EAF2FC; border: 1px solid #A9C6EC;
-                border-radius: var(--radius-btn); font-size: 14px; line-height: 1.4; color: #363636; }
-.fpp-rule-box .rb-ico { flex: none; color: #0057BD; margin-top: 1px; }
+/* Selected rule — DIGIT InfoBanner (info), same as the process flow Roles info. #0057BD on #DEEFFF = 5.78:1, #363636 = 10.3:1 */
+.fpp-rule-box.digit-infobanner-wrap { display: flex; flex-direction: column; gap: 4px; padding: 16px; background: #DEEFFF; border: 1px solid #0057BD; border-left-width: 4px; border-radius: 0; }
+.fpp-rule-box .digit-infobanner-header { display: flex; align-items: center; gap: 8px; margin: 0; font: 700 14px/1.17 Roboto, sans-serif; color: #0057BD; }
+.fpp-rule-box .digit-infobanner-header svg { flex: none; }
+.fpp-rule-box .digit-infobanner-text { margin: 0; font: 400 14px/1.43 Roboto, sans-serif; color: #363636; }
 
 /* Display Logic card inside Dependent Field (user's screenshot) */
 .dl-card { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }

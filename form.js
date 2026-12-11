@@ -477,9 +477,9 @@
           ${bad ? '<p class="fp-error" id="fpp-pat-err">Enter a valid pattern.</p>' : ''}
         </div>`;
       // Option A: the rule in one sentence, in a DIGIT info card
-      if (r.hint) rule += `<div class="fpp-rule-box" id="fpp-rule-hint">
-          <svg class="rb-ico" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M12 11v6M12 7.5v.01" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>
-          <p>${esc(r.hint)}</p>
+      if (r.hint) rule += `<div class="digit-infobanner-wrap info fpp-rule-box" id="fpp-rule-hint" role="note" aria-labelledby="fpp-rule-hint-title">
+          <p class="digit-infobanner-header" id="fpp-rule-hint-title"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M12 11v6M12 7.5v.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>Info</p>
+          <p class="digit-infobanner-text">${esc(r.hint)}</p>
         </div>`;
 
       rule += `<div class="fpp-field">
