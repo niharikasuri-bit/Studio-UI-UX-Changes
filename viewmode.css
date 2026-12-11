@@ -42,7 +42,9 @@ body.view-mode #view-dashboard .db-palette :is(button, [role="button"], [draggab
 body.view-mode #view-dashboard :is(#db-view, #db-save, #db-kb-open, .db-sel + *, #db-rename) { display: none !important; }
 /* the floating card sits centred over the main area only — never over a side panel (properties, palette) */
 body.view-mode .view-banner { left: calc(48px + var(--vb-l, 0px) + 16px); right: calc(var(--vb-r, 0px) + 16px); transform: none; margin: 0 auto; width: fit-content; max-width: none; white-space: normal; }
-body.view-mode:has(#view-flow:not([hidden])) { --vb-r: 340px; }
+/* process flow: the card sits on the same line as the zoom controls (vertically centred with them) and stops 24px before them */
+body.view-mode:has(#view-flow:not([hidden])) { --vb-r: 232px; }
+body.view-mode.vm-flow-insp:has(#view-flow:not([hidden])) { --vb-r: 588px; }
 body.view-mode:has(#view-form:not([hidden])) { --vb-r: 380px; }
 body.view-mode:has(:is(#view-landing, #view-citizen):not([hidden])) { --vb-r: 380px; }
 body.view-mode:has(#view-dashboard:not([hidden])) { --vb-l: 280px; --vb-r: 360px; }
