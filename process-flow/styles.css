@@ -1554,3 +1554,12 @@ select:not([multiple]):not([size]):disabled { background-image: url("data:image/
 .modal.is-view .digit-dropdown-select:disabled svg path { fill: #B1B4B6; }
 .view-choice .view-page { margin-top: 16px; border: 1px solid var(--border); }   /* clear of the sticky title (its -8px margin hid the top corners); same border as the other grey boxes */
 .modal.is-view .cl-opts { border-bottom: 0; }   /* view only: nothing below the options to divide from (Add option / delete are hidden) */
+
+/* DIGIT InfoBanner (info) — same as Studio's published screen info banner */
+.digit-infobanner-wrap.info { display: flex; flex-direction: column; gap: 4px; padding: 16px; background: #DEEFFF; border: 1px solid #0057BD; border-left-width: 4px; border-radius: 0; }
+.digit-infobanner-wrap .digit-infobanner-header { display: flex; align-items: center; gap: 8px; margin: 0; font: 700 16px/1.17 Roboto, sans-serif; color: #0057BD; }
+.digit-infobanner-wrap .digit-infobanner-header svg { flex: none; }
+.digit-infobanner-wrap .digit-infobanner-text { margin: 0; font: 400 16px/1.37 Roboto, sans-serif; color: #363636; }
+
+/* Roles yet to be added: left aligned */
+.empty-note.empty-note--start { justify-content: flex-start; text-align: left; }

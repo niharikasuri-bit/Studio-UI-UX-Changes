@@ -140,9 +140,9 @@
     certText: d => `<p class="dp-p">${fmt(pv(d, 'certText', 'text'))}</p>`,
     signature: d => `<div class="dp-sign"><span class="dp-sign-line"></span><span>${fmt(pv(d, 'signature', 'text'))}</span></div>`,
     payer: d => `${H(d, 'payer')}${row('Name', tok('Name'))}${row('Mobile Number', tok('Mobile Number'))}`,
-    payment: d => `${H(d, 'payment')}<table class="dp-table"><tr><th>Description</th><th>Amount</th></tr><tr><td>Licence fee</td><td>₹500</td></tr><tr><td>Processing fee</td><td>₹50</td></tr><tr class="dp-total"><td>Total paid</td><td>₹550</td></tr></table>`,
+    payment: d => `${H(d, 'payment')}<table class="dp-table"><thead><tr><th scope="col">Description</th><th scope="col">Amount</th></tr></thead><tbody><tr><td>Licence fee</td><td>₹500</td></tr><tr><td>Processing fee</td><td>₹50</td></tr><tr class="dp-total"><td>Total paid</td><td>₹550</td></tr></tbody></table>`,
     txn: d => `${H(d, 'txn')}${row('Transaction ID', tok('Transaction ID'))}${row('Payment Mode', 'Online')}${row('Paid On', tok('Submission Date'))}`,
-    bill: d => `${H(d, 'bill')}<table class="dp-table"><tr><th>Description</th><th>Amount</th></tr><tr><td>Licence fee</td><td>₹500</td></tr><tr><td>Late fee</td><td>₹50</td></tr><tr class="dp-total"><td>Total due</td><td>₹550</td></tr></table>${row('Due Date', tok('Due Date'))}`,
+    bill: d => `${H(d, 'bill')}<table class="dp-table"><thead><tr><th scope="col">Description</th><th scope="col">Amount</th></tr></thead><tbody><tr><td>Licence fee</td><td>₹500</td></tr><tr><td>Late fee</td><td>₹50</td></tr><tr class="dp-total"><td>Total due</td><td>₹550</td></tr></tbody></table>${row('Due Date', tok('Due Date'))}`,
     section2: d => `${H(d, 'section2')}<p class="dp-p">${fmt(pv(d, 'section2', 'text'))}</p>`,
   };
   const SIZE_ZOOM = { S: 0.85, M: 1, L: 1.2 };

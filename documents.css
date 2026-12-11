@@ -125,11 +125,11 @@
 .dc-stage .dp-el { cursor: pointer; }
 .dp-el.is-sel { outline: 2px solid var(--primary); outline-offset: 4px; background: #FFF8F5; }
 .dp-head { display: flex; align-items: flex-start; gap: 16px; padding-bottom: 16px; border-bottom: 2px solid #0B4B66; }
-.dp-logo { display: grid; place-items: center; width: 56px; height: 56px; background: #0B4B9C; color: #fff; font-size: 10px; font-weight: 700; letter-spacing: .04em; }
+.dp-logo { display: grid; place-items: center; width: 56px; height: 56px; background: #0B4B9C; color: #fff; font-size: 12px; font-weight: 700; letter-spacing: .04em; }
 .dp-org { flex: 1; display: flex; flex-direction: column; gap: 4px; }
 .dp-org-name { font-size: 16px; font-weight: 700; color: #363636; }
-.dp-org-addr { font-size: 11px; color: #707070; }
-.dp-appno { font-size: 11px; text-align: right; color: #707070; }
+.dp-org-addr { font-size: 12px; color: #707070; }
+.dp-appno { font-size: 12px; text-align: right; color: #707070; }
 .dp-body { flex: 1; display: flex; flex-direction: column; gap: 18px; }
 .dp-h { margin: 0 0 6px; padding-bottom: 4px; border-bottom: 1px solid #E0E0E0; font-size: 13px; font-weight: 700; color: #0B4B66; }
 .dp-row { display: flex; gap: 12px; padding: 3px 0; }
@@ -147,11 +147,11 @@
 .dp-cert-name { margin-top: 8px; font-family: Georgia, serif; font-size: 26px; font-weight: 700; text-align: center; }
 .dp-cat-certificate .dp-body { gap: 24px; }
 .dp-cat-certificate .dp-p { text-align: center; }
-.dp-sign { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; margin-top: 24px; font-size: 11px; }
+.dp-sign { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; margin-top: 24px; font-size: 12px; }
 .dp-sign-line { width: 160px; border-top: 1px solid #9E9E9E; }
 .dp-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; padding-top: 12px; border-top: 1px solid #E0E0E0; }
 .dp-foot [data-el="qr"] { margin-left: auto; }
-.dp-note { font-size: 10px; color: #707070; }
+.dp-note { font-size: 12px; color: #707070; }
 .dp-qr { display: block; width: 72px; height: 72px; }
 .dp-qr-abs { position: absolute; right: 40px; bottom: 40px; }
 .dp-blank { margin-top: 40px; text-align: center; color: #707070; }

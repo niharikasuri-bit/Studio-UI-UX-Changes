@@ -2514,9 +2514,30 @@
 
   /** Roles as a checklist inside a grey card and white inner card (no switch).
       Roles added here are kept on the workflow, so every action can use them. */
+  // Access a role has: Studio Manage Roles first, then roles added in this flow, then defaults
+  // (Citizen applies, so it can create; Verifier / Approver can edit).
+  const DEFAULT_ACCESS = { CITIZEN: ['CREATOR', 'EDITOR', 'VIEWER'] };
+  function roleAccess(code) {
+    try {
+      const studio = (JSON.parse(localStorage.getItem('studio-prototype.roles.v1')) || []).find((r) => r.code === code);
+      if (studio && studio.access) return studio.access;
+    } catch { /* storage unavailable */ }
+    return wf.roleDetails?.[code]?.access || DEFAULT_ACCESS[code] || ['EDITOR', 'VIEWER'];
+  }
+
   function rolesCard(a) {
     const custom = (wf.customRoles ||= []);
-    const all = [...new Set([...ROLE_SUGGESTIONS, ...custom, ...a.roles])];
+    // First action (leaves the start state) needs Create access; every action after it needs Edit access.
+    const first = stateById(a.from)?.type === 'start';
+    const need = first ? 'CREATOR' : 'EDITOR';
+    const all = [...new Set([...ROLE_SUGGESTIONS, ...custom].filter((r) => roleAccess(r).includes(need)).concat(a.roles))];
+    // DIGIT InfoBanner (info): only the rule for the action being edited
+    const note = el('div', { class: 'digit-infobanner-wrap info role-access-info', role: 'note', 'aria-labelledby': 'roleAccessInfoTitle' },
+      el('p', { class: 'digit-infobanner-header', id: 'roleAccessInfoTitle' }, 'Info'),
+      el('p', { class: 'digit-infobanner-text' }, first
+        ? 'You will see only roles with Create access, as Create access is mandatory for the first action.'
+        : 'You will see only roles with Edit access, as Edit access is mandatory for every action after the first one.'));
+    note.firstChild.insertAdjacentHTML('afterbegin', '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M12 11v6M12 7.5v.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>');
 
     const roleLabel = (r) => ROLE_LABELS[r] || r.charAt(0) + r.slice(1).toLowerCase().replace(/_/g, ' ');
 
@@ -2547,7 +2568,8 @@
       'div',
       { class: 'inner-card inner-card--muted' },
         el('div', { class: 'inner-card__head' }, el('h4', { class: 'inner-card__title', id: 'rolesListTitle' }, 'Roles for this action')),
-        el(
+        note,
+        all.length ? el(
           'ul',
           { class: 'role-list', 'aria-labelledby': 'rolesListTitle' },
           all.map((r) =>
@@ -2572,7 +2594,7 @@
               )
             )
           )
-        ),
+        ) : Object.assign(emptyNote('Roles yet to be added'), { className: 'empty-note empty-note--start' }),
         addArea
     );
   }

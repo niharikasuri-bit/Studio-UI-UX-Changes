@@ -199,7 +199,7 @@
   .pc-list li + li { border-top: 1px solid var(--border); }
   .pc-list .tag { flex: none; }
   /* several unfinished modules: the list scrolls after 4 rows */
-  #pa-list { max-height: 196px; overflow-y: auto; }
+  #pa-list, #pr-list { max-height: 196px; overflow-y: auto; }
   /* both buttons the same width, labels never wrap or truncate: the popup grows to fit the longer label
      (title/desc/list don't push the width); narrow screens stack the buttons */
   .modal.pfc.pc-alert { width: fit-content; min-width: min(600px, calc(100vw - 32px)); max-width: calc(100vw - 32px); }
@@ -216,9 +216,17 @@
   .pc-dlg .pc-steps { flex: 0 1 auto; min-height: 120px; overflow-y: auto; }
   .modal.pc-alert[open] { max-height: calc(100vh - 48px); overflow: hidden; }
   #pa-list { flex: 0 1 auto; min-height: 96px; }
-  .pc-dlg .pc-steps, #pa-list { scrollbar-width: thin; scrollbar-color: #B1B4B6 transparent; }
-  .pc-dlg .pc-steps::-webkit-scrollbar, #pa-list::-webkit-scrollbar { width: 8px; }
-  .pc-dlg .pc-steps::-webkit-scrollbar-thumb, #pa-list::-webkit-scrollbar-thumb { background: #B1B4B6; border-radius: 8px; }
+  #pr-list, #prd-list { flex: 0 1 auto; }
+  /* Modules Included in the Service: no icon, everything left aligned */
+  #pub-ready { text-align: left; align-items: stretch; }
+  #pub-ready .pfc-title, #pub-ready .pfc-desc { text-align: left; align-self: stretch; }
+  #pub-ready .pfc-title { padding: 0; margin-top: 4px; }
+  #prd-list { max-height: 196px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #B1B4B6 transparent; }
+  .tag.tag-ready { background: #E6F4EA; color: #00703C; border: 1px solid #A8D5B5; font-weight: 700; border-radius: 6px; }   /* 5.9:1 */
+  #pr-list .pr-tags { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+  .pc-dlg .pc-steps, #pa-list, #pr-list { scrollbar-width: thin; scrollbar-color: #B1B4B6 transparent; }
+  .pc-dlg .pc-steps::-webkit-scrollbar, #pa-list::-webkit-scrollbar, #pr-list::-webkit-scrollbar { width: 8px; }
+  .pc-dlg .pc-steps::-webkit-scrollbar-thumb, #pa-list::-webkit-scrollbar-thumb, #pr-list::-webkit-scrollbar-thumb { background: #B1B4B6; border-radius: 8px; }
   /* Publishing popup keeps rounded corners even when the theme uses sharp corners */
   .pc-body { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 32px 24px 24px; text-align: center; }
   .pc-ring { position: relative; width: 120px; height: 120px; margin-bottom: 8px; }
@@ -439,7 +447,7 @@
   .digit-crumbs { display: flex; align-items: center; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap; }
 </style>
 <link rel="stylesheet" href="payments.css?v=1795093095" />
-<link rel="stylesheet" href="documents.css?v=1795091185" />
+<link rel="stylesheet" href="documents.css?v=1796971087" />
 <link rel="stylesheet" href="landing.css?v=1794989059" />
 <link rel="stylesheet" href="citizen-landing.css?v=1794989059" />
 <link rel="stylesheet" href="users.css?v=1795601301" />
@@ -676,6 +684,29 @@
   <div class="pfc-actions">
     <button type="button" class="btn btn-secondary" id="pa-cancel">Cancel</button>
     <button type="button" class="btn btn-primary" id="pa-ok">Publish Without These Modules</button>
+  </div>
+</dialog>
+
+<!-- Publish check (Studio Index "Publish With Roles Not Used"): roles that no process flow action uses -->
+<dialog class="modal pfc pc-alert" id="pub-roles" aria-labelledby="pr-title" aria-describedby="pr-desc">
+  <div class="pfc-icon" aria-hidden="true"><svg viewBox="0 0 48 44" width="48" height="48"><path d="M24 2L46 42H2z" fill="#B91900"/><rect x="21.5" y="15" width="5" height="15" rx="1.5" fill="#fff"/><circle cx="24" cy="35.5" r="2.8" fill="#fff"/></svg></div>
+  <h2 class="pfc-title" id="pr-title">Some Roles Are Not Used</h2>
+  <p class="pfc-desc" id="pr-desc">These roles have access that no process flow uses. Create access is used only by the first action, and Edit access by every action after it. Do you want to publish the service anyway?</p>
+  <ul class="pc-list" id="pr-list" aria-label="Roles with access not used"></ul>
+  <div class="pfc-actions">
+    <button type="button" class="btn btn-secondary" id="pr-cancel">Cancel</button>
+    <button type="button" class="btn btn-primary" id="pr-ok">Publish Anyway</button>
+  </div>
+</dialog>
+
+<!-- Publish check (Studio Index "Publish All Modules Ready"): every module is completed, confirm before publishing -->
+<dialog class="modal pfc pc-alert" id="pub-ready" aria-labelledby="prd-title" aria-describedby="prd-desc">
+  <h2 class="pfc-title" id="prd-title">Modules Included in the Service</h2>
+  <p class="pfc-desc" id="prd-desc">All these modules will be included in the service when it is published.</p>
+  <ul class="pc-list" id="prd-list" aria-label="Modules included in the service"></ul>
+  <div class="pfc-actions">
+    <button type="button" class="btn btn-secondary" id="prd-cancel">Cancel</button>
+    <button type="button" class="btn btn-primary" id="prd-ok">Continue</button>
   </div>
 </dialog>
 
@@ -1119,21 +1150,55 @@
   /* Publish Service. Opened from the Studio Index as "Publish With Modules Not Ready" (?notready=1): first the modules that
      are not ready (they won't be published), then the modules that will be published, then Service Published Successfully. */
   (() => {
-    try { if (new URLSearchParams(location.search).get('notready') === '1') sessionStorage.setItem('studio-pub-check', '1'); } catch (e) {}
-    const alertDlg = $('pub-alert'), dlg = $('pub-check'); let opener = null, timers = [];
-    // prototype: the last module isn't completed; every other module is
-    const split = () => { const ms = modules.slice(); const bad = ms.length > 2 ? ms.slice(-2) : ms.length > 1 ? [ms[ms.length - 1]] : []; return { bad, good: ms.filter(m => !bad.includes(m)) }; };
+    // ?notready=1 → modules not completed alert; ?unusedroles=1 → roles not used in any process flow alert
+    try { const q = new URLSearchParams(location.search);
+      if (q.get('notready') === '1') sessionStorage.setItem('studio-pub-check', '1');
+      if (q.get('unusedroles') === '1') sessionStorage.setItem('studio-pub-check', 'roles');
+      if (q.get('allready') === '1') sessionStorage.setItem('studio-pub-check', 'ready');
+    } catch (e) {}
+    const mode = () => { try { return sessionStorage.getItem('studio-pub-check'); } catch (e) { return null; } };
+    const alertDlg = $('pub-alert'), rolesDlg = $('pub-roles'), readyDlg = $('pub-ready'), dlg = $('pub-check'); let opener = null, timers = [];
+    // prototype: the last module isn't completed; every other module is (roles check: every module is ready)
+    const split = () => { const ms = modules.slice(); if (mode() !== '1') return { bad: [], good: ms }; const bad = ms.length > 2 ? ms.slice(-2) : ms.length > 1 ? [ms[ms.length - 1]] : []; return { bad, good: ms.filter(m => !bad.includes(m)) }; };
+    // roles from Manage Roles whose access no process flow uses: Create access is used by first actions (leaving the
+    // start state), Edit access by every action after it. Sample roles when every access is used.
+    const unusedRoles = () => {
+      let roles = []; try { roles = JSON.parse(localStorage.getItem('studio-prototype.roles.v1')) || []; } catch (e) {}
+      const first = new Set(), later = new Set();
+      modules.forEach(m => { try { const wf = JSON.parse(localStorage.getItem('studio-process-flow.' + m.id)) || {};
+        const start = (wf.states || []).find(st => st.type === 'start');
+        (wf.actions || []).forEach(a => (a.roles || []).forEach(r => (start && a.from === start.id ? first : later).add(r)));
+      } catch (e) {} });
+      const out = roles.filter(r => !r.fixed && r.code !== 'CITIZEN').map(r => {
+        const acc = r.access || [], miss = [];
+        if (acc.includes('CREATOR') && !first.has(r.code)) miss.push('Create');
+        if (acc.includes('EDITOR') && !later.has(r.code)) miss.push('Edit');
+        return { name: r.name, miss };
+      }).filter(r => r.miss.length);
+      return out.length ? out : [{ name: 'Document Verifier', miss: ['Edit'] }, { name: 'Field Inspector', miss: ['Create', 'Edit'] }];
+    };
     const TICK = '<svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path class="pc-tick" d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
     const RING = 327;   // circumference of the progress ring (2πr, r = 52)
     $('ab-publish').addEventListener('click', e => {
-      let on = false; try { on = sessionStorage.getItem('studio-pub-check') === '1'; } catch (er) {}
-      if (!on || !split().bad.length) { location.hash = '#/published/success'; return; }
       opener = e.currentTarget;
+      if (mode() === 'ready') {
+        $('prd-list').innerHTML = modules.map(m => `<li>${esc(m.name)}</li>`).join('');
+        readyDlg.showModal(); $('prd-cancel').focus(); return;
+      }
+      if (mode() === 'roles') {
+        $('pr-list').innerHTML = unusedRoles().map(r => `<li>${esc(r.name)}<span class="pr-tags"><span class="tag tag-warn">${r.miss.join(' | ')} access not used</span></span></li>`).join('');
+        rolesDlg.showModal(); $('pr-cancel').focus(); return;
+      }
+      if (mode() !== '1' || !split().bad.length) { location.hash = '#/published/success'; return; }
       $('pa-list').innerHTML = split().bad.map(m => `<li>${esc(m.name)}<span class="tag tag-warn">Not completed</span></li>`).join('');
       alertDlg.showModal(); $('pa-cancel').focus();
     });
     $('pa-cancel').addEventListener('click', () => { alertDlg.close(); opener?.focus(); });
     $('pa-ok').addEventListener('click', () => { alertDlg.close(); publish(); });
+    $('pr-cancel').addEventListener('click', () => { rolesDlg.close(); opener?.focus(); });
+    $('pr-ok').addEventListener('click', () => { rolesDlg.close(); publish(); });
+    $('prd-cancel').addEventListener('click', () => { readyDlg.close(); opener?.focus(); });
+    $('prd-ok').addEventListener('click', () => { readyDlg.close(); publish(); });
     // publishing can't be stopped half way
     dlg.addEventListener('cancel', e => e.preventDefault());
     function publish() {
@@ -1308,7 +1373,7 @@
       return;
     }
     if (flow) {
-      const src = 'process-flow/index.html?module=' + encodeURIComponent(m.id) + '&v=1795093108';   // version forces a fresh copy after edits
+      const src = 'process-flow/index.html?module=' + encodeURIComponent(m.id) + '&v=1795093500';   // version forces a fresh copy after edits
       if (frame.getAttribute('src') !== src) frame.setAttribute('src', src);
       frame.title = `Process flow designer for ${m.name}`;
       document.title = `Process Flow – ${m.name} – Studio Prototype – Studio`;
@@ -1520,7 +1585,7 @@
 <script src="breadcrumbs.js?v=1795163247"></script>
 <script src="form-empty.js?v=1795091111"></script>
 <script src="loader.js?v=1795089385"></script>
-<script src="documents.js?v=1795601001"></script>
+<script src="documents.js?v=1796971087"></script>
 <script src="landing.js?v=1795089387"></script>
 <script src="citizen-landing.js?v=1795089387"></script>
 <script src="users.js?v=1795601213"></script>
