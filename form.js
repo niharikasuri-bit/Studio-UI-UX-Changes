@@ -811,16 +811,17 @@
     if (!done.length) return '';
     const tag = t => `<span class="lg-tag">${esc(t)}</span>`;
     return `<div class="lg-summary" aria-label="Summary">
-      ${done.map((c, i) => `${i ? `<p class="lg-and-s">${lg.join === 'or' ? 'Or' : 'And'}</p>` : ''}<p class="lg-sum-row">${i ? '' : '<span class="lg-if-s">If</span> '}${tag(fieldById(c.field)?.label || '')}
+      ${done.map((c, i) => `${i ? `<p class="lg-and-s">${c.join === 'or' ? 'Or' : 'And'}</p>` : ''}<p class="lg-sum-row">${i ? '' : '<span class="lg-if-s">If</span> '}${tag(fieldById(c.field)?.label || '')}
         ${OPS.find(o => o.v === c.op).s} ${tag(c.value)}</p>`).join('')}
       <p class="lg-sum-row lg-then">Then ${lg.action === 'hide' ? 'hide' : 'show'} ${tag(lg.f.label)}</p>
     </div>`;
   }
   // order (user): grey box with If (Field | Operator | Value) and Then (Show / Hide this field) → Add Condition
   function renderLogic(focusSel) {
-    // And | Or switch between conditions (one choice for the whole logic; every switch shows it)
-    const joinHTML = i => `<div class="lg-join" role="radiogroup" aria-label="Join condition ${i} and ${i + 1} with">${['and', 'or'].map(j =>
-      `<button type="button" role="radio" class="lg-join-b" data-join="${j}" aria-checked="${lg.join === j}" tabindex="${lg.join === j ? 0 : -1}">${j === 'and' ? 'And' : 'Or'}</button>`).join('')}</div>`;
+    // And | Or switch between conditions: each switch is its own choice (user: mix And and Or), stored on the condition below it
+    const joinHTML = i => { const cur = lg.conds[i].join === 'or' ? 'or' : 'and';
+      return `<div class="lg-join" role="radiogroup" data-ji="${i}" aria-label="Join condition ${i} and ${i + 1} with">${['and', 'or'].map(j =>
+      `<button type="button" role="radio" class="lg-join-b" data-join="${j}" aria-checked="${cur === j}" tabindex="${cur === j ? 0 : -1}">${j === 'and' ? 'And' : 'Or'}</button>`).join('')}</div>`; };
     // If and Then belong together: ONE grey box — "If", every condition (And / Or between them), then "Then"
     $('lg-body').innerHTML = `<div class="lg-cond"><div class="lg-cond-head"><span class="lg-if">If</span></div>`
       + lg.conds.map((c, i) => (i ? joinHTML(i) : '') + condHTML(c, i, lg.conds.length)).join('')
@@ -832,7 +833,8 @@
     const item = index >= 0 ? f.logic.dep.items[index] : null;
     lg = { f, index, opener, errors: [], action: (item && item.action) || 'show', join: (item && item.join) || 'and', conds: item && item.conds.length ? JSON.parse(JSON.stringify(item.conds)) : [blankCond()] };
     // older conditions that compared with another field now compare with a typed value
-    lg.conds.forEach(c => { if (!c.page) c.page = form.sections[active].id; if (c.mode === 'field') { c.mode = 'value'; c.value = c.value || ''; c.field2 = ''; } });
+    lg.conds.forEach((c, i) => { if (i && !c.join) c.join = lg.join;   // older logic had one And/Or for all conditions
+      if (!c.page) c.page = form.sections[active].id; if (c.mode === 'field') { c.mode = 'value'; c.value = c.value || ''; c.field2 = ''; } });
     renderLogic();
     $('logic-dialog').showModal();
     $('lg-field-0')?.focus();
@@ -863,9 +865,9 @@
   });
   $('lg-body').addEventListener('click', e => {
     const jb = e.target.closest('[data-join]');
-    if (jb) { const g = [...$('lg-body').querySelectorAll('.lg-join')].indexOf(jb.parentElement); lg.join = jb.dataset.join;
-      renderLogic(); $('lg-body').querySelectorAll('.lg-join')[g]?.querySelector(`[data-join="${lg.join}"]`)?.focus();
-      S.announce(`Conditions joined with ${lg.join === 'or' ? 'Or: any condition can be met' : 'And: all conditions must be met'}.`); return; }
+    if (jb) { const i = +jb.parentElement.dataset.ji, j = jb.dataset.join; lg.conds[i].join = j;
+      renderLogic(); $('lg-body').querySelector(`.lg-join[data-ji="${i}"] [data-join="${j}"]`)?.focus();
+      S.announce(`Condition ${i} and ${i + 1} joined with ${j === 'or' ? 'Or' : 'And'}.`); return; }
     if (e.target.closest('#lg-add')) { lg.conds.push({ ...blankCond(), page: form.sections[active].id }); renderLogic(`#lg-field-${lg.conds.length - 1}`); S.announce(`Condition ${lg.conds.length} added.`); return; }
     const d = e.target.closest('[data-del]');
     if (d) { const i = +d.dataset.del; lg.conds.splice(i, 1); lg.errors.splice(i, 1); renderLogic(`#lg-field-${Math.max(0, i - 1)}`); S.announce(`Condition ${i + 1} deleted.`); }
