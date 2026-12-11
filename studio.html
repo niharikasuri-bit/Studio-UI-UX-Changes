@@ -429,13 +429,13 @@
     background-position: right 8px center !important; background-size: 24px 24px !important; }
   select:not([multiple]):not([size]):disabled { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 10l5 5 5-5z' fill='%23B1B4B6'/%3E%3C/svg%3E") !important; }
 </style>
-<link rel="stylesheet" href="form.css?v=1795095100" />
+<link rel="stylesheet" href="form.css?v=1797100100" />
 <link rel="stylesheet" href="roles.css?v=1795092489" />
 <link rel="stylesheet" href="notifications.css?v=1795601004" />
 <link rel="stylesheet" href="checklists.css?v=17944720800" />
 <style>
   /* DIGIT Breadcrumbs: orange links, grey "/" separators, current page grey (#505A5F for contrast on the grey page) */
-  .digit-crumbs { margin: -22px -24px 0; padding: 12px 24px; }   /* same place as before; the padding is the sticky band's background */   /* closer to the blue header, clear gap above the page title */
+  .digit-crumbs { margin: -24px -24px 0; padding: 24px 24px 0; }   /* 24px blue header → breadcrumb, 24px breadcrumb → page title; the padding is the sticky band's background */
   .subbar > .btn:last-child { margin-left: auto; }   /* Tutorials and Guides stays right when there is no back button */   /* sits close above the page title */
   .digit-crumbs ol { display: flex; flex-wrap: wrap; align-items: center; margin: 0; padding: 0; list-style: none; font-size: 16px; line-height: 1.37; }
   .digit-crumbs li { display: flex; align-items: center; }
@@ -447,7 +447,7 @@
   .digit-crumbs { display: flex; align-items: center; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap; }
 </style>
 <link rel="stylesheet" href="payments.css?v=1795093095" />
-<link rel="stylesheet" href="documents.css?v=1796971200" />
+<link rel="stylesheet" href="documents.css?v=1797100100" />
 <link rel="stylesheet" href="landing.css?v=1794989059" />
 <link rel="stylesheet" href="citizen-landing.css?v=1794989059" />
 <link rel="stylesheet" href="users.css?v=1795601301" />
@@ -1373,7 +1373,7 @@
       return;
     }
     if (flow) {
-      const src = 'process-flow/index.html?module=' + encodeURIComponent(m.id) + '&v=1797100000';   // version forces a fresh copy after edits
+      const src = 'process-flow/index.html?module=' + encodeURIComponent(m.id) + '&v=1797100400';   // version forces a fresh copy after edits
       if (frame.getAttribute('src') !== src) frame.setAttribute('src', src);
       frame.title = `Process flow designer for ${m.name}`;
       document.title = `Process Flow – ${m.name} – Studio Prototype – Studio`;
@@ -1585,7 +1585,7 @@
 <script src="breadcrumbs.js?v=1795163247"></script>
 <script src="form-empty.js?v=1797100000"></script>
 <script src="loader.js?v=1795089385"></script>
-<script src="documents.js?v=1797100000"></script>
+<script src="documents.js?v=1797100500"></script>
 <script src="landing.js?v=1795093900"></script>
 <script src="citizen-landing.js?v=1795093900"></script>
 <script src="users.js?v=1797100000"></script>
@@ -1596,6 +1596,6 @@
 <script src="published.js?v=1797100001"></script>
 
 <script src="guides.js?v=1794987504"></script>
-<script src="brand.js?v=1795600004"></script>
+<script src="brand.js?v=1797100300"></script>
 </body>
 </html>

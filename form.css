@@ -11,7 +11,7 @@
 .form-body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 380px; }
 
 /* ---------- Left: title + form preview ---------- */
-.form-main { min-width: 0; overflow-y: auto; padding: 24px 32px 32px; }
+.form-main { min-width: 0; overflow-y: auto; padding: 24px 32px 32px 24px; }   /* 24px from the left, same as every screen without a left side nav */
 .form-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
              max-width: 1120px; margin-bottom: 16px; }
 .form-head .page-title { margin: 0; }

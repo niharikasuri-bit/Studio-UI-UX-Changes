@@ -51,26 +51,14 @@
 
   let store = {};
   try { store = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+  // the old seeded "Field inspection report" (blue logo) is gone: drop copies already saved in this browser
+  Object.keys(store).forEach(k => { if (Array.isArray(store[k])) store[k] = store[k].filter(d => !(d && d.kind === 'UPLOAD' && d.name === 'Field inspection report' && /%230B4B9C/i.test((d.pages && d.pages[0] && d.pages[0].src) || ''))); });
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); return true; } catch (e) { return false; } };
   let uid = 0; const nid = () => 'd' + Date.now().toString(36) + (uid++);
 
-  // A plain page image for the seeded "uploaded design" (stands in for a real upload)
-  const svgPage = title => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="595" height="842" viewBox="0 0 595 842">
-    <rect width="595" height="842" fill="#fff"/><rect x="48" y="48" width="56" height="56" fill="#0B4B9C"/>
-    <text x="76" y="81" font-family="Arial" font-size="11" fill="#fff" text-anchor="middle">LOGO</text>
-    <text x="48" y="150" font-family="Georgia" font-size="26" font-weight="bold" fill="#1F1F1F">${title}</text>
-    <rect x="48" y="176" width="300" height="8" fill="#E0E0E0"/><rect x="48" y="194" width="240" height="8" fill="#E0E0E0"/>
-    <rect x="48" y="250" width="499" height="1" fill="#C9C9C9"/>
-    ${[0, 1, 2, 3, 4, 5].map(i => `<rect x="48" y="${280 + i * 40}" width="150" height="8" fill="#E8E8E8"/><rect x="230" y="${280 + i * 40}" width="317" height="8" fill="#F0F0F0"/>`).join('')}
-    <rect x="48" y="560" width="499" height="120" fill="none" stroke="#C9C9C9"/>
-    <text x="64" y="590" font-family="Arial" font-size="13" fill="#505A5F">Inspector remarks</text>
-    <rect x="48" y="760" width="160" height="1" fill="#9E9E9E"/><text x="48" y="780" font-family="Arial" font-size="11" fill="#505A5F">Inspector signature</text></svg>`);
   const seed = () => [
     { id: nid(), name: 'Trade licence certificate', kind: 'TEMPLATE', cat: 'certificate', state: 'Approved', els: allOn('certificate') },
     { id: nid(), name: 'Application acknowledgement', kind: 'TEMPLATE', cat: 'multipurpose', state: 'Pending for Verification', els: allOn('multipurpose'), props: { docTitle: { text: 'Application Acknowledgement' } } },
-    { id: nid(), name: 'Field inspection report', kind: 'UPLOAD', cat: 'application', state: 'Pending for Field Inspect',
-      pages: [{ src: svgPage('Field Inspection Report'), label: 'Inspection report' }], qr: true, varsOn: true,
-      vars: [{ page: 0, name: 'Application Number', x: 360, y: 72 }, { page: 0, name: 'Name', x: 230, y: 276 }] },
   ];
 
   const I = {

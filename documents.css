@@ -633,7 +633,7 @@ button.dc-fcard-img:focus-visible { outline: none; box-shadow: inset 0 0 0 2px v
 #dc-ed-title { font-size: 32px; }
 
 /* document name + status stay at the top while the (zoomed) page scrolls under them */
-.dc-main .dc-ed-head { position: sticky; top: -24px; z-index: 6; margin: -24px -32px 0; padding: 24px 32px 12px; background: #EEEEEE; }
+.dc-main .dc-ed-head { position: sticky; top: -24px; z-index: 6; margin: -24px -32px 0 -24px; padding: 24px 32px 12px 24px; background: #EEEEEE; }
 /* Form create popup: reflow at 320px (WCAG 1.4.10) — full-width cards, titles may wrap, tighter padding */
 @media (max-width: 480px) {
   #fm-how .ntw-body { padding: 24px 16px; }
