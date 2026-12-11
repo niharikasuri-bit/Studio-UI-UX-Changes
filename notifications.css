@@ -32,7 +32,7 @@
 .nt-type-card { align-items: center; padding: 12px 16px; }
 .nt-dot { width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid #505A5F; background: #fff; display: grid; place-items: center; flex: none; }
 .nt-type-card:has(input:checked) .nt-dot { border-color: var(--primary); }
-.nt-type-card:has(input:checked) .nt-dot::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--primary); }
+.nt-type-card:has(input:checked) .nt-dot { background: radial-gradient(circle at center, var(--primary, #C84C0E) 0 5px, #fff 5.5px); }   /* dot = centred gradient, so it stays dead centre at any zoom (a child dot could round off-centre) */
 .role-modal .nt-msg { height: 100px; padding: 8px 12px; resize: vertical; line-height: 1.5; }
 .role-modal select.input { appearance: none; -webkit-appearance: none; padding-right: 40px;
   background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4z' fill='%23505A5F'/%3E%3C/svg%3E") right 14px center / 12px no-repeat; }
@@ -71,7 +71,7 @@
 .ntw-radio input, .ntw-tile input, .ntw-pcard input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .ntw-rdot { width: 18px; height: 18px; margin-top: 1px; flex: none; border-radius: 50%; border: 2px solid #5E5E5E; background: #fff; display: grid; place-items: center; }
 .ntw-radio:has(input:checked) .ntw-rdot { border-color: var(--primary); }
-.ntw-radio:has(input:checked) .ntw-rdot::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--primary); }
+.ntw-radio:has(input:checked) .ntw-rdot { background: radial-gradient(circle at center, var(--primary, #C84C0E) 0 4px, #fff 4.5px); }
 .ntw-rlabel { display: block; font-size: 14px; font-weight: 700; color: #0B4B66; }
 .ntw-rtext { display: block; margin-top: 4px; font-size: 14px; color: #363636; }   /* sits on grey: #767676 was 4.35:1 */
 

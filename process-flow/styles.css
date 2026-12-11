@@ -1097,9 +1097,8 @@ button { cursor: pointer; }
   border: 2px solid var(--muted); background: var(--surface);
   display: grid; place-items: center; outline: none;
 }
-.radio-card input::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--primary); transform: scale(0); }
-.radio-card input:checked { border-color: var(--primary); }
-.radio-card input:checked::before { transform: scale(1); }
+
+.radio-card input[type="radio"]:checked { border-color: var(--primary); background: radial-gradient(circle at center, var(--primary, #C84C0E) 0 4px, #fff 4.5px); }   /* dot = centred gradient, so it stays dead centre at any zoom */
 .radio-card__label { display: block; font-size: 14px; font-weight: 700; color: var(--secondary); }
 .radio-card__text { display: block; margin-top: 4px; font-size: 13px; color: var(--muted); }
 

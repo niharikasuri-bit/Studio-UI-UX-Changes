@@ -320,7 +320,7 @@
 .rc-head input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .rc-dot { width: 20px; height: 20px; border-radius: 50%; border: 2px solid #505A5F; display: grid; place-items: center; flex: none; }
 .rc.is-on .rc-dot { border-color: var(--primary); }
-.rc.is-on .rc-dot::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--primary); }
+.rc.is-on .rc-dot { background: radial-gradient(circle at center, var(--primary, #C84C0E) 0 5px, #fff 5.5px); }   /* dot = centred gradient, so it stays dead centre at any zoom (a child dot could round off-centre) */
 .rc-head:has(input:focus-visible) .rc-dot { box-shadow: var(--focus-ring); }
 .opt-list { display: flex; flex-direction: column; gap: 12px; }
 .opt-row { display: flex; align-items: center; gap: 8px; }
@@ -427,7 +427,7 @@
 .lg-mode input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .lg-mode.is-on { border-color: var(--primary); }
 .lg-mode.is-on .rc-dot { border-color: var(--primary); }
-.lg-mode.is-on .rc-dot::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--primary); }
+.lg-mode.is-on .rc-dot { background: radial-gradient(circle at center, var(--primary, #C84C0E) 0 5px, #fff 5.5px); }
 .lg-mode:has(input:focus-visible) { box-shadow: var(--focus-ring); }
 .lg-mode strong { display: block; font-size: 14px; color: var(--heading); }
 .lg-mode small { display: block; margin-top: 2px; font-size: 12px; line-height: 1.4; color: #707070; }
@@ -441,7 +441,7 @@
 .lg-join { align-self: center; display: inline-flex; gap: 2px; padding: 3px; background: #FFFBF9; border: 1px solid var(--primary, #C84C0E); border-radius: var(--radius-card, 8px); }   /* same bg as the 'Generating in' timer tag + Primary 1 stroke */
 .lg-join-b { min-width: 56px; height: 32px; padding: 0 14px; border: 0; border-radius: var(--radius-btn, 4px); background: none; color: var(--primary, #C84C0E);   /* Primary 1 on #FFFBF9 = 4.54:1 (AA) */
              font: 700 14px/1 Roboto, system-ui, sans-serif; cursor: pointer; }
-.lg-join-b:hover { box-shadow: inset 0 0 0 1px var(--primary, #C84C0E); }   /* stroke, not a darker fill, so the text keeps AA */
+.lg-join-b:hover { background: #fff; }   /* unselected option turns white on hover (#C84C0E on white = 4.67:1) */
 .lg-join-b[aria-checked="true"], .lg-join-b[aria-checked="true"]:hover { background: var(--primary, #C84C0E); color: #fff; }   /* active = Primary 1, white text 4.7:1 */
 .lg-join-b:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 /* Summary: larger, easier to read */
