@@ -1285,7 +1285,17 @@
   /* ---------- Upload editor: selected QR code / variable → element view (like the template editor) ---------- */
   const upBox = sel => sel.t === 'qr' ? qrBox(W.doc) : W.doc.vars[sel.i];
   const upName = sel => sel.t === 'qr' ? 'QR Code' : W.doc.vars[sel.i].name;
-  function clampBox(b) { const w = b.w || 40, h = b.h || 24; b.x = Math.round(Math.max(0, Math.min(595 - w, b.x))); b.y = Math.round(Math.max(0, Math.min(842 - h, b.y))); }
+  // keep the item fully on the page. A variable is measured at its real size (font size, style and weight),
+  // and its font size is reduced if the text is wider than the page.
+  function clampBox(b) {
+    let w = b.w || 40, h = b.h || 24;
+    const i = (W.doc.vars || []).indexOf(b), el = i >= 0 && $('dc-stage')?.querySelector(`[data-var-i="${i}"]`);
+    if (el) {
+      el.style.fontFamily = FONTS[b.font || 'Helvetica']; el.style.fontWeight = b.weight || 400; el.style.fontSize = (b.size || 13) + 'px';
+      while ((b.size || 13) > 6 && el.offsetWidth > 595) { b.size = (b.size || 13) - 1; el.style.fontSize = b.size + 'px'; }
+      w = el.offsetWidth; h = el.offsetHeight;
+    }
+    b.x = Math.round(Math.max(0, Math.min(595 - w, b.x))); b.y = Math.round(Math.max(0, Math.min(842 - h, b.y))); }
   function selectUp(sel, keepFocus) {
     W.usel = sel; W.elTab = W.elTab || 'element';
     drawStage(); openUpEl(!keepFocus);
@@ -1301,7 +1311,8 @@
         ? QR_INFO
         : `<div class="fpp-box"><h3 class="fpp-box-title">Personalization Variable</h3><div class="fpp-field"><label class="fpp-label" for="dc-uv-name">Variable</label>
             <input class="fp-input dc-readonly" id="dc-uv-name" type="text" readonly aria-readonly="true" value="{${esc(b.name)}}"></div></div>`)
-      + `${sel.t === 'qr'
+      + `<div class="fpp-box"><h3 class="fpp-box-title">Position</h3><div class="dc-px-row">${px('dc-ap-x', 'X axis', b.x)}${px('dc-ap-y', 'Y axis', b.y)}</div></div>
+         ${sel.t === 'qr'
            ? `<div class="fpp-box"><h3 class="fpp-box-title">Size</h3><div class="dc-px-row">${px('dc-ap-w', 'Width', b.w)}${px('dc-ap-h', 'Height', b.h)}</div></div>`
            : `<div class="fpp-box"><h3 class="fpp-box-title">Font</h3>
                <div class="fpp-field"><label class="fpp-label" for="dc-ap-font">Font style</label>
@@ -1320,10 +1331,12 @@
 `;
     if (focusTab) focusFirstProp();
   }
-  function syncUpInputs() {
+  // force: also correct the field being typed in, but only when the page edge changed its value
+  function syncUpInputs(force) {
     if (!W.usel || $('dc-el-view')?.hidden) return;
     const b = upBox(W.usel);
-    [['x', b.x], ['y', b.y], ['w', b.w], ['h', b.h], ['size', b.size || 13]].forEach(([k, v]) => { const el = $('dc-ap-' + k); if (el && document.activeElement !== el) el.value = v ?? ''; });
+    [['x', b.x], ['y', b.y], ['w', b.w], ['h', b.h], ['size', b.size || 13]].forEach(([k, v]) => { const el = $('dc-ap-' + k);
+      if (el && (document.activeElement !== el || (force && v != null && el.value !== '' && +el.value !== v))) el.value = v ?? ''; });
   }
   function closeUpEl() {
     const sel = W.usel; W.usel = null;
@@ -1343,13 +1356,13 @@
     });
     ev.addEventListener('input', e => {
       const t = e.target;
-      if (t.dataset.font && W.usel) { upBox(W.usel)[t.dataset.font] = t.dataset.font === 'weight' ? +t.value : t.value; drawStage(); return; }
-      if (t.dataset.box === 'size' && W.usel) { const b2 = upBox(W.usel), n2 = Math.round(+t.value); if (t.value !== '' && n2 >= 6) { b2.size = Math.min(n2, 96); clampBox(b2); drawStage(); } return; }
+      if (t.dataset.font && W.usel) { const b1 = upBox(W.usel); b1[t.dataset.font] = t.dataset.font === 'weight' ? +t.value : t.value; clampBox(b1); drawStage(); syncUpInputs(true); return; }
+      if (t.dataset.box === 'size' && W.usel) { const b2 = upBox(W.usel), n2 = Math.round(+t.value); if (t.value !== '' && n2 >= 6) { b2.size = Math.min(n2, 96); clampBox(b2); drawStage(); syncUpInputs(true); } return; }
       const k = t.dataset.box; if (!k || !W.usel) return;
       const b = upBox(W.usel), n = t.value === '' ? null : Math.max(0, Math.round(+t.value));
       if (k === 'w' || k === 'h') { if (n === null || n < 8) delete b[k]; else b[k] = Math.min(n, k === 'w' ? 595 : 842); }
       else if (n !== null) b[k] = n;
-      clampBox(b); drawStage();
+      clampBox(b); drawStage(); syncUpInputs(true);
     });
   }
   // On-canvas arrows (process-flow style): 4px per press, 24px with Shift
