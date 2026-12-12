@@ -793,7 +793,7 @@
         const k = sw.dataset.sw; d.els[k] = d.els[k] === false; sw.setAttribute('aria-checked', String(d.els[k] !== false));
         redrawTemplate(); S.announce(`${sw.getAttribute('aria-label')} ${d.els[k] !== false ? 'added to' : 'removed from'} the document.`); return;
       }
-      if (pick) selectEl(pick.dataset.pick);
+      if (pick && !(pick.dataset.pick === 'qr' && d.els.qr === false)) selectEl(pick.dataset.pick);
     });
     $('dc-stage').addEventListener('click', e => { const el = e.target.closest('[data-el]'); if (el) selectEl(el.dataset.el); });
     wireElView();
