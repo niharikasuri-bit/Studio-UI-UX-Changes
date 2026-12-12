@@ -48,6 +48,7 @@
   var PRIMARY_BG = { '#047575': '#E8F0F0', '#0B5FD7': '#E2EAF6', '#B2491B': '#FBF4F1', '#B94C1C': '#FBF4F1' };   // Lagoon, Horizon, Ember (and Ember's older #B94C1C) only; DIGIT Classic is left as it is
   var PBG = PRIMARY_BG[String(t.primary || DEF.primary).toUpperCase()];
   PBG = PBG ? hex2rgb(PBG) : null;
+  var LAGOON = String(t.primary || '').toUpperCase() === '#047575';
   // Info + Info bg from the theme spec, where the theme has its own (Horizon); other themes keep DIGIT's #0057BD / #DEEFFF
   var THEME_INFO = { '#0B5FD7': ['#193C74', '#E0ECFF'] };
   var INFO = THEME_INFO[String(t.primary || DEF.primary).toUpperCase()];
@@ -67,6 +68,9 @@
     }
     if (!orange(c)) return null;
     var h = rgb2hsl(c), l = h[2];
+    // Lagoon (teal): every light primary background (hover, selected rows, tints) is exactly its Primary bg #E8F0F0.
+    // Borders (darker tints) keep the calculated shade. Module card peach is #F6F0E8, outside the orange range, so it never changes.
+    if (LAGOON && (l >= 0.92 || (c[0] === 248 && c[1] === 225 && c[2] === 214))) return PBG;   // #F8E1D6 = hover bg
     var nl = l <= P0[2] ? l * (P1[2] / P0[2]) : P1[2] + (l - P0[2]) * (1 - P1[2]) / (1 - P0[2]);
     var ns = Math.min(1, h[1] * (P1[1] / (P0[1] || 1)));
     return hsl2rgb(P1[0], ns, nl);
@@ -125,6 +129,7 @@
   var RADII = { sharp: [2, 2], rounded: [4, 8], soft: [10, 18], pill: [999, 12] };
   var extraCss = function () {
     var css = '', f = FONTS[t.font];
+    if (LAGOON) css += '.pb-gen-tag { border-color: #047575 !important; }';   // Lagoon: 'Generating in' timer tag stroke = main teal
     if (f) {
       var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=' + f[1] + '&display=swap'; document.head.appendChild(l);
       css += 'body, button, input, select, textarea, .btn { font-family: "' + f[0] + '", system-ui, sans-serif !important; }';
@@ -135,13 +140,13 @@
     if (rd && t.radius !== 'rounded') {
       var R = rd[0], C = rd[1];
       css += '.tag, .nt-tag, .type-tag, .lg-tag, .db-flt-tag, .db-type-tag, .dc-ar-tag, .dc-tag-cat, .dc-ar-badge, .draft-tag, .pb-gen-tag, .pv-tag, .py-tag-kind,'
-        + ' .rt-tag, .sv-choice-tag, .tg-tag, .um-rtag, .vb-tag, .as-used-tag, .ntw-type-tag, .chip, .um-chip, .var-chip, .lg-and, .lg-join-b'
+        + ' .rt-tag, .sv-choice-tag, .tg-tag, .um-rtag, .vb-tag, .as-used-tag, .ntw-type-tag, .chip, .um-chip, .var-chip, .lg-and, .pb-ucount li, .pb-ucount span'
         + ' { border-radius: ' + R + 'px !important; }';
       css += '.module-toggle { border-radius: ' + R + 'px !important; overflow: hidden; }'
         + ' .module-tab:first-child { border-radius: ' + R + 'px 0 0 ' + R + 'px !important; } .module-tab:last-child { border-radius: 0 ' + R + 'px ' + R + 'px 0 !important; }'
         + ' .module-tab:only-child { border-radius: ' + R + 'px !important; }';
       css += '.modal, .role-modal, .db-card, .dc-fcard, .ntw-tile, .ntw-radio, .radio-card, .fpp-box, .tg-card, .rm-card, .field-card, .type-tile, .inner-card, .lp-tile,'
-        + ' .state-box, .roles-box, .pick-card, .toggle-card, .ntw-pcard, .lp-tcard, .cz-tile, .as-card, .role-tile, .ntw-box, .empty-state, .lg-cond, .lg-mode, .add-card, .nt-card, .lg-join'
+        + ' .state-box, .roles-box, .pick-card, .toggle-card, .ntw-pcard, .lp-tcard, .cz-tile, .as-card, .role-tile, .ntw-box, .empty-state, .lg-cond, .lg-mode, .add-card, .nt-card'
         + ' { border-radius: ' + C + 'px !important; }';
     }   // input fields keep their own corners (not themed)
     if (css) { var s = document.createElement('style'); s.id = 'brand-css'; s.textContent = css; document.head.appendChild(s); }
