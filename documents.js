@@ -837,7 +837,7 @@
     redrawTemplate();
     openElView(true);
   }
-  /* ---------- Element properties (like the form builder's field properties): Element | Appearance ---------- */
+  /* ---------- Item Properties (like the citizen landing page): one panel, no tabs ---------- */
   const EL_FIELDS = {
     orgName: [['text', 'Organization Name', 'text', 'Name']], orgAddr: [['text', 'Organization Address', 'textarea', 'Address']],
     appNo: [['label', 'Label', 'text', 'Label text'], ['text', 'Value', 'text', 'Value text']],
@@ -856,10 +856,15 @@
   const P = k => ((W.doc.props = W.doc.props || {})[k] = W.doc.props[k] || {});
   const seg = (name, label, opts2, cur) => `<fieldset class="dc-seg-fs"><legend class="fpp-label">${label}</legend>
       <div class="dc-seg">${opts2.map(([v, t]) => `<label class="dc-seg-opt"><input type="radio" name="${name}" value="${v}" data-look="${name}"${v === cur ? ' checked' : ''}><span>${t}</span></label>`).join('')}</div></fieldset>`;
-  const EL_INTRO = '<p class="fpp-intro">Element controls the content of this item on the document.</p>';
+  const EL_INTRO = '<p class="fpp-intro">These properties control the content of this item on the document.</p>';
   const NO_VARS = ['orgName', 'orgAddr'];   // the organisation's real details, not per-application values
   const PH = { orgName: 'Enter organization name', orgAddr: 'Enter organization address' };
   let lastField = null;   // where a personalization variable is inserted
+  // QR code: DIGIT InfoBanner (info), same as the process flow's role info
+  const QR_INFO = `<div class="digit-infobanner-wrap info dc-qr-info" role="note" aria-labelledby="dc-qr-info-t">
+      <p class="digit-infobanner-header" id="dc-qr-info-t"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M12 11v6M12 7.5v.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>Info</p>
+      <p class="digit-infobanner-text">The QR code is generated automatically for each document.</p>
+    </div>`;
   // One box per field: label, field, then (if it can hold them) Personalization Variables for THAT field. Logo = uploader.
   function elementTabHTML(k) {
     const d = W.doc;
@@ -876,13 +881,7 @@
         <input type="file" id="dc-logo-file" accept="image/png,image/svg+xml,image/jpeg" tabindex="-1" aria-hidden="true" hidden></div>`;
     }
     if (k === 'qr') {
-      return `${EL_INTRO}<div class="fpp-box">
-        <h3 class="fpp-box-title">QR Code Link</h3>
-        <div class="fpp-field">
-          <label class="fpp-label" for="dc-f-link">Link</label>
-          <input class="fp-input" id="dc-f-link" type="url" inputmode="url" data-elf="link" value="${esc(pv(d, 'qr', 'link'))}" placeholder="Enter the link the QR code opens" autocomplete="off">
-        </div>
-      </div>`;
+      return `${EL_INTRO}${QR_INFO}`;
     }
     const chip = (f, v) => `<button type="button" class="var-chip" data-dvar="${esc(v)}" data-target="dc-f-${f}" aria-label="Insert ${esc(v)}"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>${esc(v)}</button>`;
     return EL_INTRO + (EL_FIELDS[k] || []).map(([f, head, type, label]) => `
@@ -899,32 +898,20 @@
         </div>`}
       </div>`).join('');
   }
-  // Templates are approved designs: Appearance only explains that the layout is locked
-  function appearanceTabHTML() {
-    return `<p class="fpp-intro">Appearance controls the style and formatting of this item on the document.</p>
-      <div class="ntw-info dc-lock" role="note" aria-labelledby="dc-lock-t">
-        <p class="ntw-info-title" id="dc-lock-t">${I.lock} Template Locked</p>
-        <p class="ntw-info-text">Layout, size and position are locked to preserve the approved document design. You can still edit the element content.</p>
-      </div>`;
-  }
+  // Item Properties opens on its first editable field (like the citizen landing page)
+  const focusFirstProp = () => ($('dc-el-body')?.querySelector('input:not([type=file]):not([readonly]),textarea,select,.dc-browse,.dc-logo-x') || $('dc-el-back'))?.focus();
   function openElView(focusTab) {
-    const k = W.sel, ev = $('dc-el-view'), tab = W.elTab || 'element';
+    const k = W.sel, ev = $('dc-el-view');
     $('dc-list-view').hidden = true; ev.hidden = false;
     ev.innerHTML = `
       <div class="fpp-top">
         <button type="button" class="btn btn-secondary fpp-back" id="dc-el-back">${I.left} Back to document items</button>
         <h2 class="fpp-title" id="dc-el-title">Item Properties</h2>
       </div>
-      <div class="fpp-tabs-wrap">
-        <div class="fpp-tabs" role="tablist" aria-labelledby="dc-el-title">
-          <button type="button" role="tab" id="dc-tab-element" aria-controls="dc-el-body" aria-selected="${tab === 'element'}" tabindex="${tab === 'element' ? 0 : -1}" data-eltab="element">Element</button>
-          <button type="button" role="tab" id="dc-tab-appearance" aria-controls="dc-el-body" aria-selected="${tab === 'appearance'}" tabindex="${tab === 'appearance' ? 0 : -1}" data-eltab="appearance">Appearance</button>
-        </div>
-      </div>
-      <div class="fp-scroll"><div class="fpp-body" id="dc-el-body" role="tabpanel" aria-labelledby="dc-tab-${tab}">
-        ${tab === 'element' ? elementTabHTML(k) : appearanceTabHTML(k)}
+      <div class="fp-scroll"><div class="fpp-body" id="dc-el-body">
+        ${elementTabHTML(k)}
       </div></div>`;
-    if (focusTab) $('dc-tab-' + tab).focus();
+    if (focusTab) focusFirstProp();
   }
   function takeLogo(f) {
     if (!f) return;
@@ -946,16 +933,11 @@
     ev.addEventListener('click', e => {
       const t = e.target;
       if (t.closest('#dc-el-back')) return closeElView();
-      const tb = t.closest('[data-eltab]'); if (tb) { W.elTab = tb.dataset.eltab; return openElView(true); }
       if (t.closest('[data-elqr]')) { const b = t.closest('[data-elqr]'); W.doc.els.qr = W.doc.els.qr === false; b.setAttribute('aria-checked', String(W.doc.els.qr !== false));
         view.querySelector('[data-sw="qr"]')?.setAttribute('aria-checked', String(W.doc.els.qr !== false)); redrawTemplate(); S.announce(`QR code ${W.doc.els.qr !== false ? 'shown' : 'hidden'}.`); return; }
       if (t.closest('[data-elbold]')) { const b = t.closest('[data-elbold]'), a = P(W.sel); a.bold = !a.bold; b.setAttribute('aria-checked', String(a.bold)); redrawTemplate(); return; }
       if (t.closest('#dc-logo-up')) return $('dc-logo-file').click();
       if (t.closest('#dc-logo-rm')) { delete P('logo').src; redrawTemplate(); openElView(false); $('dc-logo-up')?.focus(); S.announce('Logo removed.'); }
-    });
-    ev.addEventListener('keydown', e => {
-      const tb = e.target.closest('[data-eltab]'); if (!tb || !['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
-      e.preventDefault(); W.elTab = W.elTab === 'element' ? 'appearance' : 'element'; openElView(true);
     });
     ev.addEventListener('input', e => { const f = e.target.dataset.elf; if (!f || e.target.tagName === 'SELECT') return; P(W.sel)[f] = e.target.value; redrawTemplate(); });
     ev.addEventListener('focusin', e => { if (e.target.dataset.elf && e.target.tagName !== 'SELECT') lastField = e.target; });
@@ -1309,18 +1291,17 @@
     drawStage(); openUpEl(!keepFocus);
   }
   function openUpEl(focusTab) {
-    const sel = W.usel, ev = $('dc-el-view'), tab = W.elTab || 'element', b = upBox(sel), d = W.doc;
+    const sel = W.usel, ev = $('dc-el-view'), b = upBox(sel), d = W.doc;
     $('dc-list-view').hidden = true; ev.hidden = false;
     const px = (id, label, val) => `<div class="fpp-field"><label class="fpp-label" for="${id}">${label}</label>
         <div class="dc-px"><input class="fp-input" id="${id}" type="number" inputmode="numeric" min="0" step="1" value="${val ?? ''}" data-box="${id.split('-').pop()}"><span class="dc-px-suf" aria-hidden="true">px</span></div></div>`;
-    const body = tab === 'element'
-      ? EL_INTRO + (sel.t === 'qr'
-        ? `<div class="fpp-box"><h3 class="fpp-box-title">QR Code Link</h3><div class="fpp-field"><label class="fpp-label" for="dc-uq-link">Link</label>
-            <input class="fp-input" id="dc-uq-link" type="url" inputmode="url" value="${esc(d.qrLink || '')}" placeholder="Enter the link the QR code opens" autocomplete="off"></div></div>`
+    const body = (sel.t === 'qr'
+        ? '<p class="fpp-intro">These properties control the content and size of this item on the document.</p>'
+        : '<p class="fpp-intro">These properties control the content and font of this item on the document.</p>') + (sel.t === 'qr'
+        ? QR_INFO
         : `<div class="fpp-box"><h3 class="fpp-box-title">Personalization Variable</h3><div class="fpp-field"><label class="fpp-label" for="dc-uv-name">Variable</label>
             <input class="fp-input dc-readonly" id="dc-uv-name" type="text" readonly aria-readonly="true" value="{${esc(b.name)}}"></div></div>`)
-      : `<p class="fpp-intro">Appearance controls the style and formatting of this item on the document.</p>
-         ${sel.t === 'qr'
+      + `${sel.t === 'qr'
            ? `<div class="fpp-box"><h3 class="fpp-box-title">Size</h3><div class="dc-px-row">${px('dc-ap-w', 'Width', b.w)}${px('dc-ap-h', 'Height', b.h)}</div></div>`
            : `<div class="fpp-box"><h3 class="fpp-box-title">Font</h3>
                <div class="fpp-field"><label class="fpp-label" for="dc-ap-font">Font style</label>
@@ -1335,13 +1316,9 @@
         <button type="button" class="btn btn-secondary fpp-back" id="dc-el-back">${I.left} Back to document items</button>
         <h2 class="fpp-title" id="dc-el-title">Item Properties</h2>
       </div>
-      <div class="fpp-tabs-wrap"><div class="fpp-tabs" role="tablist" aria-labelledby="dc-el-title">
-        <button type="button" role="tab" id="dc-tab-element" aria-controls="dc-el-body" aria-selected="${tab === 'element'}" tabindex="${tab === 'element' ? 0 : -1}" data-eltab="element">Element</button>
-        <button type="button" role="tab" id="dc-tab-appearance" aria-controls="dc-el-body" aria-selected="${tab === 'appearance'}" tabindex="${tab === 'appearance' ? 0 : -1}" data-eltab="appearance">Appearance</button>
-      </div></div>
-      <div class="fp-scroll"><div class="fpp-body" id="dc-el-body" role="tabpanel" aria-labelledby="dc-tab-${tab}">${body}</div></div>
+      <div class="fp-scroll"><div class="fpp-body" id="dc-el-body">${body}</div></div>
 `;
-    if (focusTab) $('dc-tab-' + tab).focus();
+    if (focusTab) focusFirstProp();
   }
   function syncUpInputs() {
     if (!W.usel || $('dc-el-view')?.hidden) return;
@@ -1358,20 +1335,14 @@
     const ev = $('dc-el-view');
     ev.addEventListener('click', e => {
       if (e.target.closest('#dc-el-back')) return closeUpEl();
-      const tb = e.target.closest('[data-eltab]'); if (tb) { W.elTab = tb.dataset.eltab; return openUpEl(true); }
       if (e.target.closest('#dc-uv-remove')) {
         const v = W.doc.vars[W.usel.i]; W.doc.vars.splice(W.usel.i, 1); W.usel = null; const off = varsEmpty();
         $('dc-el-view').hidden = true; $('dc-list-view').hidden = false; drawStage(); drawUpProps();
         $('dc-up-props').querySelector(off ? '[data-usw="varsOn"]' : '[data-uvadd]')?.focus(); S.announce(`${v.name} removed from page ${W.page + 1}.`);
       }
     });
-    ev.addEventListener('keydown', e => {
-      const tb = e.target.closest('[data-eltab]'); if (!tb || !['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
-      e.preventDefault(); W.elTab = W.elTab === 'element' ? 'appearance' : 'element'; openUpEl(true);
-    });
     ev.addEventListener('input', e => {
       const t = e.target;
-      if (t.id === 'dc-uq-link') { W.doc.qrLink = t.value; return; }
       if (t.dataset.font && W.usel) { upBox(W.usel)[t.dataset.font] = t.dataset.font === 'weight' ? +t.value : t.value; drawStage(); return; }
       if (t.dataset.box === 'size' && W.usel) { const b2 = upBox(W.usel), n2 = Math.round(+t.value); if (t.value !== '' && n2 >= 6) { b2.size = Math.min(n2, 96); clampBox(b2); drawStage(); } return; }
       const k = t.dataset.box; if (!k || !W.usel) return;
@@ -1382,7 +1353,7 @@
     });
   }
   // On-canvas arrows (process-flow style): 4px per press, 24px with Shift
-  // Size without dragging = the Width / Height / Font Size fields in Appearance (WCAG 2.5.7)
+  // Size without dragging = the Width / Height / Font Size fields in Item Properties (WCAG 2.5.7)
   function nudgeSel(dir, big) {
     const b = upBox(W.usel), step = big ? 24 : 4;
     const mv = { left: [-step, 0], right: [step, 0], up: [0, -step], down: [0, step] }[dir];
