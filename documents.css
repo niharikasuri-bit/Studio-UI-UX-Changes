@@ -664,6 +664,9 @@ button.dc-fcard-img:focus-visible { outline: none; box-shadow: inset 0 0 0 2px v
 .dc-item:has(> .switch[aria-checked="false"]) .dc-item-btn,
 #dc-up-props .fpp-box-head:has(> .switch[aria-checked="false"]) .fpp-box-title,
 #dc-up-props .fpp-box-head:has(> .switch[aria-checked="false"]) .fpp-box-title button { color: #707070; }   /* same off grey as process flow and landing: 4.6:1 on #FAFAFA, 5.4:1 on white */
+/* Switched off: the row doesn't open Item Properties, so it gets no hover state or pointer */
+.dc-item:has(> .switch[aria-checked="false"]):hover { border-color: #D6D5D4; }
+.dc-item:has(> .switch[aria-checked="false"]) .dc-item-btn { cursor: default; }
 
 /* QR code info: DIGIT InfoBanner (info), same as the process flow's role info */
 .dc-qr-info.digit-infobanner-wrap { display: flex; flex-direction: column; gap: 4px; padding: 16px; margin: 0; background: #DEEFFF; border: 1px solid #0057BD; border-left-width: 4px; border-radius: 0; }
