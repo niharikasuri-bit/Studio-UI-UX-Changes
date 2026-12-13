@@ -96,6 +96,17 @@
 .sva-more { display: flex; justify-content: center; padding: 0 28px 28px; }
 .sva-more .btn { min-width: 160px; gap: 8px; }
 .sva-tpl { margin-top: 16px; }
+.sva-first { gap: 24px; }   /* First-Time Studio View: 24px header → title, description → box, box → box */
+.sva-first .sva-tpl { margin-top: 0; }
+/* First-Time Studio View: one wide dotted box (same dashed border + tint as Create a New Service), illustration + heading + CTA */
+.sva-start { padding: 24px; }
+.sva-start-box { display: flex; align-items: center; justify-content: center; gap: 40px; padding: 20px 32px; border: 1px dashed var(--primary); border-radius: var(--radius-card); background: #FFFBF8; }
+.sva-start-art { flex: none; width: 220px; height: auto; }
+.sva-start-text { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; max-width: 520px; }
+.sva-start-t { margin: 0; font-size: 24px; line-height: 1.25; font-weight: 700; color: var(--heading); }
+.sva-start-d { margin: 0; font-size: 16px; line-height: 1.5; color: #363636; }
+.sva-start-cta { margin-top: 4px; height: 32px; min-height: 32px; padding: 0 16px; gap: 8px; }
+@media (max-width: 760px) { .sva-start { padding: 16px; } .sva-start-box { flex-direction: column; gap: 24px; padding: 24px; text-align: center; } .sva-start-text { align-items: center; } }
 .sva-tpl-title { margin: 0; padding: 28px 28px 0; }
 .sva-tcard { gap: 16px !important; }
 .sva-timg { height: 120px; }
@@ -117,6 +128,7 @@
 .tov-titlerow .page-title { margin: 0; }
 .tov-tag { align-self: center; }
 .tov .pb-urls .section-title { margin: 0; }
+.tov .pb-urls { gap: 0; }   /* About the Template: same spacing as Service Modules (title → 8px → description → 24px → tiles) */
 .tov-desc { margin: 0; font-size: 16px; line-height: 1.5; color: #505A5F; }   /* full width, no early wrap */
 .tov-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
 .pb-url.tov-fact { align-items: flex-start; }   /* label + value start at the top of every tile */

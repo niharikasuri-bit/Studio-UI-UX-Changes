@@ -181,22 +181,65 @@
     { name: 'Public Facility Management', desc: 'Enable citizens and organizations to discover, reserve, and manage bookings for public facilities such as community halls, sports grounds, auditoriums, and meeting spaces.' },
     { name: 'Property Tax', desc: 'Register your property, get and pay property tax bills, request tax certificates, ask for an assessment review and apply for tax exemptions online.' },
   ];
+  // Studio Index "First-Time Studio View" (studio.html?first=1#/services/all): no services yet, only templates
+  const FIRST = /[?&]first=1(&|$)/.test(location.search);
   function landingAll(focus) {
     const view = $('view-services');
-    const rows = ALL.tab === 'published' ? ALL.list : ALL.drafts;
+    const rows = FIRST ? [] : ALL.tab === 'published' ? ALL.list : ALL.drafts;
     const shown = ALL.more ? rows : rows.slice(0, 3);
     view.innerHTML = `${subbar('index.html')}
-      <div class="sv-body sva">
+      <div class="sv-body sva${FIRST ? ' sva-first' : ''}">
         <div class="sva-head">
           <div><h1 class="page-title" tabindex="-1">Design and Launch Public Services</h1>
           <p class="sv-desc">Create service delivery applications to manage the end-to-end delivery of citizen services. Build a new service from scratch, or use one of the pre-configured templates.</p></div>
           <button type="button" class="btn btn-secondary sva-import" id="sva-import" aria-haspopup="dialog"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 -960 960 960" fill="currentColor"><path d="M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h200v80H160v480h640v-480H600v-80h200q33 0 56.5 23.5T880-720v480q0 33-23.5 56.5T800-160H160Zm320-184L280-544l56-56 104 104v-304h80v304l104-104 56 56-200 200Z"/></svg> Import Service</button>
         </div>
-        <div class="sva-tabs" role="tablist" aria-label="Services">
+        ${FIRST ? '' : `<div class="sva-tabs" role="tablist" aria-label="Services">
           ${[['published', 'Published'], ['drafts', 'Drafts']].map(([k, t]) => `<button type="button" role="tab" class="sva-tab" data-svatab="${k}" aria-selected="${ALL.tab === k}" tabindex="${ALL.tab === k ? 0 : -1}" aria-controls="sva-grid">${t}</button>`).join('')}
-        </div>
+        </div>`}
         <section class="section sva-box">
-          <div class="sva-grid" id="sva-grid" role="tabpanel">
+          ${FIRST ? `<div class="sva-start">
+            <div class="sva-start-box">
+              <svg class="sva-start-art" aria-hidden="true" focusable="false" width="260" height="150" viewBox="0 0 260 150" fill="none">
+              <ellipse cx="130" cy="142" rx="122" ry="6" fill="#E6E6E6"/>
+              <circle cx="14" cy="20" r="5" fill="#FBEEE8"/><circle cx="248" cy="24" r="5" fill="#F2C3AB"/><circle cx="130" cy="12" r="4" fill="rgba(11, 75, 102, 0.2)"/>
+              <path d="M56 100l-5 40M110 100l5 40" stroke="#0B4B66" stroke-width="3" stroke-linecap="round"/>
+              <rect x="42" y="26" width="82" height="76" rx="7" fill="#fff" stroke="#0B4B66" stroke-width="3"/>
+              <rect x="42" y="26" width="82" height="12" rx="6" fill="#0B4B66"/><rect x="42" y="32" width="82" height="6" fill="#0B4B66"/>
+              <rect x="51" y="46" width="13" height="13" rx="3" fill="#FBEEE8"/><path d="M54 50h7M54 53h7M54 56h4" stroke="#C84C0E" stroke-width="1.4" stroke-linecap="round"/>
+              <rect x="68" y="46" width="13" height="13" rx="3" fill="#FBEEE8"/><circle cx="71.5" cy="50" r="1.6" stroke="#C84C0E" stroke-width="1.3"/><circle cx="77.5" cy="55.5" r="1.6" stroke="#C84C0E" stroke-width="1.3"/><path d="M73 50h2a2.5 2.5 0 012.5 2.5v1.4" stroke="#C84C0E" stroke-width="1.3" stroke-linecap="round"/>
+              <rect x="85" y="46" width="13" height="13" rx="3" fill="#FBEEE8"/><path d="M88 49h5l2 2v6h-7z" stroke="#C84C0E" stroke-width="1.3" stroke-linejoin="round"/>
+              <rect x="102" y="46" width="13" height="13" rx="3" fill="#FBEEE8"/><rect x="104.5" y="49.5" width="8" height="6" rx="1.2" stroke="#C84C0E" stroke-width="1.3"/><path d="M104.5 51.5h8" stroke="#C84C0E" stroke-width="1.3"/>
+              <rect x="51" y="66" width="13" height="13" rx="3" fill="#FBEEE8"/><path d="M57.5 69a3 3 0 013 3v2l1.2 1.5h-8.4l1.2-1.5v-2a3 3 0 013-3z" fill="#C84C0E"/>
+              <rect x="68" y="66" width="13" height="13" rx="3" fill="#FBEEE8"/><path d="M71 72.5l2 2 4-4" stroke="#C84C0E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="85" y="66" width="13" height="13" rx="3" fill="#FFFBF8" stroke="#C84C0E" stroke-width="1" stroke-dasharray="2 1.6"/>
+              <rect x="51" y="86" width="40" height="4" rx="2" fill="#E6E6E6"/>
+              <rect x="18" y="98" width="8" height="42" rx="4" fill="#2F2E41"/><rect x="29" y="98" width="8" height="42" rx="4" fill="#2F2E41"/>
+              <ellipse cx="21" cy="140" rx="7" ry="3" fill="#2F2E41"/><ellipse cx="35" cy="140" rx="7" ry="3" fill="#2F2E41"/>
+              <path d="M14 66q13-9 26 0l3 36H11z" fill="#C84C0E"/>
+              <path d="M38 70l4 12" stroke="#C84C0E" stroke-width="7" stroke-linecap="round"/><circle cx="43" cy="85" r="3.8" fill="#FFB8B8"/>
+              <path d="M16 70l-4 22" stroke="#C84C0E" stroke-width="7" stroke-linecap="round"/><circle cx="12" cy="95" r="3.8" fill="#FFB8B8"/>
+              <rect x="23" y="55" width="7" height="9" rx="3" fill="#FFB8B8"/><circle cx="27" cy="47" r="9" fill="#FFB8B8"/>
+              <path d="M18 46a9 9 0 0118-1c-4-3-11-4-14 1-1 3-3 3-4 0z" fill="#2F2E41"/><path d="M18 46c-1 5 1 9 3 11" stroke="#2F2E41" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M128 64c18-14 40-14 58 0" stroke="#C84C0E" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 5"/><path d="M181 58l6 6-8 2" stroke="#C84C0E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M156 40l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#F2C3AB"/>
+              <rect x="205" y="98" width="8" height="42" rx="4" fill="#0B4B66"/><rect x="216" y="98" width="8" height="42" rx="4" fill="#0B4B66"/>
+              <ellipse cx="208" cy="140" rx="7" ry="3" fill="#2F2E41"/><ellipse cx="222" cy="140" rx="7" ry="3" fill="#2F2E41"/>
+              <path d="M200 66q14-9 28 0l3 36h-34z" fill="#F2C3AB"/>
+              <path d="M206 72l-8 24" stroke="#F2C3AB" stroke-width="7" stroke-linecap="round"/>
+              <path d="M224 70l4 22" stroke="#F2C3AB" stroke-width="7" stroke-linecap="round"/><circle cx="228" cy="95" r="3.8" fill="#A0616A"/>
+              <rect x="183" y="70" width="18" height="30" rx="4" fill="#fff" stroke="#0B4B66" stroke-width="2.5"/><circle cx="192" cy="88" r="4.5" fill="#C84C0E"/><path d="M190 88l1.5 1.5 3-3" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M187 77h10" stroke="#0B4B66" stroke-width="2" stroke-linecap="round" opacity=".4"/>
+              <circle cx="197" cy="99" r="3.8" fill="#A0616A"/>
+              <rect x="210" y="55" width="7" height="9" rx="3" fill="#A0616A"/><circle cx="214" cy="47" r="9" fill="#A0616A"/>
+              <path d="M204 44a10 10 0 0120 0c0 3-2 3-3 1-3-4-10-4-14 0-1 2-3 2-3-1z" fill="#2F2E41"/>
+              </svg>
+              <div class="sva-start-text">
+                <h2 class="sva-start-t" id="sva-start-t">Start by Creating Your First Service</h2>
+                <p class="sva-start-d">Design every part of your service end to end, all in one place, without writing any code.</p>
+                <a class="btn btn-primary sva-start-cta" href="#/"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg> Create a New Service</a>
+              </div>
+            </div>
+          </div>` : `<div class="sva-grid" id="sva-grid" role="tabpanel">
             <a class="sv-new" href="#/"><svg class="sva-plus" aria-hidden="true" focusable="false" width="36" height="36" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M12 7v10M7 12h10" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg><span>Create a New Service</span></a>
             ${shown.length ? shown.map((s, i) => `
               <article class="card sva-card">
@@ -210,7 +253,7 @@
                   <a class="btn btn-primary" href="#/published" aria-describedby="sva-t${i}"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg> View</a>
                 </div>
               </article>`).join('') : ''}
-          </div>
+          </div>`}
           ${rows.length > 3 ? `<div class="sva-more"><button type="button" class="btn btn-secondary" id="sva-more" aria-expanded="${ALL.more}" aria-controls="sva-grid">${ALL.more ? 'View Less' : 'View More'} ${svg(CARET, 20, ALL.more ? ' style="transform:rotate(180deg)"' : '')}</button></div>` : ''}
         </section>
         <section class="section sva-box sva-tpl" aria-labelledby="sva-tpl-t">
@@ -456,8 +499,10 @@
         <div class="tov-titlerow"><h1 class="page-title" id="tov-t" tabindex="-1">${esc(t.name)}</h1><span class="tag tag-info tov-tag">Template</span><span class="tag tag-warn tov-tag tov-cfg"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 -960 960 960" fill="currentColor"><path d="M440-120v-240h80v80h320v80H520v80h-80Zm-320-80v-80h240v80H120Zm160-160v-80H120v-80h160v-80h80v240h-80Zm160-80v-80h400v80H440Zm160-160v-240h80v80h160v80H680v80h-80Zm-480-80v-80h400v80H120Z"/></svg>Fully configurable</span></div>
 
         <section class="section pb-urls" aria-labelledby="tov-det-t">
-          <h2 class="section-title" id="tov-det-t">About the Template</h2>
-          <p class="tov-desc">${esc(t.desc)}</p>
+          <div class="section-head tov-head">
+            <h2 class="section-title" id="tov-det-t">About the Template</h2>
+            <p class="section-desc">${esc(t.desc)}</p>
+          </div>
           <div class="tov-facts">
             ${[['Modules', meta.modules.join(', ')], ['Workflow states', meta.states], ['Configured roles', meta.roles], ['Notifications', meta.notifications], ['Additional features', meta.features]]
               .map(([k, v]) => `<div class="pb-url tov-fact"><div class="pb-url-txt"><p class="pb-url-k">${k}</p><p class="tov-fact-v">${k === 'Modules' ? meta.modules.map(x => `<span class="nw">${esc(x)}</span>`).join(', ') : esc(v)}</p></div></div>`).join('')}
