@@ -513,8 +513,8 @@
           <div class="pb-sec-head pb-sec-head--desc"><h2 class="section-title" id="tov-mod-t">Service Modules</h2>
             <p class="section-desc">These are the modules that come with this template. Each module represents a different use case the service supports.</p></div>
           ${mods.length > 1 ? `<div class="module-toggle pb-modtabs" role="tablist" aria-label="Modules">${mods.map((x, i) => `
-            <button type="button" class="module-tab" role="tab" data-tovmod="${i}" aria-selected="${i === tovMod}" aria-controls="tov-mod-panel" tabindex="${i === tovMod ? 0 : -1}">${esc(x.name)}</button>`).join('')}</div>` : ''}
-          <div class="pb-mod-panel" id="tov-mod-panel" role="tabpanel">${m && P ? P.moduleBlock(m) : ''}</div>
+            <button type="button" class="module-tab" role="tab" data-tovmod="${i}" aria-selected="${i === tovMod}" aria-controls="tov-mod-panel" tabindex="${i === tovMod ? 0 : -1}">${esc(x.name)}</button>`).join('')}</div>` : (m ? `<span class="tag tag-module pb-modtag">${esc(m.name)}</span>` : '')}
+          <div class="pb-mod-panel" id="tov-mod-panel" ${mods.length > 1 ? 'role="tabpanel"' : ''}>${m && P ? P.moduleBlock(m) : ''}</div>
         </section>
 
         <section class="section" aria-labelledby="tov-svc-t">

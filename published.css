@@ -39,7 +39,8 @@
 .pb-sec-head--desc { display: block; margin-bottom: 24px; }   /* title, then its description, then the module toggle */
 .pb-sec-head--desc .section-desc { margin: 8px 0 0; }
 .pb-count { font-size: var(--bodyS); color: #707070; white-space: nowrap; }
-.pb-modtabs { margin-bottom: 24px; }
+.pb-modtabs, .pb-modtag { margin-bottom: 24px; }
+.pb-modtag { display: inline-flex; }
 .pb-mod-panel { display: grid; gap: 24px; }
 .pb-activation { box-shadow: none !important; border: 1px solid var(--border); }
 .pb-act { border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--surface); }

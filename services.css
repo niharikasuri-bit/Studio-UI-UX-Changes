@@ -154,7 +154,7 @@
 .tov-sep { margin: 32px 0 0; border: 0; border-top: 1px solid #D6D5D4; }
 .tov-h3 { margin: 0; font-size: 22px; line-height: 1.3; font-weight: 700; color: #0B4B66; }
 .tov-sub-d { margin: 6px 0 20px; font-size: 16px; line-height: 1.5; color: #505A5F; }
-.tov-sub .pb-modtabs { margin-bottom: 20px; }
+.tov-sub .pb-modtabs, .tov-sub .pb-modtag { margin-bottom: 20px; }
 
 .tov-cfg { display: inline-flex; align-items: center; gap: 6px; }   /* amber, same as the secondary activation state tag */
 .tov .pb-urls .section-title { margin: 0; }
